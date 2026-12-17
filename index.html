@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-101: AI Data Validation Fundamentals for Educators | Moraine Valley Community College</title>
+<meta name="description" content="Course homepage for AI-101, a 16-hour hybrid course that teaches faculty nine techniques for validating AI-generated educational materials.">
+<script>
+  (function () {
+    var t = "light";
+    try { t = localStorage.getItem("ai101-theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+  })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f3f6fb; --card: #ffffff; --text: #16202e; --muted: #4a5566;
+    --border: #c6cfdc; --ctl-border: #5b6b80;
+    --primary: #0047ab; --primary-ink: #ffffff; --link: #0047ab;
+    --accent: #00a86b; --accent-text: #006b45;
+    --header-bg: #0047ab; --header-ink: #ffffff;
+    --focus: #0047ab; --focus-halo: #ffffff;
+    --chip-bg: #eef2f8; --chip-text: #253247;
+    --notice-bg: #e8f6ef; --notice-border: #006b45;
+    --d-foundations: #5e3696; --d-foundations-bg: #f2ecfa;
+    --d-grounding: #0047ab;   --d-grounding-bg: #e9f0fb;
+    --d-prompting: #8a4500;   --d-prompting-bg: #fbf0e4;
+    --d-review: #006b45;      --d-review-bg: #e6f5ee;
+    --shadow: 0 1px 3px rgba(16, 24, 40, .12);
+    --radius: 10px;
+    --header-h: 0px;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1522; --surface: #142033; --card: #18263b; --text: #e9eef6; --muted: #b9c4d4;
+    --border: #3c4f6b; --ctl-border: #8796ad;
+    --primary: #8fb6ff; --primary-ink: #0b1220; --link: #a9c7ff;
+    --accent: #3fcf93; --accent-text: #5fdcaa;
+    --header-bg: #0b2a5c; --header-ink: #ffffff;
+    --focus: #ffd166; --focus-halo: #0e1522;
+    --chip-bg: #22324b; --chip-text: #dbe4f1;
+    --notice-bg: #12302a; --notice-border: #5fdcaa;
+    --d-foundations: #cdb4f3; --d-foundations-bg: #2a2342;
+    --d-grounding: #a9c7ff;   --d-grounding-bg: #1b2c4a;
+    --d-prompting: #f4bd7e;   --d-prompting-bg: #3a2a18;
+    --d-review: #6fe0b1;      --d-review-bg: #123629;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 Arial, Helvetica, sans-serif; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); border-radius: 4px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 8px; top: -100px; z-index: 100; background: var(--card); color: var(--text); padding: .6rem 1rem; border: 2px solid var(--focus); border-radius: 6px; font-weight: 700; }
+  .skip:focus { top: 8px; }
+  .wrap { width: min(1200px, 100% - 2rem); margin-inline: auto; }
+  .ico { width: 1.25em; height: 1.25em; flex: none; }
+
+  /* 1. Header */
+  .site-header { background: var(--header-bg); color: var(--header-ink); z-index: 50; }
+  @media (min-width: 760px) and (min-height: 560px) { .site-header { position: sticky; top: 0; } }
+  .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .7rem 0; }
+  .badge-code { background: #ffffff; color: #0047ab; font-weight: 700; padding: .2rem .6rem; border-radius: 6px; letter-spacing: .02em; }
+  .hdr-title { flex: 1 1 18rem; min-width: 0; }
+  .hdr-title p { margin: 0; }
+  .hdr-title .course { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+  .hdr-title .line { font-size: .9rem; }
+  .theme-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .9rem; border: 2px solid #ffffff; border-radius: 999px; background: transparent; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer; }
+  .theme-btn:focus-visible { outline-color: #ffd166; box-shadow: none; }
+  .hdr-nav ul { list-style: none; margin: 0; padding: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+  .hdr-nav a { color: #ffffff; font-size: .95rem; display: inline-block; padding: .2rem 0; }
+  .hdr-nav a:focus-visible { outline-color: #ffd166; box-shadow: none; }
+
+  /* 2. Hero */
+  .hero { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .hero-grid { display: grid; gap: 1.5rem; padding: 2rem 0; align-items: center; }
+  @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.6fr 1fr; } }
+  .hero h1 { font-size: clamp(1.7rem, 2.5vw + 1rem, 2.6rem); margin: 0 0 .75rem; }
+  .eyebrow { color: var(--accent-text); font-weight: 700; margin: 0 0 .25rem; }
+  .facts { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .facts li { background: var(--card); border: 1px solid var(--ctl-border); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
+  .facts strong { color: var(--primary); }
+  [data-theme="dark"] .facts strong { color: var(--link); }
+  .hero-fig { margin: 0; }
+  .hero-fig svg { width: 100%; height: auto; display: block; }
+  .hero-fig figcaption { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+
+  /* 3. Notice */
+  .notice { margin: 1.5rem auto; background: var(--notice-bg); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+  .notice h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+  .notice ol { margin: 0; padding-left: 1.4rem; }
+  .notice li + li { margin-top: .25rem; }
+
+  /* Launch card */
+  .launch { display: grid; gap: 1rem; align-items: center; margin: 1.25rem auto 1.5rem; background: var(--card); border: 2px solid var(--primary); border-left-width: 10px; border-radius: var(--radius); padding: 1.1rem 1.25rem; box-shadow: var(--shadow); }
+  @media (min-width: 760px) { .launch { grid-template-columns: auto 1fr auto; } }
+  .launch .launch-ico { width: 3rem; height: 3rem; color: var(--primary); }
+  [data-theme="dark"] .launch .launch-ico { color: var(--link); }
+  .launch h2 { margin: .1rem 0 .3rem; font-size: 1.35rem; }
+  .launch p { margin: 0; }
+  .launch .type { color: var(--accent-text); }
+
+  /* Sections */
+  main section.block { padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--border); }
+  .block > .wrap > h2 { margin: 0 0 .75rem; font-size: 1.6rem; }
+  .toggle { all: unset; display: flex; align-items: center; gap: .6rem; cursor: pointer; padding: .2rem .2rem; border-radius: 6px; font: inherit; color: inherit; }
+  .toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .toggle .chev { width: 1.1em; height: 1.1em; transition: transform .2s; }
+  .toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+  .count { font-family: Arial, Helvetica, sans-serif; font-size: .95rem; font-weight: 400; color: var(--muted); }
+  .lead { margin-top: 0; max-width: 70ch; }
+
+  /* Toolbar */
+  .toolbar { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1.25rem; }
+  @media (min-width: 900px) { .toolbar { grid-template-columns: 2fr 1fr; align-items: end; } }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend, .lbl { font-weight: 700; margin-bottom: .4rem; padding: 0; display: block; }
+  .segs { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .seg { position: relative; display: inline-flex; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .35rem .85rem; border: 2px solid var(--ctl-border); border-radius: 999px; background: var(--card); cursor: pointer; }
+  .seg span::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid currentColor; }
+  .seg-foundations span::before { background: var(--d-foundations); border-color: var(--d-foundations); }
+  .seg-grounding span::before { background: var(--d-grounding); border-color: var(--d-grounding); }
+  .seg-prompting span::before { background: var(--d-prompting); border-color: var(--d-prompting); }
+  .seg-review span::before { background: var(--d-review); border-color: var(--d-review); }
+  .seg input:checked + span { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); font-weight: 700; }
+  .seg input:checked + span::after { content: "\2713"; }
+  .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  input[type="search"], input[type="text"], textarea, select { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 2px solid var(--ctl-border); border-radius: 8px; padding: .55rem .7rem; min-height: 44px; }
+  textarea { min-height: 6rem; resize: vertical; }
+  .hint { color: var(--muted); font-size: .92rem; margin: .25rem 0 0; }
+  .status { margin: .25rem 0 0; font-weight: 700; }
+
+  /* Cards */
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .card > article { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.1rem 1.1rem; }
+  .card.d-foundations { border-top-color: var(--d-foundations); }
+  .card.d-grounding { border-top-color: var(--d-grounding); }
+  .card.d-prompting { border-top-color: var(--d-prompting); }
+  .card.d-review { border-top-color: var(--d-review); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .type { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  .card-lesson .type { color: var(--primary); }
+  [data-theme="dark"] .card-lesson .type { color: var(--link); }
+  .card-lab .type { color: var(--d-prompting); }
+  .num { font-family: Georgia, serif; font-weight: 700; font-size: 1.05rem; min-width: 2.4rem; height: 2.4rem; display: inline-grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--primary-ink); }
+  .card-lab .num { background: var(--d-prompting); color: #ffffff; }
+  [data-theme="dark"] .card-lab .num { color: #0b1220; }
+  .tag { align-self: flex-start; margin: .6rem 0 0; font-size: .85rem; font-weight: 700; padding: .15rem .6rem; border-radius: 6px; border: 1px solid currentColor; }
+  .tag-foundations { color: var(--d-foundations); background: var(--d-foundations-bg); }
+  .tag-grounding { color: var(--d-grounding); background: var(--d-grounding-bg); }
+  .tag-prompting { color: var(--d-prompting); background: var(--d-prompting-bg); }
+  .tag-review { color: var(--d-review); background: var(--d-review-bg); }
+  .card h3 { margin: .55rem 0 .2rem; font-size: 1.25rem; }
+  .card .sub { margin: 0 0 .5rem; color: var(--muted); font-size: .93rem; }
+  .card p { margin: 0 0 .6rem; }
+  .mini { font-family: Arial, Helvetica, sans-serif; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin: .2rem 0 .3rem; color: var(--muted); }
+  .chips, .meta { list-style: none; padding: 0; margin: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .chips li, .meta li { background: var(--chip-bg); color: var(--chip-text); border-radius: 999px; padding: .1rem .6rem; font-size: .85rem; }
+  .clo { font-size: .9rem; color: var(--muted); }
+  .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .4rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .45rem .95rem; border-radius: 8px; font-weight: 700; text-decoration: none; border: 2px solid var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: var(--primary-ink); }
+  .btn-ghost { background: transparent; color: var(--link); }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn-ghost:hover { background: var(--chip-bg); }
+  .empty { padding: 1rem; border: 2px dashed var(--ctl-border); border-radius: var(--radius); }
+
+  /* Tables, disclosure panels */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1.25rem; }
+  .panel h3 { margin-top: .25rem; }
+  .table-scroll { overflow-x: auto; position: relative; }
+  td, th { position: relative; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); }
+  @media (min-width: 600px) { table { min-width: 30rem; } }
+  caption { text-align: left; font-weight: 700; padding: .4rem 0; }
+  th, td { border: 1px solid var(--border); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--chip-bg); }
+  dl.terms { display: grid; gap: .6rem; margin: 0; }
+  @media (min-width: 760px) { dl.terms { grid-template-columns: repeat(2, 1fr); } }
+  dl.terms div { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; }
+  dl.terms dt { font-weight: 700; }
+  dl.terms dd { margin: .2rem 0 0; }
+  .objectives li + li { margin-top: .35rem; }
+
+  /* Builder */
+  .builder { display: grid; gap: 1.25rem; }
+  @media (min-width: 960px) { .builder { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .field { margin-bottom: .9rem; }
+  .req { color: var(--muted); font-weight: 400; }
+  .checks label { display: flex; gap: .5rem; align-items: flex-start; min-height: 32px; padding: .15rem 0; }
+  .checks input { width: 1.5rem; height: 1.5rem; flex: none; margin-top: .2rem; accent-color: var(--primary); }
+  .err { color: #b3261e; font-weight: 700; margin: .3rem 0 0; }
+  [data-theme="dark"] .err { color: #ffb4ab; }
+  [aria-invalid="true"] { border-color: #b3261e; }
+  #prompt-out { min-height: 18rem; font-family: "Courier New", Courier, monospace; font-size: .92rem; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+
+  /* Footer */
+  .site-footer { background: var(--surface); border-top: 4px solid var(--accent); margin-top: 1.5rem; padding: 1.5rem 0; font-size: .95rem; }
+  .site-footer p { margin: .2rem 0; }
+
+  .verify { font-weight: 700; color: var(--d-prompting); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    :root, [data-theme="dark"] { --bg: #fff; --surface: #fff; --card: #fff; --text: #000; --muted: #333; --border: #999; --link: #000; --primary: #000; --primary-ink: #fff; }
+    .skip, .theme-btn, .hdr-nav, .toolbar, #tools, .hero-fig, .btn-ghost { display: none !important; }
+    .site-header { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; }
+    .badge-code { border: 1px solid #000; }
+    .toggle .chev { display: none; }
+    [hidden].collapsible { display: block !important; }
+    .card { break-inside: avoid; box-shadow: none; }
+    .card[hidden] { display: block !important; }
+    .btn-primary { background: none; color: #000; border: 0; padding: 0; min-height: 0; }
+    .btn-primary::after { content: " (" attr(href) ")"; font-weight: 400; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <div class="hdr">
+      <span class="badge-code"><abbr title="Artificial Intelligence" style="text-decoration:none">AI</abbr>-101</span>
+      <div class="hdr-title">
+        <p class="course">AI Data Validation Fundamentals for Educators</p>
+        <p class="line">Moraine Valley Community College · Section [VERIFY] · Hybrid · 16 contact hours</p>
+      </div>
+      <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Dark mode</span>
+      </button>
+    </div>
+    <nav class="hdr-nav" aria-label="Page sections">
+      <ul>
+        <li><a href="#begin">How to begin</a></li>
+        <li><a href="#launchpad">Technique launchpad</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#tools">Prompt builder</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 2. Hero -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">AI-101 · Introductory course for college and high school faculty</p>
+        <h1 id="hero-h">AI Data Validation Fundamentals for Educators</h1>
+        <p>AI is already inside the diagnostic tools, inspection systems, health records, and office software your graduates will use. This course gives you, as a faculty member, the knowledge and skills to use generative AI in your own teaching, redesign courses around it, and teach students to use it accurately, safely, and ethically. You'll start with why AI models hallucinate (produce confident but false content), then practice nine validation techniques, from reviewer personas and source citation to human sign-off, so the materials you build with AI are ones you can defend, not just ones that sound right.</p>
+        <ul class="facts" aria-label="Course quick facts">
+          <li><strong>Delivery:</strong> Hybrid</li>
+          <li><strong>Hours:</strong> 16 contact hours</li>
+          <li><strong>Lessons:</strong> 10</li>
+          <li><strong>Labs:</strong> 10</li>
+          <li><strong>Prerequisites:</strong> None</li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <svg viewBox="0 0 360 200" role="img" aria-labelledby="fig-t fig-d">
+          <title id="fig-t">The validation pipeline</title>
+          <desc id="fig-d">An AI draft goes to an evidence check, is corrected using verified sources, and then goes to a human for approval before release.</desc>
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g fill="none" stroke-width="2.5" style="color:var(--muted)" stroke="currentColor">
+            <path d="M84 60H112" marker-end="url(#arr)"/><path d="M84 140H112" marker-end="url(#arr)"/>
+            <path d="M162 92V108" marker-end="url(#arr)"/><path d="M214 140H242" marker-end="url(#arr)"/>
+          </g>
+          <g font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">
+            <rect x="8" y="36" width="76" height="48" rx="8" fill="var(--d-grounding-bg)" stroke="var(--d-grounding)" stroke-width="2"/>
+            <text x="46" y="65" text-anchor="middle" fill="var(--d-grounding)">AI draft</text>
+            <rect x="112" y="36" width="102" height="56" rx="8" fill="var(--d-prompting-bg)" stroke="var(--d-prompting)" stroke-width="2"/>
+            <text x="163" y="60" text-anchor="middle" fill="var(--d-prompting)">Evidence</text>
+            <text x="163" y="77" text-anchor="middle" fill="var(--d-prompting)">check</text>
+            <rect x="112" y="112" width="102" height="56" rx="8" fill="var(--d-foundations-bg)" stroke="var(--d-foundations)" stroke-width="2"/>
+            <text x="163" y="145" text-anchor="middle" fill="var(--d-foundations)">Correct</text>
+            <rect x="242" y="112" width="110" height="56" rx="8" fill="var(--d-review-bg)" stroke="var(--d-review)" stroke-width="2"/>
+            <text x="297" y="136" text-anchor="middle" fill="var(--d-review)">Human</text>
+            <text x="297" y="153" text-anchor="middle" fill="var(--d-review)">approval</text>
+            <rect x="8" y="116" width="76" height="48" rx="8" fill="var(--chip-bg)" stroke="var(--ctl-border)" stroke-width="2"/>
+            <text x="46" y="145" text-anchor="middle" fill="var(--text)">Sources</text>
+          </g>
+        </svg>
+        <figcaption>Every technique in this course strengthens one step of this pipeline.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Notice -->
+  <div class="wrap">
+    <section class="notice" id="begin" aria-labelledby="begin-h">
+      <h2 id="begin-h">How to begin</h2>
+      <ol>
+        <li>Launch the <a href="techniques.html">AI Validating Technique launchpad</a> for an overview of all nine techniques.</li>
+        <li>Open <a href="lesson01.html">Lesson 1: Foundations of AI validation</a> and read its objectives.</li>
+        <li>For each lesson, read the lesson first, then complete its lab. Lessons 2 through 10 each teach one technique, in order.</li>
+        <li>Bring one course outcome you teach and one source document you are allowed to share, such as a public policy, a licensed standard, your own handout, or synthetic data. Do not paste student records or other personal information into any AI tool.</li>
+        <li>Use the AI tools your institution approves. If you don't have access, every lab can be completed with saved sample responses.</li>
+        <li>Need an accommodation? See <a href="#accessibility">Accessibility and accommodations</a> and request it early.</li>
+      </ol>
+    </section>
+
+    <section class="launch" id="launchpad" aria-labelledby="launch-h">
+      <svg class="launch-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div>
+        <p class="type">Interactive launchpad</p>
+        <h2 id="launch-h">AI Validating Technique</h2>
+        <p>Flip through all nine validation strategy cards, each with why the technique works and real-world examples from college policies, cybersecurity standards, and compliance reports. Use it as an overview before Lesson 1 or as a review alongside any lesson.</p>
+      </div>
+      <a class="btn btn-primary" href="techniques.html">Launch AI Validating Technique</a>
+    </section>
+  </div>
+
+  <!-- 4. Lessons -->
+  <section class="block" id="lessons" aria-labelledby="lessons-h">
+    <div class="wrap">
+      <h2 id="lessons-h"><button type="button" class="toggle" aria-expanded="true" aria-controls="lessons-body"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Course lessons <span class="count" data-count="lesson"></span></button></h2>
+      <div id="lessons-body" class="collapsible">
+        <p class="lead">Lesson 1 builds the foundation. Lessons 2 through 10 each teach one validation technique, and each technique reduces a specific kind of risk. No single technique eliminates error; used together and finished by a qualified human reviewer, they make AI output defensible.</p>
+
+        <div class="panel">
+          <h3>Course objectives, key terms, and outcome alignment</h3>
+          <p>After completing this course, you will be able to:</p>
+          <ol class="objectives">
+            <li>Understand the cause of Large Language Model hallucinations and how to prompt for factual anchoring.</li>
+            <li>Implement multi-agent validation loops using secondary reviewer personas and domain auditors.</li>
+            <li>Apply Retrieval-Augmented Generation (RAG) concepts and enforce direct source citations.</li>
+            <li>Build structured interactive “Prompt Builders” to eliminate ambiguous human requests.</li>
+          </ol>
+          <h4>Six key terms</h4>
+          <dl class="terms">
+            <div><dt>Hallucination</dt><dd>AI-generated content that sounds plausible and confident but is factually incorrect or not supported by any source or input.</dd></div>
+            <div><dt>RAG (retrieval-augmented generation)</dt><dd>A technique that retrieves relevant text from verified documents and inserts it into the prompt, so the AI synthesizes from that text instead of guessing.</dd></div>
+            <div><dt>Meta-prompting</dt><dd>Using a large language model to design, structure, or refine prompt templates for you, which you then review.</dd></div>
+            <div><dt>Prompt builder</dt><dd>An interactive tool that requires you to supply the facts and context before drafting begins, which prevents vague requests.</dd></div>
+            <div><dt>Human-in-the-loop (HITL)</dt><dd>A standard requiring a person to inspect and critically review AI-generated content before it is sent, shared, or signed off.</dd></div>
+            <div><dt>Persona verification</dt><dd>Instructing a second AI profile, such as a Policy Verifier or Data Auditor, to cross-examine the first draft.</dd></div>
+          </dl>
+          <h4>Outcome alignment</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Outcome alignment table, scrollable">
+            <table>
+              <caption>Lessons mapped to Common Learning Outcomes (CLOs) and Program Learning Outcomes (PLOs)</caption>
+              <thead><tr><th scope="col">Lesson</th><th scope="col">CLO 2 Critical Thinking</th><th scope="col">CLO 4 Information and Technology Literacy</th><th scope="col">CLO 5 Quantitative Literacy</th><th scope="col">PLO</th></tr></thead>
+              <tbody>
+<tr><th scope="row">1. Foundations of AI validation</th><td>Developed</td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">2. Use personas or AI skills</th><td>Developed</td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">3. Require source citation</th><td>Developed</td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">4. Return “I don’t know” answers</th><td>Developed</td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">5. Use RAG, retrieval-augmented generation</th><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">6. Use smaller steps</th><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>Developed</td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">7. Meta prompting and prompt builders</th><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">8. Cross-check multiple sources</th><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>Developed</td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">9. Use inadequate output to train</th><td>Developed</td><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>[PLO placeholder]</td></tr>
+<tr><th scope="row">10. Keep human-in-the-loop</th><td>Developed</td><td><span class="sr-only">Not targeted</span><span aria-hidden="true">—</span></td><td>Developed</td><td>[PLO placeholder]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">PLO placeholder: no Program Learning Outcomes have been provided for this course. <span class="verify">[VERIFY]</span></p>
+        </div>
+
+        <div class="toolbar" role="search" aria-label="Filter lessons and labs">
+          <fieldset>
+            <legend>Filter by content domain</legend>
+            <div class="segs"><label class="seg"><input type="radio" name="domain" value="all" checked> <span>All domains</span></label><label class="seg seg-foundations"><input type="radio" name="domain" value="foundations"> <span>Foundations</span></label><label class="seg seg-grounding"><input type="radio" name="domain" value="grounding"> <span>Grounding and evidence</span></label><label class="seg seg-prompting"><input type="radio" name="domain" value="prompting"> <span>Prompt structure</span></label><label class="seg seg-review"><input type="radio" name="domain" value="review"> <span>Review and oversight</span></label></div>
+          </fieldset>
+          <div>
+            <label class="lbl" for="q">Search cards</label>
+            <input type="search" id="q" autocomplete="off" aria-describedby="q-hint">
+            <p class="hint" id="q-hint">Searches titles, descriptions, and key terms. Filters apply to lessons and labs.</p>
+          </div>
+          <p class="status" id="filter-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <ul class="grid" id="grid-lesson" aria-label="Lessons">
+<li class="card card-lesson d-foundations" data-domain="foundations" data-search="foundations of ai validation why ai hallucinates and why verification must be designed in foundations foundations hallucination large language model (llm) factual anchoring accuracy vs. validation learn how a large language model (llm) predicts text, why that process can produce confident but false statements, and what is at stake when unchecked ai drafts reach students, auditors, or colleagues. you&#x27;ll separate accuracy from the broader goals of traceability, scope control, and accountability, then preview the nine validation techniques.">
+  <article aria-labelledby="l01-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">01</span>
+    </div>
+    <p class="tag tag-foundations"><span class="sr-only">Content domain: </span>Foundations</p>
+    <h3 id="l01-t"><span class="sr-only">Lesson 1: </span>Foundations of AI validation</h3>
+    <p class="sub">Foundations · Why AI hallucinates and why verification must be designed in</p>
+    <p>Learn how a large language model (LLM) predicts text, why that process can produce confident but false statements, and what is at stake when unchecked AI drafts reach students, auditors, or colleagues. You&#x27;ll separate accuracy from the broader goals of traceability, scope control, and accountability, then preview the nine validation techniques.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Hallucination</li><li>Large language model (LLM)</li><li>Factual anchoring</li><li>Accuracy vs. validation</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 2 Critical Thinking, CLO 4 Information and Technology Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson01.html" aria-label="Open Lesson 1: Foundations of AI validation">Open lesson</a>
+      <a class="btn btn-ghost" href="lab01.html" aria-label="Lab 1: Validation risk map">Lab 1</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-review" data-domain="review" data-search="use personas or ai skills assign a second ai reviewer to audit the first draft technique 1 review and oversight persona verification reviewer persona ai skill multi-agent review instead of accepting a first draft, you instruct a separate ai profile, such as a policy verifier, data auditor, or subject-matter reviewer, to examine it against one narrow criterion. a focused reviewer catches errors the drafting pass skips, like a wrong withdrawal date or confused encryption types.">
+  <article aria-labelledby="l02-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">02</span>
+    </div>
+    <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+    <h3 id="l02-t"><span class="sr-only">Lesson 2: </span>Use personas or AI skills</h3>
+    <p class="sub">Technique 1 · Assign a second AI reviewer to audit the first draft</p>
+    <p>Instead of accepting a first draft, you instruct a separate AI profile, such as a Policy Verifier, Data Auditor, or subject-matter reviewer, to examine it against one narrow criterion. A focused reviewer catches errors the drafting pass skips, like a wrong withdrawal date or confused encryption types.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Persona verification</li><li>Reviewer persona</li><li>AI skill</li><li>Multi-agent review</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 2 Critical Thinking, CLO 4 Information and Technology Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson02.html" aria-label="Open Lesson 2: Use personas or AI skills">Open lesson</a>
+      <a class="btn btn-ghost" href="lab02.html" aria-label="Lab 2: Multi-agent policy deliberation matrix">Lab 2</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-grounding" data-domain="grounding" data-search="require source citation tie every factual claim to a source you can check technique 2 grounding and evidence source citation source support unverified claim traceability you&#x27;ll write prompts that require a cited reference for each factual statement and tell the model to label or drop anything it cannot source. you&#x27;ll also learn why a citation is not proof: you still confirm that the source exists and actually supports the claim.">
+  <article aria-labelledby="l03-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">03</span>
+    </div>
+    <p class="tag tag-grounding"><span class="sr-only">Content domain: </span>Grounding and evidence</p>
+    <h3 id="l03-t"><span class="sr-only">Lesson 3: </span>Require source citation</h3>
+    <p class="sub">Technique 2 · Tie every factual claim to a source you can check</p>
+    <p>You&#x27;ll write prompts that require a cited reference for each factual statement and tell the model to label or drop anything it cannot source. You&#x27;ll also learn why a citation is not proof: you still confirm that the source exists and actually supports the claim.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Source citation</li><li>Source support</li><li>Unverified claim</li><li>Traceability</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 4 Information and Technology Literacy, CLO 2 Critical Thinking; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson03.html" aria-label="Open Lesson 3: Require source citation">Open lesson</a>
+      <a class="btn btn-ghost" href="lab03.html" aria-label="Lab 3: Strict citation anchoring and backtracking">Lab 3</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-grounding" data-domain="grounding" data-search="return “i don’t know” answers give the model permission to admit missing evidence technique 3 grounding and evidence bias toward completion uncertainty instruction abstention missing evidence chat models tend to produce an answer even when the evidence is missing. you&#x27;ll add explicit uncertainty rules, such as “if the handbook does not state the deadline, say you don’t know,” and test whether the model follows them when a question invites a guess.">
+  <article aria-labelledby="l04-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">04</span>
+    </div>
+    <p class="tag tag-grounding"><span class="sr-only">Content domain: </span>Grounding and evidence</p>
+    <h3 id="l04-t"><span class="sr-only">Lesson 4: </span>Return “I don’t know” answers</h3>
+    <p class="sub">Technique 3 · Give the model permission to admit missing evidence</p>
+    <p>Chat models tend to produce an answer even when the evidence is missing. You&#x27;ll add explicit uncertainty rules, such as “If the handbook does not state the deadline, say you don’t know,” and test whether the model follows them when a question invites a guess.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Bias toward completion</li><li>Uncertainty instruction</li><li>Abstention</li><li>Missing evidence</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 2 Critical Thinking, CLO 4 Information and Technology Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson04.html" aria-label="Open Lesson 4: Return “I don’t know” answers">Open lesson</a>
+      <a class="btn btn-ghost" href="lab04.html" aria-label="Lab 4: Neutralizing the bias toward completion">Lab 4</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-grounding" data-domain="grounding" data-search="use rag, retrieval-augmented generation ground answers in approved documents technique 4 grounding and evidence rag grounding knowledge base context window retrieval-augmented generation (rag) places relevant passages from a verified document set into the prompt, so the model synthesizes from those passages instead of its general training. you&#x27;ll compare grounded and ungrounded answers and see where retrieval still fails, such as outdated or missing documents.">
+  <article aria-labelledby="l05-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">05</span>
+    </div>
+    <p class="tag tag-grounding"><span class="sr-only">Content domain: </span>Grounding and evidence</p>
+    <h3 id="l05-t"><span class="sr-only">Lesson 5: </span>Use RAG, retrieval-augmented generation</h3>
+    <p class="sub">Technique 4 · Ground answers in approved documents</p>
+    <p>Retrieval-augmented generation (RAG) places relevant passages from a verified document set into the prompt, so the model synthesizes from those passages instead of its general training. You&#x27;ll compare grounded and ungrounded answers and see where retrieval still fails, such as outdated or missing documents.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>RAG</li><li>Grounding</li><li>Knowledge base</li><li>Context window</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 4 Information and Technology Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson05.html" aria-label="Open Lesson 5: Use RAG, retrieval-augmented generation">Open lesson</a>
+      <a class="btn btn-ghost" href="lab05.html" aria-label="Lab 5: Simulating grounded context injection">Lab 5</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-prompting" data-domain="prompting" data-search="use smaller steps break complex work into stages you can check technique 5 prompt structure task decomposition intermediate check compounding error step-by-step reasoning long, all-at-once outputs let one early error spread through everything that follows. you&#x27;ll split analysis into stages (extract the data, verify the math, then write the recommendation) and check each stage before moving on.">
+  <article aria-labelledby="l06-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">06</span>
+    </div>
+    <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+    <h3 id="l06-t"><span class="sr-only">Lesson 6: </span>Use smaller steps</h3>
+    <p class="sub">Technique 5 · Break complex work into stages you can check</p>
+    <p>Long, all-at-once outputs let one early error spread through everything that follows. You&#x27;ll split analysis into stages (extract the data, verify the math, then write the recommendation) and check each stage before moving on.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Task decomposition</li><li>Intermediate check</li><li>Compounding error</li><li>Step-by-step reasoning</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 5 Quantitative Literacy, CLO 2 Critical Thinking; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson06.html" aria-label="Open Lesson 6: Use smaller steps">Open lesson</a>
+      <a class="btn btn-ghost" href="lab06.html" aria-label="Lab 6: Decomposing logical chains of thought">Lab 6</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-prompting" data-domain="prompting" data-search="meta prompting and prompt builders collect the facts before the ai drafts technique 6 prompt structure meta-prompting prompt builder prompt template required fields a prompt builder asks for audience, purpose, dates, sources, and tone before any drafting begins, so the model does not fill gaps with invented details. you&#x27;ll also use meta-prompting, asking an ai to interview you and assemble a prompt, and then review that prompt yourself.">
+  <article aria-labelledby="l07-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">07</span>
+    </div>
+    <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+    <h3 id="l07-t"><span class="sr-only">Lesson 7: </span>Meta prompting and prompt builders</h3>
+    <p class="sub">Technique 6 · Collect the facts before the AI drafts</p>
+    <p>A prompt builder asks for audience, purpose, dates, sources, and tone before any drafting begins, so the model does not fill gaps with invented details. You&#x27;ll also use meta-prompting, asking an AI to interview you and assemble a prompt, and then review that prompt yourself.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Meta-prompting</li><li>Prompt builder</li><li>Prompt template</li><li>Required fields</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 4 Information and Technology Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson07.html" aria-label="Open Lesson 7: Meta prompting and prompt builders">Open lesson</a>
+      <a class="btn btn-ghost" href="lab07.html" aria-label="Lab 7: Constructing interactive prompt refinement gates">Lab 7</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-review" data-domain="review" data-search="cross-check multiple sources use independent checks to catch isolated errors technique 7 review and oversight cross-checking independent verification model divergence consensus one model&#x27;s answer is a single point of failure. you&#x27;ll route a draft through independent checks (a second model, a live source, or a spreadsheet calculation) and keep only what agrees with verified evidence. agreement between models is a signal, not proof.">
+  <article aria-labelledby="l08-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">08</span>
+    </div>
+    <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+    <h3 id="l08-t"><span class="sr-only">Lesson 8: </span>Cross-check multiple sources</h3>
+    <p class="sub">Technique 7 · Use independent checks to catch isolated errors</p>
+    <p>One model&#x27;s answer is a single point of failure. You&#x27;ll route a draft through independent checks (a second model, a live source, or a spreadsheet calculation) and keep only what agrees with verified evidence. Agreement between models is a signal, not proof.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Cross-checking</li><li>Independent verification</li><li>Model divergence</li><li>Consensus</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 2 Critical Thinking, CLO 5 Quantitative Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson08.html" aria-label="Open Lesson 8: Cross-check multiple sources">Open lesson</a>
+      <a class="btn btn-ghost" href="lab08.html" aria-label="Lab 8: Multi-model consensus pipelines">Lab 8</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-prompting" data-domain="prompting" data-search="use inadequate output to train turn weak drafts into specific corrective feedback technique 8 prompt structure corrective feedback few-shot prompting in-context learning calibration example when a draft misses, specific feedback such as “keep the tone warmer and do not invent dates” steers the next response far better than “try again.” you&#x27;ll pair weak and strong examples (few-shot prompting). this guides the current conversation; it does not retrain the underlying model.">
+  <article aria-labelledby="l09-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">09</span>
+    </div>
+    <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+    <h3 id="l09-t"><span class="sr-only">Lesson 9: </span>Use inadequate output to train</h3>
+    <p class="sub">Technique 8 · Turn weak drafts into specific corrective feedback</p>
+    <p>When a draft misses, specific feedback such as “keep the tone warmer and do not invent dates” steers the next response far better than “try again.” You&#x27;ll pair weak and strong examples (few-shot prompting). This guides the current conversation; it does not retrain the underlying model.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Corrective feedback</li><li>Few-shot prompting</li><li>In-context learning</li><li>Calibration example</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 2 Critical Thinking, CLO 4 Information and Technology Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson09.html" aria-label="Open Lesson 9: Use inadequate output to train">Open lesson</a>
+      <a class="btn btn-ghost" href="lab09.html" aria-label="Lab 9: Few-shot calibration and corrective tuning">Lab 9</a>
+    </div>
+  </article>
+</li>
+<li class="card card-lesson d-review" data-domain="review" data-search="keep human-in-the-loop a qualified person approves before anything is shared technique 9 review and oversight human-in-the-loop (hitl) release decision review scorecard accountability for high-stakes content such as compliance summaries, deadline emails, and technical lessons, a qualified person checks every claim before release. you&#x27;ll build a scored review checklist that holds any draft below the threshold and records who approved it.">
+  <article aria-labelledby="l10-t">
+    <div class="card-top">
+      <span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Lesson</span></span>
+      <span class="num" aria-hidden="true">10</span>
+    </div>
+    <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+    <h3 id="l10-t"><span class="sr-only">Lesson 10: </span>Keep human-in-the-loop</h3>
+    <p class="sub">Technique 9 · A qualified person approves before anything is shared</p>
+    <p>For high-stakes content such as compliance summaries, deadline emails, and technical lessons, a qualified person checks every claim before release. You&#x27;ll build a scored review checklist that holds any draft below the threshold and records who approved it.</p>
+    <h4 class="mini">Key terms</h4>
+    <ul class="chips"><li>Human-in-the-loop (HITL)</li><li>Release decision</li><li>Review scorecard</li><li>Accountability</li></ul>
+    <p class="clo"><strong>Outcomes:</strong> CLO 2 Critical Thinking, CLO 5 Quantitative Literacy; PLO [placeholder]</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="lesson10.html" aria-label="Open Lesson 10: Keep human-in-the-loop">Open lesson</a>
+      <a class="btn btn-ghost" href="lab10.html" aria-label="Lab 10: Designing compliance verification scorecards">Lab 10</a>
+    </div>
+  </article>
+</li>
+        </ul>
+        <p class="empty" id="empty-lesson" hidden>No lessons match. Choose “All domains” or clear the search box.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Labs -->
+  <section class="block" id="labs" aria-labelledby="labs-h">
+    <div class="wrap">
+      <h2 id="labs-h"><button type="button" class="toggle" aria-expanded="true" aria-controls="labs-body"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Labs <span class="count" data-count="lab"></span></button></h2>
+      <div id="labs-body" class="collapsible">
+        <p class="lead">Hands-on labs set in three focus areas: college policies, cybersecurity standards, and compliance reports. Times are estimates for planning, not limits.</p>
+        <ul class="grid" id="grid-lab" aria-label="Labs">
+<li class="card card-lab d-foundations" data-domain="foundations" data-search="foundations of ai validation why ai hallucinates and why verification must be designed in foundations foundations hallucination large language model (llm) factual anchoring accuracy vs. validation validation risk map map common ai error types to the technique designed to catch each one, using a task from your own course. all three focus areas">
+  <article aria-labelledby="b01-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">01</span></div>
+    <p class="tag tag-foundations"><span class="sr-only">Content domain: </span>Foundations</p>
+    <h3 id="b01-t"><span class="sr-only">Lab 1: </span>Validation risk map</h3>
+    <p class="sub">For Lesson 1: Foundations of AI validation</p>
+    <p>Map common AI error types to the technique designed to catch each one, using a task from your own course.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>All three focus areas</li><li><span class="sr-only">Level: </span>Beginner</li><li><span class="sr-only">Estimated time: </span>30 min (proposed)</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab01.html" aria-label="Open Lab 1: Validation risk map">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-review" data-domain="review" data-search="use personas or ai skills assign a second ai reviewer to audit the first draft technique 1 review and oversight persona verification reviewer persona ai skill multi-agent review multi-agent policy deliberation matrix set up academic dean, security director, and legal advisor personas to critique a college ai-use policy draft before revising it. college policies">
+  <article aria-labelledby="b02-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">02</span></div>
+    <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+    <h3 id="b02-t"><span class="sr-only">Lab 2: </span>Multi-agent policy deliberation matrix</h3>
+    <p class="sub">For Lesson 2: Use personas or AI skills</p>
+    <p>Set up academic dean, security director, and legal advisor personas to critique a college AI-use policy draft before revising it.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>College policies</li><li><span class="sr-only">Level: </span>Advanced</li><li><span class="sr-only">Estimated time: </span>40 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab02.html" aria-label="Open Lab 2: Multi-agent policy deliberation matrix">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-grounding" data-domain="grounding" data-search="require source citation tie every factual claim to a source you can check technique 2 grounding and evidence source citation source support unverified claim traceability strict citation anchoring and backtracking require section- and paragraph-level citations to nist (national institute of standards and technology) sp 800-53 text and trace each claim back to its source. cybersecurity standards">
+  <article aria-labelledby="b03-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">03</span></div>
+    <p class="tag tag-grounding"><span class="sr-only">Content domain: </span>Grounding and evidence</p>
+    <h3 id="b03-t"><span class="sr-only">Lab 3: </span>Strict citation anchoring and backtracking</h3>
+    <p class="sub">For Lesson 3: Require source citation</p>
+    <p>Require section- and paragraph-level citations to NIST (National Institute of Standards and Technology) SP 800-53 text and trace each claim back to its source.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>Cybersecurity standards</li><li><span class="sr-only">Level: </span>Intermediate</li><li><span class="sr-only">Estimated time: </span>30 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab03.html" aria-label="Open Lab 3: Strict citation anchoring and backtracking">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-grounding" data-domain="grounding" data-search="return “i don’t know” answers give the model permission to admit missing evidence technique 3 grounding and evidence bias toward completion uncertainty instruction abstention missing evidence neutralizing the bias toward completion build boundary rules that return a fixed “data absent” message, then test them against misleading registration scenarios. college policies">
+  <article aria-labelledby="b04-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">04</span></div>
+    <p class="tag tag-grounding"><span class="sr-only">Content domain: </span>Grounding and evidence</p>
+    <h3 id="b04-t"><span class="sr-only">Lab 4: </span>Neutralizing the bias toward completion</h3>
+    <p class="sub">For Lesson 4: Return “I don’t know” answers</p>
+    <p>Build boundary rules that return a fixed “data absent” message, then test them against misleading registration scenarios.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>College policies</li><li><span class="sr-only">Level: </span>Beginner</li><li><span class="sr-only">Estimated time: </span>25 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab04.html" aria-label="Open Lab 4: Neutralizing the bias toward completion">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-grounding" data-domain="grounding" data-search="use rag, retrieval-augmented generation ground answers in approved documents technique 4 grounding and evidence rag grounding knowledge base context window simulating grounded context injection load a local network security procedure into the prompt and limit the model&#x27;s answers to that text. cybersecurity standards">
+  <article aria-labelledby="b05-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">05</span></div>
+    <p class="tag tag-grounding"><span class="sr-only">Content domain: </span>Grounding and evidence</p>
+    <h3 id="b05-t"><span class="sr-only">Lab 5: </span>Simulating grounded context injection</h3>
+    <p class="sub">For Lesson 5: Use RAG, retrieval-augmented generation</p>
+    <p>Load a local network security procedure into the prompt and limit the model&#x27;s answers to that text.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>Cybersecurity standards</li><li><span class="sr-only">Level: </span>Intermediate</li><li><span class="sr-only">Estimated time: </span>35 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab05.html" aria-label="Open Lab 5: Simulating grounded context injection">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-prompting" data-domain="prompting" data-search="use smaller steps break complex work into stages you can check technique 5 prompt structure task decomposition intermediate check compounding error step-by-step reasoning decomposing logical chains of thought separate enrollment figures from narrative in an accreditation-style report and verify the calculations before the model writes advice. compliance reports">
+  <article aria-labelledby="b06-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">06</span></div>
+    <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+    <h3 id="b06-t"><span class="sr-only">Lab 6: </span>Decomposing logical chains of thought</h3>
+    <p class="sub">For Lesson 6: Use smaller steps</p>
+    <p>Separate enrollment figures from narrative in an accreditation-style report and verify the calculations before the model writes advice.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>Compliance reports</li><li><span class="sr-only">Level: </span>Advanced</li><li><span class="sr-only">Estimated time: </span>45 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab06.html" aria-label="Open Lab 6: Decomposing logical chains of thought">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-prompting" data-domain="prompting" data-search="meta prompting and prompt builders collect the facts before the ai drafts technique 6 prompt structure meta-prompting prompt builder prompt template required fields constructing interactive prompt refinement gates have an ai ask you four questions about outcomes, certification alignment, focus area, and standards before it assembles a syllabus prompt. college policies">
+  <article aria-labelledby="b07-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">07</span></div>
+    <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+    <h3 id="b07-t"><span class="sr-only">Lab 7: </span>Constructing interactive prompt refinement gates</h3>
+    <p class="sub">For Lesson 7: Meta prompting and prompt builders</p>
+    <p>Have an AI ask you four questions about outcomes, certification alignment, focus area, and standards before it assembles a syllabus prompt.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>College policies</li><li><span class="sr-only">Level: </span>Beginner</li><li><span class="sr-only">Estimated time: </span>20 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab07.html" aria-label="Open Lab 7: Constructing interactive prompt refinement gates">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-review" data-domain="review" data-search="cross-check multiple sources use independent checks to catch isolated errors technique 7 review and oversight cross-checking independent verification model divergence consensus multi-model consensus pipelines compare a program summary produced by one model against the original catalog and a second model, and report divergences and overstated statistics in a table. compliance reports">
+  <article aria-labelledby="b08-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">08</span></div>
+    <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+    <h3 id="b08-t"><span class="sr-only">Lab 8: </span>Multi-model consensus pipelines</h3>
+    <p class="sub">For Lesson 8: Cross-check multiple sources</p>
+    <p>Compare a program summary produced by one model against the original catalog and a second model, and report divergences and overstated statistics in a table.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>Compliance reports</li><li><span class="sr-only">Level: </span>Advanced</li><li><span class="sr-only">Estimated time: </span>50 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab08.html" aria-label="Open Lab 8: Multi-model consensus pipelines">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-prompting" data-domain="prompting" data-search="use inadequate output to train turn weak drafts into specific corrective feedback technique 8 prompt structure corrective feedback few-shot prompting in-context learning calibration example few-shot calibration and corrective tuning use paired weak and strong incident-report examples to steer the model toward precise operational terminology. cybersecurity standards">
+  <article aria-labelledby="b09-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">09</span></div>
+    <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+    <h3 id="b09-t"><span class="sr-only">Lab 9: </span>Few-shot calibration and corrective tuning</h3>
+    <p class="sub">For Lesson 9: Use inadequate output to train</p>
+    <p>Use paired weak and strong incident-report examples to steer the model toward precise operational terminology.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>Cybersecurity standards</li><li><span class="sr-only">Level: </span>Intermediate</li><li><span class="sr-only">Estimated time: </span>30 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab09.html" aria-label="Open Lab 9: Few-shot calibration and corrective tuning">Open lab</a></div>
+  </article>
+</li>
+<li class="card card-lab d-review" data-domain="review" data-search="keep human-in-the-loop a qualified person approves before anything is shared technique 9 review and oversight human-in-the-loop (hitl) release decision review scorecard accountability designing compliance verification scorecards score drafts on five 20-point criteria and block release below 85 points until a reviewer signs off. compliance reports">
+  <article aria-labelledby="b10-t">
+    <div class="card-top"><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Lab</span></span><span class="num" aria-hidden="true">10</span></div>
+    <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+    <h3 id="b10-t"><span class="sr-only">Lab 10: </span>Designing compliance verification scorecards</h3>
+    <p class="sub">For Lesson 10: Keep human-in-the-loop</p>
+    <p>Score drafts on five 20-point criteria and block release below 85 points until a reviewer signs off.</p>
+    <ul class="meta"><li><span class="sr-only">Focus area: </span>Compliance reports</li><li><span class="sr-only">Level: </span>Advanced</li><li><span class="sr-only">Estimated time: </span>45 min</li></ul>
+    <div class="actions"><a class="btn btn-primary" href="lab10.html" aria-label="Open Lab 10: Designing compliance verification scorecards">Open lab</a></div>
+  </article>
+</li>
+        </ul>
+        <p class="empty" id="empty-lab" hidden>No labs match the current filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Tools -->
+  <section class="block" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <h2 id="tools-h"><button type="button" class="toggle" aria-expanded="true" aria-controls="tools-body"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Content development tools: validated prompt builder</button></h2>
+      <div id="tools-body" class="collapsible">
+        <p class="lead">Build a prompt for your own course materials that applies one or more of the nine techniques. Nothing you type leaves this page. Review every AI response before you use it with students.</p>
+        <div class="builder">
+          <form id="builder" novalidate>
+            <div class="field">
+              <label class="lbl" for="b-tech">Main technique</label>
+              <select id="b-tech"><option value="persona">Technique 1 · Reviewer persona</option>
+<option value="cite">Technique 2 · Source citation</option>
+<option value="idk">Technique 3 · “I don’t know” rule</option>
+<option value="rag">Technique 4 · Grounded in documents</option>
+<option value="steps">Technique 5 · Smaller steps</option>
+<option value="meta">Technique 6 · Meta-prompt</option>
+<option value="cross">Technique 7 · Cross-check</option>
+<option value="feedback">Technique 8 · Corrective feedback</option>
+<option value="hitl">Technique 9 · Human review checklist</option></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="b-task">What should the AI produce? <span class="req">(required)</span></label>
+              <textarea id="b-task" required aria-describedby="b-task-hint b-task-err"></textarea>
+              <p class="hint" id="b-task-hint">Example: a one-page study guide on refrigerant safety with three practice questions.</p>
+              <p class="err" id="b-task-err" hidden></p>
+            </div>
+            <div class="field">
+              <label class="lbl" for="b-course">Your course or discipline</label>
+              <input type="text" id="b-course" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="lbl" for="b-aud">Audience</label>
+              <input type="text" id="b-aud" autocomplete="off" aria-describedby="b-aud-hint">
+              <p class="hint" id="b-aud-hint">Example: first-semester students, reading level grade 10.</p>
+            </div>
+            <div class="field">
+              <label class="lbl" for="b-src">Source material to rely on</label>
+              <textarea id="b-src" aria-describedby="b-src-hint"></textarea>
+              <p class="hint" id="b-src-hint">Paste the text or name the document. Use public, licensed, instructor-authored, or synthetic content only.</p>
+            </div>
+            <div class="field">
+              <label class="lbl" for="b-fmt">Output format and length</label>
+              <input type="text" id="b-fmt" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="lbl" for="b-detail">Technique detail</label>
+              <input type="text" id="b-detail" autocomplete="off" aria-describedby="b-detail-hint">
+              <p class="hint" id="b-detail-hint"></p>
+            </div>
+            <fieldset class="field checks">
+              <legend>Add more validation layers</legend>
+              <label><input type="checkbox" id="x-cite"> Require a citation for each factual claim</label>
+              <label><input type="checkbox" id="x-idk" checked> Allow “I don’t know” when evidence is missing</label>
+              <label><input type="checkbox" id="x-steps"> Work in smaller, checked stages</label>
+              <label><input type="checkbox" id="x-hitl" checked> End with a human review checklist</label>
+            </fieldset>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Build prompt</button>
+              <button type="reset" class="btn btn-ghost">Clear form</button>
+            </div>
+          </form>
+          <div>
+            <label class="lbl" for="prompt-out">Your prompt (copy into your approved AI tool)</label>
+            <textarea id="prompt-out" readonly></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+            </div>
+            <p class="status" id="builder-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Accessibility -->
+  <section class="block" id="accessibility" aria-labelledby="a11y-h">
+    <div class="wrap">
+      <h2 id="a11y-h"><button type="button" class="toggle" aria-expanded="true" aria-controls="a11y-body"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Accessibility and accommodations</button></h2>
+      <div id="a11y-body" class="collapsible">
+        <div class="panel">
+          <h3>Accessibility statement <span class="verify">[VERIFY]</span></h3>
+          <p>You are welcome here, and this course is designed so that everyone can take part fully. Pages and labs are built to work with screen readers, text-to-speech, braille displays, magnification, keyboard-only use, and voice control. If something in the course creates a barrier for you, we want to know so we can fix it.</p>
+          <p>If you have a disability, or think you may, you can request accommodations through [DISABILITY SERVICES OFFICE NAME: insert]. Please contact them as early as you can, since some accommodations take time to arrange. You never need to share a diagnosis with your instructor; the office arranges accommodations and lets your instructor know only what is needed.</p>
+        </div>
+        <div class="panel">
+          <h3>How to request accommodations</h3>
+          <ol>
+            <li>Contact [DISABILITY SERVICES OFFICE NAME: insert] at [CONTACT: insert]. <span class="verify">[VERIFY]</span></li>
+            <li>Meet with the office to discuss what would help, such as extended time, captioning or a sign language interpreter (CART) for in-person sessions, alternate formats, or assistive technology.</li>
+            <li>Share your accommodation letter with your instructor. Approved accommodations apply to every lesson and lab without further redesign.</li>
+          </ol>
+          <p>Materials and slides are shared before each in-person session, and visual content is described aloud.</p>
+        </div>
+        <div class="panel">
+          <h3>Report an accessibility barrier on this site</h3>
+          <p>If any page, link, color, or interactive element doesn't work for you, contact your instructor or [CONTACT: insert] <span class="verify">[VERIFY]</span>. Include the page name and what happened. You'll get an accessible alternative while the issue is fixed.</p>
+        </div>
+        <div class="panel">
+          <h3>What the labs require</h3>
+          <p>All labs are computer-based. They require reading on screen and entering text by keyboard, pointer, or voice. None require standing, lifting, fine-motor precision beyond typing, or listening to audio without a transcript. Alternatives include screen-reader-compatible versions, saved sample AI responses for anyone without approved tool access, a defined partner role (for example, reviewer or recorder), and submitting your evidence in another format.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Lab table, scrollable">
+            <table>
+              <caption>Focus area and estimated time for each lab (times are planning estimates, never limits)</caption>
+              <thead><tr><th scope="col">Lab</th><th scope="col">Focus area</th><th scope="col">Lab estimate</th></tr></thead>
+              <tbody>
+<tr><th scope="row">Lab 1: Validation risk map</th><td>All three focus areas</td><td>30 min (proposed)</td></tr>
+<tr><th scope="row">Lab 2: Multi-agent policy deliberation matrix</th><td>College policies</td><td>40 min</td></tr>
+<tr><th scope="row">Lab 3: Strict citation anchoring and backtracking</th><td>Cybersecurity standards</td><td>30 min</td></tr>
+<tr><th scope="row">Lab 4: Neutralizing the bias toward completion</th><td>College policies</td><td>25 min</td></tr>
+<tr><th scope="row">Lab 5: Simulating grounded context injection</th><td>Cybersecurity standards</td><td>35 min</td></tr>
+<tr><th scope="row">Lab 6: Decomposing logical chains of thought</th><td>Compliance reports</td><td>45 min</td></tr>
+<tr><th scope="row">Lab 7: Constructing interactive prompt refinement gates</th><td>College policies</td><td>20 min</td></tr>
+<tr><th scope="row">Lab 8: Multi-model consensus pipelines</th><td>Compliance reports</td><td>50 min</td></tr>
+<tr><th scope="row">Lab 9: Few-shot calibration and corrective tuning</th><td>Cybersecurity standards</td><td>30 min</td></tr>
+<tr><th scope="row">Lab 10: Designing compliance verification scorecards</th><td>Compliance reports</td><td>45 min</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">External AI tools (such as ChatGPT, Claude, Gemini, Microsoft Copilot, and Perplexity) are not controlled by the college. Review each tool's Accessibility Conformance Report (VPAT) before adoption. <span class="verify">[VERIFY]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 8. Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AI-101: AI Data Validation Fundamentals for Educators</strong></p>
+    <p>Moraine Valley Community College · Department of Engineering and Technology <span class="verify">[VERIFY]</span></p>
+    <p>Hybrid delivery · 16 contact hours · 10 lessons, 10 labs</p>
+    <p><a href="#accessibility">Accessibility contact and accommodation requests</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* Theme */
+  var tbtn = document.getElementById("theme-btn");
+  function syncTheme() { tbtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false"); }
+  syncTheme();
+  tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ai101-theme", next); } catch (e) {}
+    syncTheme();
+  });
+
+  /* Sticky header offset for focus and anchors */
+  var hdr = document.querySelector(".site-header");
+  function setHeaderH() {
+    var sticky = getComputedStyle(hdr).position === "sticky";
+    root.style.setProperty("--header-h", sticky ? hdr.offsetHeight + "px" : "0px");
+  }
+  setHeaderH();
+  window.addEventListener("resize", setHeaderH);
+  document.addEventListener("focusin", function (e) {
+    if (getComputedStyle(hdr).position !== "sticky" || hdr.contains(e.target)) return;
+    var r = e.target.getBoundingClientRect();
+    if (r.top < hdr.offsetHeight + 8) window.scrollBy(0, r.top - hdr.offsetHeight - 16);
+  });
+
+  /* Collapsible sections */
+  Array.prototype.forEach.call(document.querySelectorAll(".toggle"), function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", open ? "false" : "true");
+      document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+    });
+  });
+
+  /* Filter and search */
+  var cards = document.querySelectorAll(".grid > .card");
+  var q = document.getElementById("q");
+  var status = document.getElementById("filter-status");
+  var names = { all: "all domains", foundations: "Foundations", grounding: "Grounding and evidence", prompting: "Prompt structure", review: "Review and oversight" };
+  var timer;
+  function counts() {
+    var c = { lesson: 0, lab: 0 };
+    Array.prototype.forEach.call(cards, function (el) {
+      if (el.hidden) return;
+      if (el.classList.contains("card-lesson")) c.lesson++;
+      else c.lab++;
+    });
+    return c;
+  }
+  function apply(announce) {
+    var d = document.querySelector('input[name="domain"]:checked').value;
+    var term = q.value.trim().toLowerCase();
+    Array.prototype.forEach.call(cards, function (el) {
+      var ok = (d === "all" || el.getAttribute("data-domain") === d) && (!term || el.getAttribute("data-search").indexOf(term) !== -1);
+      el.hidden = !ok;
+    });
+    var c = counts();
+    ["lesson", "lab"].forEach(function (k) {
+      document.getElementById("empty-" + k).hidden = c[k] !== 0;
+      var label = document.querySelector('[data-count="' + k + '"]');
+      label.textContent = "(" + c[k] + " of 10 shown)";
+    });
+    if (announce) {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        status.textContent = "Showing " + c.lesson + (c.lesson === 1 ? " lesson" : " lessons") + " and " + c.lab + (c.lab === 1 ? " lab" : " labs") + " for " + names[d] + (term ? ' matching "' + q.value.trim() + '"' : "") + ".";
+      }, 450);
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="domain"]'), function (r) { r.addEventListener("change", function () { apply(true); }); });
+  q.addEventListener("input", function () { apply(true); });
+  apply(false);
+
+  /* Prompt builder */
+  var T = {"persona": "After drafting, act as a separate reviewer named “{persona}”. Check the draft only for {criterion}. List every problem you find with the sentence it appears in, then produce a corrected version. Do not change anything that passes your check.", "cite": "Use only the source material provided. After every factual statement, cite the exact section, page, or paragraph that supports it. If you cannot point to a supporting passage, mark the statement [UNVERIFIED] or leave it out.", "idk": "If the source material does not clearly state a fact you need (a date, number, rule, or requirement), write “I don’t know based on the provided sources” for that item and explain what is missing. Do not estimate or guess.", "rag": "Answer strictly from the document text provided between the <source> tags. Ignore general knowledge that is not in that text. If the documents do not answer part of the request, say so.", "steps": "Work in separate, labeled stages and stop after each one: Stage 1, list the facts and figures you will use. Stage 2, show every calculation. Stage 3, write the final product using only the checked results from Stages 1 and 2.", "meta": "Do not draft anything yet. Ask me up to four questions, one at a time, about the audience, learning outcome, required facts and sources, and format. Then assemble a complete prompt from my answers and show it to me for approval.", "cross": "Compare the draft below against the original source. Report, in a table, every statement that diverges from the source, overstates a number, or adds a detail the source does not contain. Label each row Supported, Contradicted, or Not found.", "feedback": "Your previous draft had these problems: {problems}. Revise it. Keep everything that was correct, fix only the listed problems, and do not add dates, policies, or figures that were not provided.", "hitl": "End your response with a review checklist for a human approver. List every date, number, policy reference, and technical term you used, the source for each, and a blank line for the reviewer's initials and the decision: Release, Revise, or Hold."};
+  var hints = {
+    persona: "Name the reviewer persona and what it checks, separated by a colon. Example: Data Auditor: totals and percentages.",
+    feedback: "List the problems in the previous draft. Example: too formal, invented a deadline.",
+    _: "Optional. Any extra constraint for this technique, such as a required standard or date range."
+  };
+  var tech = document.getElementById("b-tech");
+  var detail = document.getElementById("b-detail");
+  var dHint = document.getElementById("b-detail-hint");
+  function setHint() { dHint.textContent = hints[tech.value] || hints._; }
+  tech.addEventListener("change", setHint); setHint();
+
+  var form = document.getElementById("builder");
+  var task = document.getElementById("b-task");
+  var err = document.getElementById("b-task-err");
+  var out = document.getElementById("prompt-out");
+  var bstat = document.getElementById("builder-status");
+  function v(id) { return document.getElementById(id).value.trim(); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!v("b-task")) {
+      err.textContent = "Error: describe what the AI should produce before building the prompt.";
+      err.hidden = false; task.setAttribute("aria-invalid", "true"); task.focus();
+      return;
+    }
+    err.hidden = true; task.removeAttribute("aria-invalid");
+    var k = tech.value, d = v("b-detail"), main = T[k];
+    if (k === "persona") {
+      var parts = d.split(":");
+      main = main.replace("{persona}", (parts[0] || "").trim() || "[Reviewer name]")
+                 .replace("{criterion}", (parts.slice(1).join(":")).trim() || "[the one criterion it checks]");
+    } else if (k === "feedback") {
+      main = main.replace("{problems}", d || "[list the problems]");
+    }
+    var rules = [main];
+    if (k !== "persona" && k !== "feedback" && d) rules.push("Additional constraint: " + d + ".");
+    if (document.getElementById("x-cite").checked && k !== "cite") rules.push(T.cite);
+    if (document.getElementById("x-idk").checked && k !== "idk") rules.push(T.idk);
+    if (document.getElementById("x-steps").checked && k !== "steps") rules.push(T.steps);
+    if (document.getElementById("x-hitl").checked && k !== "hitl") rules.push(T.hitl);
+    var src = v("b-src");
+    var lines = [];
+    lines.push("ROLE AND CONTEXT: You are helping a faculty member" + (v("b-course") ? " who teaches " + v("b-course") : "") + " create accurate instructional material.");
+    lines.push("TASK: " + v("b-task"));
+    lines.push("AUDIENCE: " + (v("b-aud") || "[describe the students]"));
+    lines.push("FORMAT AND LENGTH: " + (v("b-fmt") || "[describe the format and length]"));
+    lines.push("SOURCE MATERIAL:\n" + (src ? "<source>\n" + src + "\n</source>" : "[Paste or attach the approved source before running this prompt.]"));
+    lines.push("VALIDATION RULES:\n" + rules.map(function (r, i) { return (i + 1) + ". " + r; }).join("\n"));
+    out.value = lines.join("\n\n");
+    bstat.textContent = "Prompt built with " + rules.length + " validation rules. It is in the Your prompt box.";
+  });
+  form.addEventListener("reset", function () {
+    setTimeout(function () { err.hidden = true; task.removeAttribute("aria-invalid"); setHint(); out.value = ""; bstat.textContent = "Form cleared."; }, 0);
+  });
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    if (!out.value) { bstat.textContent = "Nothing to copy yet. Build a prompt first."; return; }
+    function done() { bstat.textContent = "Prompt copied to the clipboard."; }
+    function fallback() { out.focus(); out.select(); try { document.execCommand("copy"); done(); } catch (e) { bstat.textContent = "Copy failed. The prompt is selected; press Control+C or Command+C."; } }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(out.value).then(done, fallback); else fallback();
+  });
+})();
+</script>
+</body>
+</html>
