@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7: Meta prompting and prompt builders | AI-101: AI Data Validation Fundamentals for Educators</title>
+<meta name="description" content="AI-101 Lesson 7: Meta prompting and prompt builders. Textbook chapter 7 with interactive key terms, scenarios, activities, a spot-the-error drill, and a knowledge check.">
+<script>
+  (function () { var t = "light"; try { t = localStorage.getItem("ai101-theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f3f6fb; --card: #ffffff; --text: #16202e; --muted: #4a5566;
+    --border: #c6cfdc; --ctl-border: #5b6b80;
+    --primary: #0047ab; --primary-ink: #ffffff; --link: #0047ab;
+    --accent: #00a86b; --accent-text: #006b45;
+    --header-bg: #0047ab; --header-ink: #ffffff;
+    --focus: #0047ab; --focus-halo: #ffffff;
+    --chip-bg: #eef2f8; --chip-text: #253247;
+    --notice-bg: #e8f6ef; --notice-border: #006b45;
+    --d-foundations: #5e3696; --d-foundations-bg: #f2ecfa;
+    --d-grounding: #0047ab;   --d-grounding-bg: #e9f0fb;
+    --d-prompting: #8a4500;   --d-prompting-bg: #fbf0e4;
+    --d-review: #006b45;      --d-review-bg: #e6f5ee;
+    --ok: #006b45; --ok-bg: #e6f5ee; --bad: #b3261e; --bad-bg: #fdecea; --warn: #8a4500; --warn-bg: #fbf0e4;
+    --shadow: 0 1px 3px rgba(16, 24, 40, .12);
+    --radius: 10px;
+    --header-h: 0px;
+    --side-w: 270px;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1522; --surface: #142033; --card: #18263b; --text: #e9eef6; --muted: #b9c4d4;
+    --border: #3c4f6b; --ctl-border: #8796ad;
+    --primary: #8fb6ff; --primary-ink: #0b1220; --link: #a9c7ff;
+    --accent: #3fcf93; --accent-text: #5fdcaa;
+    --header-bg: #0b2a5c; --header-ink: #ffffff;
+    --focus: #ffd166; --focus-halo: #0e1522;
+    --chip-bg: #22324b; --chip-text: #dbe4f1;
+    --notice-bg: #12302a; --notice-border: #5fdcaa;
+    --d-foundations: #cdb4f3; --d-foundations-bg: #2a2342;
+    --d-grounding: #a9c7ff;   --d-grounding-bg: #1b2c4a;
+    --d-prompting: #f4bd7e;   --d-prompting-bg: #3a2a18;
+    --d-review: #6fe0b1;      --d-review-bg: #123629;
+    --ok: #6fe0b1; --ok-bg: #123629; --bad: #ffb4ab; --bad-bg: #3d1a17; --warn: #f4bd7e; --warn-bg: #3a2a18;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 Arial, Helvetica, sans-serif; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); border-radius: 4px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 8px; top: -100px; z-index: 200; background: var(--card); color: var(--text); padding: .6rem 1rem; border: 2px solid var(--focus); border-radius: 6px; font-weight: 700; }
+  .skip:focus { top: 8px; }
+  .wrap { width: min(1280px, 100% - 2rem); margin-inline: auto; }
+  .ico { width: 1.25em; height: 1.25em; flex: none; }
+  img { max-width: 100%; height: auto; }
+
+  /* Header (matches course homepage) */
+  .site-header { background: var(--header-bg); color: var(--header-ink); z-index: 50; }
+  @media (min-width: 760px) and (min-height: 560px) { .site-header { position: sticky; top: 0; } }
+  .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .7rem 0; }
+  .badge-code { background: #ffffff; color: #0047ab; font-weight: 700; padding: .2rem .6rem; border-radius: 6px; letter-spacing: .02em; text-decoration: none; }
+  .hdr-title { flex: 1 1 18rem; min-width: 0; }
+  .hdr-title p { margin: 0; }
+  .hdr-title .course { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+  .hdr-title .line { font-size: .9rem; }
+  .hdr-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .9rem; border: 2px solid #ffffff; border-radius: 999px; background: transparent; color: #ffffff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .hdr-btn:focus-visible, .hdr-nav a:focus-visible, .badge-code:focus-visible { outline-color: #ffd166; box-shadow: none; }
+  .menu-btn { display: none; }
+  .hdr-nav ul { list-style: none; margin: 0; padding: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+  .hdr-nav a { color: #ffffff; font-size: .95rem; display: inline-block; padding: .2rem 0; }
+  .hdr-nav a[aria-current="page"] { font-weight: 700; }
+  .progress-wrap { display: flex; align-items: center; gap: .75rem; padding: 0 0 .7rem; font-size: .9rem; }
+  .progress-track { flex: 1; max-width: 340px; height: 10px; background: rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.7); }
+  .progress-fill { height: 100%; width: 0; background: #ffffff; transition: width .3s; }
+
+  /* Layout */
+  .layout { display: grid; gap: 2rem; padding: 1.5rem 0 2rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: var(--side-w) minmax(0, 1fr); } }
+  .layout > main { min-width: 0; }
+  main { overflow-wrap: break-word; }
+  .sidebar { font-size: .95rem; }
+  @media (min-width: 1000px) {
+    .sidebar { position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; max-height: calc(100vh - var(--header-h) - 2rem); overflow: auto; }
+  }
+  .side-inner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+  .side-inner h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .side-inner ol { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .side-inner li a { display: flex; gap: .5rem; align-items: flex-start; padding: .35rem .5rem; border-radius: 6px; text-decoration: none; color: var(--text); min-height: 32px; }
+  .side-inner li a:hover { background: var(--chip-bg); }
+  .side-inner li a[aria-current="location"] { background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .side-inner .tick { flex: none; width: 1.2rem; text-align: center; color: var(--accent-text); font-weight: 700; }
+  .side-inner a[aria-current="location"] .tick { color: inherit; }
+  .side-links a { display: block; padding: .3rem 0; }
+  @media (max-width: 999px) {
+    .menu-btn { display: inline-flex; }
+    .sidebar { position: fixed; inset: 0 auto 0 0; width: min(320px, 88vw); z-index: 120; background: var(--bg); padding: 1rem; overflow: auto; transform: translateX(-105%); transition: transform .25s; box-shadow: 4px 0 18px rgba(0,0,0,.25); visibility: hidden; }
+    .sidebar.open { transform: none; visibility: visible; }
+    .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 110; }
+    .side-inner .drawer-close { display: inline-flex !important; }
+  }
+  .side-inner .drawer-close { display: none; margin-bottom: .75rem; }
+
+  /* Lesson hero */
+  .lesson-hero { background: var(--surface); border: 1px solid var(--border); border-left: 8px solid var(--domain); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-bottom: 1.5rem; }
+  .lesson-hero .eyebrow { margin: 0; font-weight: 700; color: var(--accent-text); }
+  .lesson-hero h1 { font-size: clamp(1.7rem, 2.4vw + 1rem, 2.5rem); margin: .3rem 0 .6rem; }
+  .tag { display: inline-block; margin: 0; font-size: .85rem; font-weight: 700; padding: .15rem .6rem; border-radius: 6px; border: 1px solid currentColor; }
+  .tag-foundations { color: var(--d-foundations); background: var(--d-foundations-bg); }
+  .tag-grounding { color: var(--d-grounding); background: var(--d-grounding-bg); }
+  .tag-prompting { color: var(--d-prompting); background: var(--d-prompting-bg); }
+  .tag-review { color: var(--d-review); background: var(--d-review-bg); }
+  .facts { list-style: none; padding: 0; margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .facts li { background: var(--card); border: 1px solid var(--ctl-border); border-radius: 999px; padding: .25rem .8rem; font-size: .92rem; }
+  .facts strong { color: var(--link); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .align { margin-top: 1rem; font-size: .95rem; }
+  .align summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+
+  /* Sections */
+  .lsec { padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--border); }
+  .lsec > h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.65rem; margin: 0 0 1rem; }
+  .lsec > h2 .snum { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: 1rem; }
+  .lsec h3 { font-size: 1.3rem; margin: 1.6rem 0 .5rem; }
+  .lsec h4 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
+  .prose { max-width: 75ch; }
+  .lsec p, .lsec li { max-width: 75ch; }
+  .lsec li + li { margin-top: .3rem; }
+  .done-row { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .45rem .95rem; border-radius: 8px; text-decoration: none; border: 2px solid var(--primary); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: var(--primary-ink); }
+  .btn-ghost { background: transparent; color: var(--link); }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn-ghost:hover { background: var(--chip-bg); }
+  .btn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .btn-sm { min-height: 36px; padding: .25rem .7rem; font-size: .92rem; }
+
+  /* Figures */
+  figure.fig { margin: 1.5rem 0; max-width: 820px; }
+  figure.fig.portrait { max-width: 560px; }
+  .zoom-btn { display: block; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); cursor: zoom-in; width: 100%; overflow: hidden; position: relative; }
+  .zoom-btn img { display: block; width: 100%; }
+  .zoom-hint { position: absolute; right: .5rem; bottom: .5rem; background: rgba(11,18,32,.85); color: #fff; font-size: .85rem; font-weight: 700; padding: .2rem .55rem; border-radius: 6px; }
+  figure.fig figcaption { font-size: .93rem; color: var(--muted); margin-top: .45rem; }
+  .longdesc { margin-top: .5rem; font-size: .95rem; }
+  .longdesc summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 32px; }
+  dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.lightbox::backdrop { background: rgba(0,0,0,.8); }
+  .lb-inner { background: var(--card); border-radius: var(--radius); padding: .75rem; display: flex; flex-direction: column; gap: .5rem; max-height: 94vh; }
+  .lb-inner img { max-height: calc(94vh - 6rem); width: auto; max-width: 100%; object-fit: contain; align-self: center; }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .lb-bar p { margin: 0; font-size: .95rem; }
+  .strategy { display: grid; gap: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
+  @media (min-width: 900px) { .strategy { grid-template-columns: minmax(260px, 380px) 1fr; align-items: start; } }
+  .strategy figure.fig { margin: 0; }
+  .strategy h3 { margin-top: 0; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; position: relative; margin: 1rem 0 1.25rem; }
+  td, th { position: relative; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .97rem; }
+  caption { text-align: left; font-weight: 700; padding: .4rem 0; font-family: Georgia, serif; }
+  th, td { border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--chip-bg); }
+
+  /* Callouts */
+  .callout { border: 1px solid var(--border); border-left: 6px solid var(--c, var(--primary)); background: var(--cbg, var(--surface)); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1.25rem 0; max-width: 80ch; }
+  .callout .c-label { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--c, var(--primary)); margin: 0; }
+  .callout h3, .callout h4 { margin: .15rem 0 .45rem; font-size: 1.15rem; }
+  .callout p:last-child { margin-bottom: 0; }
+  .c-tip { --c: var(--accent-text); --cbg: var(--notice-bg); }
+  .c-caution { --c: var(--bad); --cbg: var(--bad-bg); }
+  .c-example { --c: var(--d-grounding); --cbg: var(--d-grounding-bg); }
+  .c-analogy { --c: var(--d-foundations); --cbg: var(--d-foundations-bg); }
+  .c-prompt { --c: var(--d-prompting); --cbg: var(--d-prompting-bg); }
+  .c-walk { --c: var(--d-review); --cbg: var(--d-review-bg); }
+  .prompt-text { font-family: "Courier New", Courier, monospace; font-size: .95rem; background: var(--card); border: 1px dashed var(--ctl-border); border-radius: 8px; padding: .7rem .85rem; white-space: pre-wrap; margin: .5rem 0; }
+  .copy-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .copy-status { font-weight: 700; color: var(--ok); }
+
+  /* Objectives checklist */
+  .checklist { list-style: none; padding: 0; margin: .5rem 0; }
+  .checklist li { margin: 0 0 .5rem; }
+  .checklist label { display: flex; gap: .7rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; max-width: 75ch; }
+  .checklist input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; accent-color: var(--primary); }
+  .checklist input:checked + span { color: var(--muted); }
+  .meter-text { font-weight: 700; margin: .5rem 0; }
+
+  /* Flip cards */
+  .card-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .25rem 0 1rem; }
+  .flip-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .flip-grid > li { max-width: none; margin: 0; }
+  .flip { display: block; min-height: 190px; perspective: 1000px; border-radius: var(--radius); }
+  .flip-inner { position: relative; display: grid; min-height: 190px; transition: transform .5s; transform-style: preserve-3d; }
+  .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+  .face-btn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: .4rem; width: 100%; height: 100%; cursor: pointer; }
+  .face-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius); padding: 1rem; border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: .45rem; }
+  .face.front { background: var(--card); border-top: 6px solid var(--domain); }
+  .face.back { background: var(--surface); transform: rotateY(180deg); border-top: 6px solid var(--accent-text); font-size: .97rem; align-items: flex-start; }
+  .face .term { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; display: block; }
+  .face .hint { font-size: .85rem; color: var(--muted); display: block; }
+  .face .flabel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); display: block; }
+  .face .def { display: block; }
+  .face, .face-btn { min-width: 0; }
+  .face .term, .face .def { overflow-wrap: anywhere; }
+  .flip-grid.show-all .flip-inner { transform: none !important; display: block; }
+  .flip-grid.show-all .face { position: static; transform: none; backface-visibility: visible; }
+  .flip-grid.show-all .face.front { border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+  .flip-grid.show-all .face.back { border-radius: 0 0 var(--radius) var(--radius); border-top-width: 1px; }
+  .flip-grid.show-all .face .hint, .flip-grid.show-all .back-btn { display: none; }
+
+  /* Tabs */
+  .tabs { margin: 1rem 0 1.5rem; }
+  .tablist { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 2px solid var(--border); padding-bottom: .4rem; }
+  .tab { font: inherit; font-weight: 700; font-size: .95rem; min-height: 44px; padding: .4rem .8rem; border-radius: 8px; border: 2px solid var(--ctl-border); background: var(--card); color: var(--text); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+  .tabpanel { padding: 1rem 0 0; }
+  .tabpanel .callout { margin-top: 0; }
+  .tab-nav { display: flex; gap: .5rem; margin-top: .75rem; }
+
+  /* Activities */
+  .act-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .act { background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--accent-text); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .5rem; }
+  .act h3 { margin: 0; font-size: 1.15rem; }
+  .act p { margin: 0; }
+  .act .act-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .act.is-done { border-top-color: var(--ok); }
+  .act .done-badge { font-weight: 700; color: var(--ok); }
+  label.lbl { font-weight: 700; display: block; margin-bottom: .25rem; }
+  textarea { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 2px solid var(--ctl-border); border-radius: 8px; padding: .55rem .7rem; min-height: 5.5rem; resize: vertical; }
+  .saved { font-size: .88rem; color: var(--muted); margin: .2rem 0 0; min-height: 1.2em; }
+
+  /* Demonstration stepper */
+  .demo { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem; }
+  .demo-meta { display: grid; gap: .75rem; }
+  @media (min-width: 760px) { .demo-meta { grid-template-columns: 1fr 1fr; } }
+  .demo-meta div { background: var(--surface); border-radius: 8px; padding: .6rem .8rem; }
+  .demo-meta h3 { font-size: 1rem; margin: 0 0 .25rem; }
+  .demo-meta p { margin: 0; }
+  .steps { list-style: none; counter-reset: st; padding: 0; margin: 1rem 0; }
+  .steps li { counter-increment: st; margin: 0 0 .6rem; max-width: none; }
+  .steps label { display: grid; grid-template-columns: auto 2.2rem 1fr; gap: .6rem; align-items: start; border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; background: var(--card); }
+  .steps label::before { content: counter(st); grid-column: 2; grid-row: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .steps input { grid-column: 1; grid-row: 1; width: 1.4rem; height: 1.4rem; margin-top: .3rem; accent-color: var(--primary); }
+  .steps span { grid-column: 3; grid-row: 1; }
+  .steps input:checked ~ span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .reveal summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 36px; display: flex; align-items: center; }
+  .reveal > div { background: var(--notice-bg); border-left: 5px solid var(--notice-border); border-radius: 8px; padding: .6rem .85rem; margin-top: .4rem; }
+
+  /* Spot the error */
+  .spot { display: grid; gap: 1.25rem; }
+  @media (min-width: 1100px) { .spot { grid-template-columns: 1fr 1.5fr; align-items: start; } }
+  .sources { background: var(--notice-bg); border: 1px solid var(--border); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: .9rem 1rem; }
+  .sources h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+  .sources ul { margin: 0; padding-left: 1.2rem; }
+  .draft { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; box-shadow: var(--shadow); }
+  .draft h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .sent-list { list-style: none; margin: 0; padding: 0; }
+  .sent-list li { margin: 0 0 .5rem; max-width: none; }
+  .sent { all: unset; box-sizing: border-box; display: flex; gap: .6rem; align-items: flex-start; width: 100%; padding: .55rem .75rem; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; background: var(--card); line-height: 1.5; }
+  .sent:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .sent .flag { flex: none; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--ctl-border); color: var(--muted); margin-top: .15rem; }
+  .sent[aria-pressed="true"] { border-color: var(--warn); background: var(--warn-bg); }
+  .sent[aria-pressed="true"] .flag { color: var(--warn); border-color: var(--warn); }
+  .sent-fb { margin: .3rem 0 0 .2rem; font-size: .95rem; padding: .35rem .6rem; border-radius: 6px; }
+  .fb-ok { background: var(--ok-bg); color: var(--text); border-left: 4px solid var(--ok); }
+  .fb-bad { background: var(--bad-bg); color: var(--text); border-left: 4px solid var(--bad); }
+  .fb-ok strong { color: var(--ok); } .fb-bad strong { color: var(--bad); }
+  .score { font-weight: 700; font-size: 1.05rem; margin: .75rem 0 0; }
+
+  /* Quiz */
+  .quiz fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1.1rem 1rem; margin: 0 0 1rem; background: var(--card); }
+  .quiz legend { font-weight: 700; padding: 0 .3rem; font-size: 1.05rem; max-width: 70ch; }
+  .opt { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; margin: .4rem 0; cursor: pointer; max-width: 75ch; }
+  .opt input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; accent-color: var(--primary); }
+  .opt.is-correct { border: 2px solid var(--ok); background: var(--ok-bg); }
+  .opt.is-wrong { border: 2px solid var(--bad); background: var(--bad-bg); }
+  .q-fb { margin: .6rem 0 0; padding: .5rem .75rem; border-radius: 8px; }
+  .q-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+  /* Review */
+  .summary-box { background: var(--notice-bg); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: .9rem 1.1rem; max-width: 80ch; }
+  .review-q { margin: 0 0 1rem; max-width: 80ch; }
+  .lab-cta { display: grid; gap: 1rem; align-items: center; background: var(--card); border: 2px solid var(--primary); border-left-width: 10px; border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; box-shadow: var(--shadow); }
+  @media (min-width: 760px) { .lab-cta { grid-template-columns: 1fr auto; } }
+  .lab-cta h3 { margin: 0 0 .25rem; }
+  .lab-cta p { margin: 0; }
+  .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1rem; }
+  .pager a { max-width: 48%; }
+
+  /* Footer */
+  .site-footer { background: var(--surface); border-top: 4px solid var(--accent); padding: 1.5rem 0; font-size: .95rem; }
+  .site-footer p { margin: .2rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .flip.is-flipped .flip-inner { transform: none; }
+    .flip .face.back { transform: none; visibility: hidden; }
+    .flip.is-flipped .face.front { visibility: hidden; }
+    .flip.is-flipped .face.back { visibility: visible; }
+  }
+  @media print {
+    :root, [data-theme="dark"] { --bg: #fff; --surface: #fff; --card: #fff; --text: #000; --muted: #333; --border: #999; --link: #000; --primary: #000; --primary-ink: #fff; }
+    .skip, .hdr-btn, .hdr-nav, .progress-wrap, .sidebar, .done-row, .card-tools, .zoom-hint, .tablist, .tab-nav, .q-actions, .copy-row button, .pager, .scrim { display: none !important; }
+    .site-header { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; }
+    .layout { display: block; }
+    .tabpanel[hidden] { display: block !important; }
+    .flip-inner { transform: none !important; display: block; }
+    .face { position: static; transform: none !important; backface-visibility: visible; box-shadow: none; }
+    .face .hint { display: none; }
+    details > *:not(summary) { display: block; }
+    .lsec, .callout, figure, .act { break-inside: avoid; }
+  }
+
+</style>
+</head>
+<body data-lesson="lesson07" style="--domain: var(--d-prompting)">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <div class="hdr">
+      <a class="badge-code" href="index.html" aria-label="AI-101 course home"><abbr title="Artificial Intelligence" style="text-decoration:none">AI</abbr>-101</a>
+      <div class="hdr-title">
+        <p class="course">AI Data Validation Fundamentals for Educators</p>
+        <p class="line">Lesson 7: Meta prompting and prompt builders</p>
+      </div>
+      <button type="button" class="hdr-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lesson sections</span></button>
+      <button type="button" class="hdr-btn" id="theme-btn" aria-pressed="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Dark mode</span></button>
+    </div>
+    <nav class="hdr-nav" aria-label="Course">
+      <ul>
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="techniques.html">Technique launchpad</a></li>
+        <li><a href="lesson07.html" aria-current="page">Lesson 7</a></li>
+        <li><a href="lab07.html">Lab 7</a></li>
+        <li><a href="lesson06.html">Previous: Lesson 6</a></li><li><a href="lesson08.html">Next: Lesson 8</a></li>
+      </ul>
+    </nav>
+    <div class="progress-wrap">
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+      <span id="progress-text" aria-hidden="true"></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="sidebar" id="sidebar" aria-label="Lesson 7 sections">
+    <div class="side-inner">
+      <button type="button" class="btn btn-sm btn-ghost drawer-close" id="drawer-close">Close sections menu</button>
+      <h2>Lesson 7 sections</h2>
+      <ol class="sec-links"><li><a href="#intro"><span class="tick" aria-hidden="true"></span><span>1. Introduction<span class="sr-only sr-done"></span></span></a></li><li><a href="#objectives"><span class="tick" aria-hidden="true"></span><span>2. Learning objectives<span class="sr-only sr-done"></span></span></a></li><li><a href="#terms"><span class="tick" aria-hidden="true"></span><span>3. Key terms<span class="sr-only sr-done"></span></span></a></li><li><a href="#concepts"><span class="tick" aria-hidden="true"></span><span>4. Major concepts<span class="sr-only sr-done"></span></span></a></li><li><a href="#examples"><span class="tick" aria-hidden="true"></span><span>5. Examples and analogies<span class="sr-only sr-done"></span></span></a></li><li><a href="#activities"><span class="tick" aria-hidden="true"></span><span>6. Interactive activities<span class="sr-only sr-done"></span></span></a></li><li><a href="#demo"><span class="tick" aria-hidden="true"></span><span>7. Demonstration exercise<span class="sr-only sr-done"></span></span></a></li><li><a href="#spot"><span class="tick" aria-hidden="true"></span><span>8. Practice: spot the error<span class="sr-only sr-done"></span></span></a></li><li><a href="#quiz"><span class="tick" aria-hidden="true"></span><span>9. Knowledge check<span class="sr-only sr-done"></span></span></a></li><li><a href="#review"><span class="tick" aria-hidden="true"></span><span>10. Chapter review<span class="sr-only sr-done"></span></span></a></li></ol>
+      <h2>Go to</h2>
+      <div class="side-links"><a href="index.html">Course home</a><a href="lab07.html">Lab 7: Constructing interactive prompt refinement gates</a><a href="techniques.html">Technique launchpad</a></div>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    
+<div class="lesson-hero" style="--domain: var(--d-prompting)">
+  <p class="eyebrow">Lesson 7 of 10 · Technique 6</p>
+  <h1>Meta prompting and prompt builders</h1>
+  <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+  <ul class="facts" aria-label="Lesson facts"><li><strong>Category:</strong> College Policies</li><li><strong>Difficulty:</strong> Beginner</li><li><strong>Time:</strong> 20 minutes</li><li><strong>Lab:</strong> Lab 7, Constructing interactive prompt refinement gates</li></ul>
+  <div class="hero-actions"><a class="btn btn-primary" href="#intro">Start the lesson</a><a class="btn btn-ghost" href="lab07.html">Open Lab 7</a><a class="btn btn-ghost" href="techniques.html">Technique launchpad</a></div>
+  <details class="align"><summary>Workshop alignment</summary><p>Strategy Card 6 and Lab 7: Constructing Interactive Prompt Refinement Gates. Launchpad objective: Construct structured, zero-hallucination prompt templates via interactive &quot;Prompt Builders.&quot;</p></details>
+</div>
+    <section class="lsec" id="intro" aria-labelledby="intro-h"><h2 id="intro-h"><span class="snum" aria-hidden="true">1</span>Introduction</h2><div class="prose"><p>Many hallucinations begin before the model writes a single word. They begin with the request. "Write a syllabus for my AI class" leaves out the course level, length, learning outcomes, certification alignment, grading scheme, and college policies. The model cannot ask what you meant unless it is told to, so it fills every gap with plausible defaults. The result can describe a 16-week graduate course preparing students for an exam you never mentioned, with a final exam worth 60% scheduled on a date you never chose.</p>
+<p>Technique 6 attacks this problem at the source. A <strong>prompt builder</strong> is an interactive, controlled process that guides the user to supply the required facts and context before drafting begins. <strong>Meta-prompting</strong> uses a language model to engineer, structure, or refine the prompt itself. Together, they turn vague requests into structured inputs. The workshop explains why this works: instead of asking the AI to fill in missing context, prompt builders require the user to provide the facts the model should rely on, which makes the final prompt more precise and reduces the chance of hallucinated details.</p>
+<p>Prompt builders are especially valuable for recurring tasks such as faculty emails, lesson plans, and policy summaries. Once a good builder exists, every user gets the benefit of a well-structured prompt without needing to be a prompt engineering expert.</p>
+<p>In Lab 7, you will review a syllabus the model generated from a one-sentence request and flag every detail it invented. Then you will build a <strong>refinement gate</strong>: a prompt that tells the model not to write the syllabus yet, but to ask four questions first and assemble an optimized prompt for your approval.</p></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h"><span class="snum" aria-hidden="true">2</span>Learning objectives</h2><p>After completing this chapter and Lab 7, you will be able to:</p><p class="hint-text">Check each objective when you feel confident you can do it. Your checks are saved in this browser.</p><ul class="checklist"><li><label><input type="checkbox" class="obj-box" id="obj1"><span>Explain how vague requests cause the model to invent missing context.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj2"><span>Define meta-prompting and describe how a model can help build its own prompts.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj3"><span>Design a prompt builder with targeted questions that collect facts, audience, constraints, and format.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj4"><span>Construct a refinement gate that delays drafting until required inputs are supplied and approved.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj5"><span>Distinguish invented details from acceptable generic content in an AI draft.</span></label></li></ul><p class="meter-text" id="obj-meter" aria-live="polite"></p><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="terms" aria-labelledby="terms-h"><h2 id="terms-h"><span class="snum" aria-hidden="true">3</span>Key terms</h2><p>Try to define each term before you turn the card. Shuffle the deck to test yourself in a new order.</p><div class="card-tools"><button type="button" class="btn btn-sm btn-ghost shuffle-btn" aria-controls="terms-grid">Shuffle cards</button><button type="button" class="btn btn-sm btn-ghost show-all-btn" aria-controls="terms-grid" aria-pressed="false">Show all definitions</button></div><ul class="flip-grid" id="terms-grid"><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def1"><span class="flabel">Key term 1</span><span class="term">Meta-Prompting</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def1"><span class="flabel">Definition: Meta-Prompting</span><span class="def">Using a Large Language Model to engineer, structure, write, or calibrate high-quality prompt templates on behalf of the user.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def2"><span class="flabel">Key term 2</span><span class="term">Prompt Builder</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def2"><span class="flabel">Definition: Prompt Builder</span><span class="def">An interactive, controlled tool that guides a user to supply required facts and context before drafting, eliminating vague requests.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def3"><span class="flabel">Key term 3</span><span class="term">Refinement Gate</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def3"><span class="flabel">Definition: Refinement Gate</span><span class="def">A prompt instruction that prevents drafting until the model has asked its questions and the user has approved the assembled prompt.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def4"><span class="flabel">Key term 4</span><span class="term">Structured Input</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def4"><span class="flabel">Definition: Structured Input</span><span class="def">A request broken into labeled fields, such as audience, purpose, facts, tone, and format.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def5"><span class="flabel">Key term 5</span><span class="term">Required Field</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def5"><span class="flabel">Definition: Required Field</span><span class="def">An input the builder must collect before drafting, such as dates, policies, or learning outcomes.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def6"><span class="flabel">Key term 6</span><span class="term">Prompt Template</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def6"><span class="flabel">Definition: Prompt Template</span><span class="def">A reusable prompt with placeholders that are filled in with user-supplied values.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def7"><span class="flabel">Key term 7</span><span class="term">Invented Context</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def7"><span class="flabel">Definition: Invented Context</span><span class="def">Details the model supplies on its own when a request omits them, such as course length or grade weights.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def8"><span class="flabel">Key term 8</span><span class="term">Prompt Approval Step</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def8"><span class="flabel">Definition: Prompt Approval Step</span><span class="def">The point at which the user reviews the assembled prompt before any content is generated.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li></ul><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="concepts" aria-labelledby="concepts-h"><h2 id="concepts-h"><span class="snum" aria-hidden="true">4</span>Major concepts</h2><div class="prose"><figure class="fig"><button type="button" class="zoom-btn" data-caption="Figure 7.1 Prompt builders collect facts from the user first, then assemble a structured prompt for approval" aria-label="Enlarge image: Figure 7.1 Prompt builders collect facts from the user first, then assemble a structured prompt for approval"><img src="images/book-image32.jpg" alt="Figure 7.1 Prompt builders collect facts from the user first, then assemble a structured prompt for approval" loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button><figcaption>Figure 7.1 Prompt builders collect facts from the user first, then assemble a structured prompt for approval</figcaption></figure>
+<h3 id="h1">7.4.1 Vague Requests Invite Invention</h3>
+<p>A language model treats every gap in a request as something to complete. It does not know which details matter to you, so it supplies typical ones. In Lab 7, the instructor's entire request was "Write a syllabus for my AI class," with no level, length, outcomes, certification, or policies. The model responded with an invented course length, level, and certification, a fabricated grade weight and exam date, and a late-work policy attributed to the college. Only one sentence, "Students will explore foundational concepts in artificial intelligence," was generic without being invented.</p>
+<p>This distinction matters: <strong>vague is not the same as hallucinated.</strong> Generic statements may be weak, but they do not assert false facts. Invented specifics do.</p>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Illustration: A frustrated faculty member reviews an AI response to a vague request, beside notes showing how missing facts invite invented details." aria-label="Enlarge image: Illustration: A frustrated faculty member reviews an AI response to a vague request, beside notes showing how missing fa"><img src="images/book-image33.jpg" alt="Illustration: A frustrated faculty member reviews an AI response to a vague request, beside notes showing how missing facts invite invented details." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<h3 id="h2">7.4.2 What a Prompt Builder Collects</h3>
+<p>A good builder asks questions in four categories:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl3"><table><caption id="tbl3">Table: 7.4.2 What a Prompt Builder Collects</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Category</strong></th>
+<th scope="col"><strong>Example Questions</strong></th>
+<th scope="col"><strong>Why It Matters</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facts</td>
+<td>What dates, deadlines, or policies must be included exactly?</td>
+<td>Prevents invented specifics</td>
+</tr>
+<tr>
+<td>Audience</td>
+<td>Who will read this? What is their level?</td>
+<td>Prevents mismatched tone or complexity</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>What must be avoided? What length?</td>
+<td>Prevents scope creep</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Bullets, email, table, or lesson plan?</td>
+<td>Produces predictable output</td>
+</tr>
+</tbody>
+</table></div>
+<p>The facts category is the most important for validation. Every date, number, and policy in the final output should come from the user's answers, not from the model.</p>
+<h3 id="h4">7.4.3 Anatomy of a Refinement Gate</h3>
+<p>The Lab 7 base prompt shows the essential structure: "Do not write the syllabus yet. Ask me 4 questions sequentially to collect information regarding learning outcomes, certification alignment, focus area, and compliance standard, then assemble an optimized system prompt." A complete refinement gate has five elements:</p>
+<ol type="1">
+<li><p><strong>Delay:</strong> "Do not write the [deliverable] yet."</p></li>
+<li><p><strong>Questions:</strong> a fixed list, asked one at a time.</p></li>
+<li><p><strong>Wait:</strong> "Wait for each answer."</p></li>
+<li><p><strong>Assemble:</strong> build an optimized prompt that uses only the user's answers.</p></li>
+<li><p><strong>Approve:</strong> show the prompt for approval before generating, and "do not add any facts I did not supply."</p></li>
+</ol>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Infographic: Anatomy of a refinement gate. The AI delays drafting, asks questions one at a time, waits for each answer, assembles a prompt from the answers, and asks for approval." aria-label="Enlarge image: Infographic: Anatomy of a refinement gate. The AI delays drafting, asks questions one at a time, waits for each answer, "><img src="images/book-image34.jpg" alt="Infographic: Anatomy of a refinement gate. The AI delays drafting, asks questions one at a time, waits for each answer, assembles a prompt from the answers, and asks for approval." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<p>The approval step is a small but powerful checkpoint. It lets the user catch a misunderstanding before any content exists.</p>
+<h3 id="h5">7.4.4 Meta-Prompting: Letting the Model Help</h3>
+<p>Meta-prompting flips the usual relationship. Instead of writing the perfect prompt yourself, you ask the model to help design it. For example: "I need a prompt that produces accurate policy summaries for supervisors. Ask me what you need to know, then write a reusable prompt template with placeholders." The model is good at structure, so it can propose fields you might forget, such as "direct quotes or paraphrase?" The human remains responsible for the facts.</p>
+<p>Meta-prompting is also useful for improving existing prompts: "Here is my prompt and an output I did not like. Suggest three changes to the prompt that would prevent this problem."</p>
+<h3 id="h6">7.4.5 From Builder to Template</h3>
+<p>When a builder is used repeatedly, save the assembled prompt as a template with placeholders. The workshop's three builder examples each produce a precise final prompt:</p>
+<ul>
+<li><p><strong>Faculty email:</strong> "Write a concise email to first-years. Include the deadline of June 28, mention that no further extensions will be granted, and keep the tone supportive."</p></li>
+<li><p><strong>Security+ lesson:</strong> "Create a 10-minute lesson for beginners on multifactor authentication. Include definitions, benefits, one real-world example, and three questions. Avoid cryptography terms."</p></li>
+<li><p><strong>Policy summary:</strong> "Summarize Section 4.2 for supervisors in 5 bullets. Preserve all dates and rules exactly. Do not add information not present in the source."</p></li>
+</ul>
+<p>Each template includes a fact, an audience, a constraint, and a format. Compare these with the original vague requests, and the reduction in hallucination risk is obvious.</p>
+<h3 id="h7">7.4.6 Building Builders with Simple Web Tools</h3>
+<p>A prompt builder does not require an AI at all. A simple web form with labeled fields and a live preview of the assembled prompt, like the builder panels in each workshop lab, does the same job. Users fill in fields; the page combines them into a structured prompt; users copy it into the AI tool of their choice. Web-based builders have advantages: required fields can be enforced, wording is consistent across users, and templates can be updated centrally.</p>
+<h3 id="h8">7.4.7 Designing Good Builder Questions</h3>
+<p>Builder questions should collect information the model cannot know. Avoid questions about preferences that do not affect accuracy and prioritize questions whose answers would otherwise be invented. The Lab 7 quiz makes this point: a good builder question for an email ask, "What dates, deadlines, or policies must be included?" and not, "Which model do you prefer?"</p>
+<p>Good questions are specific, answerable in a sentence, and tied to a field in the final prompt. If an answer does not change the prompt, remove the question.</p>
+<h3 id="h9">7.4.8 Managing Shared Templates</h3>
+<p>Once a department shares prompt builders and templates, they become institutional assets and need light governance:</p>
+<ul>
+<li><p><strong>Owner:</strong> one person is responsible for each template's accuracy.</p></li>
+<li><p><strong>Version:</strong> templates that reference policies are updated when the policies change, and old versions are retired.</p></li>
+<li><p><strong>Test cases:</strong> each template is tested with two or three sample inputs before release, and again after edits.</p></li>
+<li><p><strong>Feedback channel:</strong> users report outputs that went wrong, and those reports feed Technique 8 (Chapter 9).</p></li>
+</ul>
+<p>A shared template library also levels the playing field. New staff members and adjunct faculty who are less experienced with AI get the same well-structured prompts as the most experienced users, which improves consistency and reduces errors across the institution.</p>
+<aside class="callout c-tip" aria-labelledby="co10"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Validation tip</p><h4 id="co10">The Four-Question Minimum</h4><p>For any recurring deliverable, write at least four builder questions: one each for facts, audience, constraints, and format. Add more only when a missing answer has caused an error before.</p></aside></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="examples" aria-labelledby="examples-h"><h2 id="examples-h"><span class="snum" aria-hidden="true">5</span>Examples and analogies</h2><div class="strategy"><figure class="fig portrait"><button type="button" class="zoom-btn" data-caption="Strategy graphic for Technique 6, Meta prompting." aria-label="Enlarge image: Strategy graphic for Technique 6, Meta prompting."><img src="images/graphic06-web.jpg" alt="Strategy graphic for Technique 6, Meta prompting. Full description follows the image." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button><figcaption>Strategy graphic for Technique 6, Meta prompting. <a href="graphic06.png">Open the full-resolution image (PNG file)</a></figcaption></figure><div><h3>Strategy card graphic</h3><p>This graphic summarizes the technique and the examples on the matching strategy card in the <a href="techniques.html">AI Validating Technique launchpad</a>.</p><details class="longdesc" open><summary>Text description of the graphic</summary><p>An infographic explaining that prompt builders collect details up front so the AI relies on your facts, not guesses. A four-step flow reads: define your need, answer builder questions, generate a strong prompt, get better results. Three examples show builder questions and the resulting prompt: a faculty email (audience, purpose, dates, tone) that produces an email about a June 28 extension with no further extensions; a Security+ lesson on multifactor authentication for beginners; and a policy summary of handbook Section 4.2 in five bullets that preserves all dates and rules and adds nothing not in the source. A closing panel lists the benefits: more clarity, accuracy, trust, and consistency.</p></details></div></div>
+
+<h3 id="scen-h">Real-world scenarios</h3><p>Step through each scenario. For each one, decide which error the technique catches before you read the outcome.</p><div class="tabs"><div class="tablist" role="tablist" aria-labelledby="scen-h"><button type="button" role="tab" class="tab" id="ex-tab1" aria-controls="ex-panel1" aria-selected="false" tabindex="-1">Example 1</button><button type="button" role="tab" class="tab" id="ex-tab2" aria-controls="ex-panel2" aria-selected="false" tabindex="-1">Example 2</button><button type="button" role="tab" class="tab" id="ex-tab3" aria-controls="ex-panel3" aria-selected="false" tabindex="-1">Example 3</button></div><div class="tabpanel" role="tabpanel" id="ex-panel1" aria-labelledby="ex-tab1" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co11"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 1 of 3</p><h4 id="co11">Faculty Email Prompt Builder Template</h4><p>A professor wants help rewriting an email. The builder asks: Who is the audience? What is the purpose? What dates, deadlines, or policies must be included? What tone? This generates: "Write a concise email to first-years. Include the deadline of June 28, mention that no further extensions will be granted, and keep the tone supportive." The date comes from the professor, not the model.</p></aside></div><div class="tabpanel" role="tabpanel" id="ex-panel2" aria-labelledby="ex-tab2" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co12"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 2 of 3</p><h4 id="co12">Cybersecurity Lesson Plan Prompt Builder</h4><p>An instructor wants a Security+ lesson. The builder asks for the topic, level, objectives, key terms, and examples. The resulting prompt reads: "Create a 10-minute lesson for beginners on multifactor authentication. Include definitions, benefits, one real-world example, and three questions. Avoid cryptography terms." The constraint prevents the lesson from drifting into advanced material.</p></aside></div><div class="tabpanel" role="tabpanel" id="ex-panel3" aria-labelledby="ex-tab3" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co13"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 3 of 3</p><h4 id="co13">Policy Summary Prompt Builder Constraints</h4><p>A manager needs a summary of a handbook section. The builder asks which section, the target audience, the format, and whether to use direct quotes or paraphrase. The result reads: "Summarize Section 4.2 for supervisors in 5 bullets. Preserve all dates and rules exactly. Do not add information not present in the source."</p></aside></div><div class="tab-nav"><button type="button" class="btn btn-sm btn-ghost tab-prev">Previous example</button><button type="button" class="btn btn-sm btn-ghost tab-next">Next example</button><span class="tab-pos sr-only" aria-live="polite"></span></div></div>
+<aside class="callout c-walk" aria-labelledby="co14"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Worked walkthrough</p><h3 id="co14">The Lab 7 Syllabus</h3><p>The instructor provided one sentence and no details. The draft claimed a 16-week graduate course preparing students for the CompTIA Security+ exam: invented length, level, and certification. It said students will explore foundational concepts in AI: generic, but not a hallucination. It set a final exam worth 60% on December 12: fabricated weight and date. It stated that late work is never accepted under college policy: an invented policy. A four-question builder asking about level and length, outcomes, certification alignment, and required policies and dates would have prevented every invented detail.</p></aside>
+<h3>Analogies</h3><div class="card-tools"><button type="button" class="btn btn-sm btn-ghost show-all-btn" aria-controls="an-grid" aria-pressed="false">Show all analogies</button></div><ul class="flip-grid" id="an-grid"><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an1"><span class="flabel">Analogy 1</span><span class="term">The Intake Form</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an1"><span class="flabel">The Intake Form</span><span class="def">A doctor&#x27;s office does not ask, &quot;What&#x27;s wrong?&quot; and then guess the rest. It uses an intake form: symptoms, medications, allergies, history. The form ensures the doctor has the facts before making decisions. A prompt builder is an intake form for your AI. It collects the facts before the model starts making decisions on your behalf.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an2"><span class="flabel">Analogy 2</span><span class="term">The Architect&#x27;s Client Interview</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an2"><span class="flabel">The Architect&#x27;s Client Interview</span><span class="def">An architect never starts drawing after hearing &quot;I want a house.&quot; They ask about budget, family size, lot, style, and must-haves, then present a design brief for approval before drafting plans. The refinement gate&#x27;s approval step is the design brief. Changes are cheap before drafting and expensive after.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an3"><span class="flabel">Analogy 3</span><span class="term">Mad Libs with Rules</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an3"><span class="flabel">Mad Libs with Rules</span><span class="def">A prompt template works like a fill-in-the-blank story, except that every blank must be filled with a real fact from the user, and the model is not allowed to add any blanks of its own. The structure stays the same; only the verified facts change.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li></ul><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="activities" aria-labelledby="activities-h"><h2 id="activities-h"><span class="snum" aria-hidden="true">6</span>Interactive activities</h2><p>Notes are saved in this browser only. Use <strong>Download my notes</strong> in the chapter review to keep a copy.</p><div class="act-grid"><article class="act" aria-labelledby="act1-h"><p class="c-label" style="color:var(--accent-text)">Activity A</p><h3 id="act1-h">Flip Strategy Card 6</h3><p>Flip the "Meta Prompting / Prompt Builders" card and step through its three examples. For each final prompt, underline the fact, the audience, the constraint, and the format.</p><div class="act-links"></div><label class="lbl" for="act1-notes">Your notes</label><textarea id="act1-notes" data-note="act1"></textarea><p class="saved" id="act1-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act1-done"> I completed this activity</label></article><article class="act" aria-labelledby="act2-h"><p class="c-label" style="color:var(--accent-text)">Activity B</p><h3 id="act2-h">Lab 7 Invented Detail Audit</h3><p>Launch Lab 7. Compare the syllabus draft with what the instructor actually provided and flag every invented detail. Select "Check My Audit." Note which sentence was generic but not invented, and explain the difference.</p><div class="act-links"><a class="btn btn-sm btn-ghost" href="lab07.html">Open Lab 7</a></div><label class="lbl" for="act2-notes">Your notes</label><textarea id="act2-notes" data-note="act2"></textarea><p class="saved" id="act2-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act2-done"> I completed this activity</label></article><article class="act" aria-labelledby="act3-h"><p class="c-label" style="color:var(--accent-text)">Activity C</p><h3 id="act3-h">Vague versus Built</h3><p>Choose a recurring request from your work. Submit it to an AI once as a one-sentence request, then again using a refinement gate with four questions. Count the invented specifics in each output.</p><div class="act-links"></div><label class="lbl" for="act3-notes">Your notes</label><textarea id="act3-notes" data-note="act3"></textarea><p class="saved" id="act3-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act3-done"> I completed this activity</label></article><article class="act" aria-labelledby="act4-h"><p class="c-label" style="color:var(--accent-text)">Activity D</p><h3 id="act4-h">Meta-Prompt a Template</h3><p>Ask an AI: "Help me design a reusable prompt builder for [task]. Ask me what you need to know, then propose the builder questions and a template with placeholders." Review its questions and remove any that do not affect accuracy.</p><div class="act-links"></div><label class="lbl" for="act4-notes">Your notes</label><textarea id="act4-notes" data-note="act4"></textarea><p class="saved" id="act4-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act4-done"> I completed this activity</label></article></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="demo" aria-labelledby="demo-h"><h2 id="demo-h"><span class="snum" aria-hidden="true">7</span>Demonstration exercise</h2><div class="demo"><h3>Build a Refinement Gate</h3><div class="demo-meta"><div><h4>Goal</h4><p>Demonstrate that collecting facts before drafting eliminates invented context.</p></div><div><h4>Materials</h4><p>Lab 7 (lab07.html), a recurring deliverable from your role, and an AI assistant.</p></div></div><h4>Steps</h4><p class="sr-only">Check off each step as you finish it.</p><ol class="steps"><li><label><input type="checkbox" class="step-box" id="step1"><span>Submit a one-sentence request for your deliverable. Highlight every specific detail you did not supply. Save as Version A.</span></label></li><li><label><input type="checkbox" class="step-box" id="step2"><span>In the Lab 7 builder, set the deliverable and four questions covering facts, audience, constraints, and format. Copy the assembled refinement gate.</span></label></li><li><label><input type="checkbox" class="step-box" id="step3"><span>Run the gate. Answer each question when asked. Review the assembled prompt and approve or correct it.</span></label></li><li><label><input type="checkbox" class="step-box" id="step4"><span>Let the model generate the deliverable. Save as Version B. Highlight any detail that did not come from your answers.</span></label></li><li><label><input type="checkbox" class="step-box" id="step5"><span>Complete the Lab 7 quiz and reflection and download your record.</span></label></li></ol><p class="meter-text" id="step-meter" aria-live="polite"></p><details class="reveal"><summary>Show the expected output</summary><div><p>Version B contains only details you supplied; Version A contains several invented specifics.</p></div></details><details class="reveal"><summary>Show the success criteria</summary><div><p>Your gate delays drafting, asks questions one at a time, and includes an approval step and a &quot;do not add facts&quot; rule.</p></div></details></div><aside class="callout c-prompt" aria-labelledby="pt15-h"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompt template</p><h4 id="pt15-h">Lab 7 Base Template</h4><div class="prompt-text" id="pt15">Do not write the syllabus yet. Ask me 4 questions sequentially to collect information regarding learning outcomes, certification alignment, focus area, and compliance standard, then assemble an optimized system prompt.</div><div class="copy-row"><button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="pt15">Copy prompt</button><span class="copy-status" role="status"></span></div></aside><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="spot" aria-labelledby="spot-h"><h2 id="spot-h"><span class="snum" aria-hidden="true">8</span>Practice: spot the error</h2><p>A faculty member answered a prompt builder, then the AI drafted the email. Flag every detail that did not come from the builder answers. Select each sentence you think is wrong to flag it, then select <strong>Check my audit</strong>. There is no time limit.</p><div class="spot" id="spot-app"><div class="sources"><h3>Verified source facts</h3><ul><li>Audience: first-year students.</li><li>Fact: the assignment deadline is extended to June 28.</li><li>Fact: no further extensions will be granted.</li><li>Tone: supportive.</li></ul></div><div class="draft"><h3>Find the details the builder never supplied</h3><ul class="sent-list"><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb1"><span class="flag">Not flagged</span><span>Your assignment deadline has been extended to June 28.</span></button><p class="sent-fb" id="sfb1" data-exp="Supplied in the builder answers." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb2"><span class="flag">Not flagged</span><span>Submissions after June 28 will lose 10% per day.</span></button><p class="sent-fb" id="sfb2" data-exp="Invented policy: no penalty was supplied." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb3"><span class="flag">Not flagged</span><span>No further extensions will be granted.</span></button><p class="sent-fb" id="sfb3" data-exp="Supplied in the builder answers." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb4"><span class="flag">Not flagged</span><span>The Dean’s office has applied this extension to all courses.</span></button><p class="sent-fb" id="sfb4" data-exp="Invented scope and authority: nothing in the answers says so." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb5"><span class="flag">Not flagged</span><span>We’re cheering you on as you finish strong!</span></button><p class="sent-fb" id="sfb5" data-exp="Matches the requested supportive tone." hidden></p></li></ul><div class="q-actions"><button type="button" class="btn btn-primary" id="spot-check">Check my audit</button><button type="button" class="btn btn-ghost" id="spot-reset">Start over</button></div><p class="score" id="spot-score" tabindex="-1" aria-live="polite"></p></div></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h"><span class="snum" aria-hidden="true">9</span>Knowledge check</h2><p>Answer each question, then check it for immediate feedback with an explanation. Retry as often as you like; nothing is graded.</p><div class="quiz" id="quiz-app"><fieldset data-answer="1"><legend>1. Why do vague requests lead to hallucinated details?</legend><label class="opt"><input type="radio" name="q1" value="0"><span>The model refuses vague requests</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The model fills missing context with plausible invented specifics</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Vague prompts are shorter</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>The model asks clarifying questions automatically</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Without the facts, the model supplies its own. Builders require the user to provide them." role="status" hidden></p></fieldset><fieldset data-answer="0"><legend>2. Which four categories should a prompt builder collect?</legend><label class="opt"><input type="radio" name="q2" value="0"><span>Facts, audience, constraints, format</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Tone, emoji, color, font</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Model, price, speed, region</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>Draft, review, approve, publish</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Facts is the most important category for validation: every date and rule should come from the user." role="status" hidden></p></fieldset><fieldset data-answer="0"><legend>3. Which list names the five elements of a refinement gate?</legend><label class="opt"><input type="radio" name="q3" value="0"><span>Delay, questions, wait, assemble, approve</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>Ask, answer, cite, score, send</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>Role, criterion, evidence, output, log</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>Curate, index, retrieve, inject, cite</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="The gate holds off drafting, asks one question at a time, waits, assembles from your answers, and asks for approval." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>4. How does meta-prompting divide the work?</legend><label class="opt"><input type="radio" name="q4" value="0"><span>The model supplies facts; the human formats</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>The model helps design the prompt structure; the human supplies and approves the facts</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>The human writes everything</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>The model approves its own prompt</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="The model is a good prompt engineer but not a reliable source of your facts." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>5. What makes a builder question worth keeping?</legend><label class="opt"><input type="radio" name="q5" value="0"><span>It is long and detailed</span></label><label class="opt"><input type="radio" name="q5" value="1"><span>Its answer changes the output and prevents a specific kind of invented detail</span></label><label class="opt"><input type="radio" name="q5" value="2"><span>It sounds formal</span></label><label class="opt"><input type="radio" name="q5" value="3"><span>It asks for the user’s opinion</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Keep questions whose answers the model would otherwise guess." role="status" hidden></p></fieldset><p class="score" id="quiz-score" aria-live="polite"></p></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="review" aria-labelledby="review-h"><h2 id="review-h"><span class="snum" aria-hidden="true">10</span>Chapter review</h2><div class="summary-box"><strong>Summary.</strong> Vague requests invite the model to invent missing context. Prompt builders collect facts, audience, constraints, and format from the user before drafting. Refinement gates delay drafting, ask questions one at a time, assemble a prompt from the user's answers, and require approval. Meta-prompting uses the model to help design these structures, while the human supplies the facts.</div><h3>Check for understanding</h3><p>Write a short answer to each question. Your answers are saved in this browser.</p><div class="review-q"><label class="lbl" for="rq1">1. Why is a generic statement different from a hallucinated one?</label><textarea id="rq1" data-note="rq1"></textarea><p class="saved" id="rq1-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq2">2. Name the four categories of information a builder should collect.</label><textarea id="rq2" data-note="rq2"></textarea><p class="saved" id="rq2-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq3">3. List the five elements of a refinement gate.</label><textarea id="rq3" data-note="rq3"></textarea><p class="saved" id="rq3-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq4">4. How does meta-prompting divide work between the model and the human?</label><textarea id="rq4" data-note="rq4"></textarea><p class="saved" id="rq4-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq5">5. What makes a builder question worth keeping?</label><textarea id="rq5" data-note="rq5"></textarea><p class="saved" id="rq5-saved" aria-live="polite"></p></div><div class="q-actions"><button type="button" class="btn btn-primary" id="download-notes">Download my notes (TXT file)</button><button type="button" class="btn btn-ghost" id="reset-progress">Clear my progress for this lesson</button></div><div class="lab-cta"><div><h3>Next: Lab 7, Constructing interactive prompt refinement gates</h3><p>Apply this chapter in a hands-on lab. Lab times are planning estimates, never limits.</p></div><a class="btn btn-primary" href="lab07.html">Open Lab 7: Constructing interactive prompt refinement gates</a></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section>
+    <nav class="pager" aria-label="Previous and next lesson"><a class="btn btn-ghost" href="lesson06.html">&larr; Lesson 6: Use smaller steps</a><a class="btn btn-primary" href="lesson08.html">Lesson 8: Cross-check multiple sources &rarr;</a></nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AI-101: AI Data Validation Fundamentals for Educators</strong> · Lesson 7 of 10</p>
+    <p>Moraine Valley Community College · Content adapted from <cite>AI Validation Techniques Beyond Accuracy</cite>, Chapter 7.</p>
+    <p><a href="index.html#accessibility">Accessibility and accommodations</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+  <div class="lb-inner">
+    <div class="lb-bar"><p id="lb-cap"></p><button type="button" class="btn btn-sm btn-primary" id="lb-close">Close image</button></div>
+    <img id="lb-img" src="data:," alt="">
+  </div>
+</dialog>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var KEY = "ai101-" + document.body.getAttribute("data-lesson");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var state = load();
+  state.done = state.done || {}; state.obj = state.obj || {}; state.notes = state.notes || {}; state.acts = state.acts || {}; state.steps = state.steps || {};
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function announce(msg) { var a = $("#announcer"); a.textContent = ""; setTimeout(function () { a.textContent = msg; }, 50); }
+
+  /* Theme */
+  var tbtn = $("#theme-btn");
+  function syncTheme() { tbtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false"); }
+  syncTheme();
+  tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ai101-theme", next); } catch (e) {}
+    syncTheme();
+  });
+
+  /* Sticky header offset */
+  var hdr = $(".site-header");
+  function setHeaderH() { root.style.setProperty("--header-h", getComputedStyle(hdr).position === "sticky" ? hdr.offsetHeight + "px" : "0px"); }
+  setHeaderH(); window.addEventListener("resize", setHeaderH);
+  document.addEventListener("focusin", function (e) {
+    if (getComputedStyle(hdr).position !== "sticky" || hdr.contains(e.target) || e.target.closest("dialog")) return;
+    var r = e.target.getBoundingClientRect();
+    if (r.top < hdr.offsetHeight + 8) window.scrollBy(0, r.top - hdr.offsetHeight - 16);
+  });
+
+  /* Drawer navigation (narrow screens) */
+  var side = $("#sidebar"), menuBtn = $("#menu-btn"), closeBtn = $("#drawer-close"), scrim = null;
+  function isDrawer() { return window.matchMedia("(max-width: 999px)").matches; }
+  function openDrawer() {
+    side.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true");
+    scrim = document.createElement("div"); scrim.className = "scrim"; scrim.addEventListener("click", closeDrawer); document.body.appendChild(scrim);
+    $("#main").setAttribute("inert", ""); $(".site-footer").setAttribute("inert", "");
+    closeBtn.focus();
+  }
+  function closeDrawer(noFocus) {
+    side.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+    if (scrim) { scrim.remove(); scrim = null; }
+    $("#main").removeAttribute("inert"); $(".site-footer").removeAttribute("inert");
+    if (noFocus !== true) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", function () { side.classList.contains("open") ? closeDrawer() : openDrawer(); });
+  closeBtn.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && side.classList.contains("open")) closeDrawer(); });
+  $$("#sidebar a[href^='#']").forEach(function (a) { a.addEventListener("click", function () { if (isDrawer()) closeDrawer(true); }); });
+  window.addEventListener("resize", function () { if (!isDrawer() && side.classList.contains("open")) closeDrawer(true); });
+
+  /* Section progress */
+  var sections = $$(".lsec");
+  function renderProgress() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var d = !!state.done[s.id]; if (d) n++;
+      var b = $(".mark-done", s); if (b) { b.setAttribute("aria-pressed", d ? "true" : "false"); b.lastChild.textContent = d ? " Section complete" : " Mark section complete"; }
+      var t = $('#sidebar a[href="#' + s.id + '"] .tick'); if (t) { t.textContent = d ? "\u2713" : ""; var sr = $('#sidebar a[href="#' + s.id + '"] .sr-done'); if (sr) sr.textContent = d ? " (complete)" : ""; }
+    });
+    var pct = Math.round(n / sections.length * 100);
+    $("#progress-fill").style.width = pct + "%";
+    $("#progress-text").textContent = n + " of " + sections.length + " sections complete";
+    $("#progress-track").setAttribute("aria-valuenow", pct);
+    $("#progress-track").setAttribute("aria-valuetext", n + " of " + sections.length + " sections complete");
+  }
+  $$(".mark-done").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.closest(".lsec").id; state.done[id] = !state.done[id]; save(state); renderProgress();
+      announce(state.done[id] ? "Section marked complete." : "Section marked not complete.");
+    });
+  });
+  renderProgress();
+
+  /* Scrollspy */
+  if ("IntersectionObserver" in window) {
+    var links = {}; $$("#sidebar .sec-links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          links[en.target.id].setAttribute("aria-current", "location");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* Objectives checklist */
+  function renderObj() {
+    var boxes = $$(".obj-box"), n = 0;
+    boxes.forEach(function (b) { b.checked = !!state.obj[b.id]; if (b.checked) n++; });
+    var m = $("#obj-meter"); if (m) m.textContent = "You can do " + n + " of " + boxes.length + " objectives.";
+  }
+  $$(".obj-box").forEach(function (b) { b.addEventListener("change", function () { state.obj[b.id] = b.checked; save(state); renderObj(); }); });
+  renderObj();
+
+  /* Flip cards */
+  function setFlip(card, on, moveFocus) {
+    card.classList.toggle("is-flipped", on);
+    var fb = $(".face-btn", card), front = $(".front", card), back = $(".back", card);
+    fb.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { front.setAttribute("inert", ""); back.removeAttribute("inert"); back.removeAttribute("aria-hidden"); if (moveFocus) $(".back-btn", card).focus(); }
+    else { back.setAttribute("inert", ""); back.setAttribute("aria-hidden", "true"); front.removeAttribute("inert"); if (moveFocus) fb.focus(); }
+  }
+  $$(".flip").forEach(function (card) {
+    setFlip(card, false, false);
+    $(".face-btn", card).addEventListener("click", function () { setFlip(card, true, true); });
+    $(".back-btn", card).addEventListener("click", function () { setFlip(card, false, true); });
+  });
+  $$(".show-all-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("aria-controls"));
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      grid.classList.toggle("show-all", on);
+      $$(".flip", grid).forEach(function (c) {
+        c.classList.remove("is-flipped");
+        var front = $(".front", c), back = $(".back", c), fb = $(".face-btn", c);
+        if (on) { front.removeAttribute("inert"); back.removeAttribute("inert"); back.removeAttribute("aria-hidden"); fb.setAttribute("tabindex", "-1"); fb.removeAttribute("aria-expanded"); }
+        else { fb.removeAttribute("tabindex"); setFlip(c, false, false); }
+      });
+      announce(on ? "All cards show both sides." : "Cards are back to flip mode.");
+    });
+  });
+  $$(".shuffle-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("aria-controls"));
+      var items = $$(":scope > li", grid);
+      for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); grid.appendChild(items[j]); items.splice(j, 1); }
+      $$(".flip", grid).forEach(function (c) { if (!grid.classList.contains("show-all")) setFlip(c, false, false); });
+      announce("Cards shuffled and turned face down.");
+    });
+  });
+
+  /* Tabs */
+  $$(".tabs").forEach(function (tw) {
+    var tabs = $$('[role="tab"]', tw);
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      var pos = $(".tab-pos", tw); if (pos) pos.textContent = "Example " + (i + 1) + " of " + tabs.length;
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = null;
+        if (e.key === "ArrowRight") k = (i + 1) % tabs.length; else if (e.key === "ArrowLeft") k = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") k = 0; else if (e.key === "End") k = tabs.length - 1;
+        if (k !== null) { e.preventDefault(); select(k, true); }
+      });
+    });
+    var prev = $(".tab-prev", tw), next = $(".tab-next", tw);
+    function cur() { return tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; }); }
+    if (prev) prev.addEventListener("click", function () { select((cur() - 1 + tabs.length) % tabs.length, false); });
+    if (next) next.addEventListener("click", function () { select((cur() + 1) % tabs.length, false); });
+    select(0, false);
+  });
+
+  /* Notes (activities, review answers) */
+  var timers = {};
+  $$("textarea[data-note]").forEach(function (ta) {
+    var k = ta.getAttribute("data-note"), st = document.getElementById(ta.id + "-saved");
+    ta.value = state.notes[k] || "";
+    ta.addEventListener("input", function () {
+      clearTimeout(timers[k]);
+      timers[k] = setTimeout(function () { state.notes[k] = ta.value; save(state); if (st) st.textContent = "Saved in this browser."; }, 500);
+    });
+  });
+  $$(".act-done").forEach(function (cb) {
+    var card = cb.closest(".act");
+    cb.checked = !!state.acts[cb.id]; card.classList.toggle("is-done", cb.checked);
+    cb.addEventListener("change", function () { state.acts[cb.id] = cb.checked; save(state); card.classList.toggle("is-done", cb.checked); });
+  });
+  $$(".step-box").forEach(function (cb) {
+    cb.checked = !!state.steps[cb.id];
+    cb.addEventListener("change", function () {
+      state.steps[cb.id] = cb.checked; save(state);
+      var all = $$(".step-box"), n = all.filter(function (x) { return x.checked; }).length;
+      $("#step-meter").textContent = n + " of " + all.length + " steps done.";
+    });
+  });
+  if ($("#step-meter")) { var sb = $$(".step-box"); $("#step-meter").textContent = sb.filter(function (x) { return x.checked; }).length + " of " + sb.length + " steps done."; }
+
+  /* Copy buttons */
+  $$(".copy-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var src = document.getElementById(b.getAttribute("data-copy")), txt = src.innerText, st = b.parentNode.querySelector(".copy-status");
+      function ok() { st.textContent = "Copied to the clipboard."; }
+      function fail() {
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand("copy") ? ok() : (st.textContent = "Text selected. Press Control+C or Command+C."); } catch (e) { st.textContent = "Text selected. Press Control+C or Command+C."; }
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, fail); else fail();
+    });
+  });
+
+  /* Lightbox */
+  var dlg = $("#lightbox"), lbImg = $("#lb-img"), lbCap = $("#lb-cap"), lastZoom = null;
+  $$(".zoom-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var img = $("img", b); lastZoom = b;
+      lbImg.src = img.getAttribute("src"); lbImg.alt = img.alt; lbCap.textContent = b.getAttribute("data-caption") || "";
+      if (dlg.showModal) dlg.showModal(); else window.open(img.src, "_blank");
+      $("#lb-close").focus();
+    });
+  });
+  $("#lb-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("close", function () { if (lastZoom) lastZoom.focus(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* Spot the error */
+  var spot = $("#spot-app");
+  if (spot) {
+    var sents = $$(".sent", spot);
+    sents.forEach(function (s) {
+      s.addEventListener("click", function () {
+        if (spot.classList.contains("checked")) return;
+        var on = s.getAttribute("aria-pressed") !== "true";
+        s.setAttribute("aria-pressed", on ? "true" : "false");
+        $(".flag", s).textContent = on ? "Flagged" : "Not flagged";
+      });
+    });
+    $("#spot-check").addEventListener("click", function () {
+      var right = 0;
+      spot.classList.add("checked");
+      sents.forEach(function (s) {
+        var flagged = s.getAttribute("aria-pressed") === "true", isErr = s.getAttribute("data-err") === "1";
+        var fb = document.getElementById(s.getAttribute("aria-describedby").split(" ")[0]);
+        var ok = flagged === isErr; if (ok) right++;
+        var verdict = isErr ? (flagged ? "Correct: you flagged an error." : "Missed: this sentence has a problem.") : (flagged ? "False alarm: this sentence is supported." : "Correct: this sentence is supported.");
+        fb.className = "sent-fb " + (ok ? "fb-ok" : "fb-bad");
+        fb.innerHTML = "<strong>" + verdict + "</strong> " + fb.getAttribute("data-exp");
+        fb.hidden = false; s.setAttribute("aria-disabled", "true");
+      });
+      var sc = $("#spot-score"); sc.textContent = "You judged " + right + " of " + sents.length + " sentences correctly.";
+      sc.focus();
+      state.spot = right + "/" + sents.length; save(state);
+    });
+    $("#spot-reset").addEventListener("click", function () {
+      spot.classList.remove("checked");
+      sents.forEach(function (s) {
+        s.setAttribute("aria-pressed", "false"); s.removeAttribute("aria-disabled"); $(".flag", s).textContent = "Not flagged";
+        var fb = document.getElementById(s.getAttribute("aria-describedby").split(" ")[0]); fb.hidden = true; fb.textContent = "";
+      });
+      $("#spot-score").textContent = ""; sents[0].focus();
+    });
+  }
+
+  /* Quiz */
+  var quiz = $("#quiz-app");
+  if (quiz) {
+    var qs = $$("fieldset", quiz);
+    function tally() {
+      var answered = qs.filter(function (f) { return f.getAttribute("data-result"); }).length;
+      var correct = qs.filter(function (f) { return f.getAttribute("data-result") === "1"; }).length;
+      $("#quiz-score").textContent = answered ? ("Score: " + correct + " of " + qs.length + (answered < qs.length ? " (" + (qs.length - answered) + " not yet checked)" : "")) : "";
+      if (answered === qs.length) { state.quiz = correct + "/" + qs.length; save(state); }
+    }
+    qs.forEach(function (f) {
+      var fb = $(".q-fb", f);
+      $(".q-check", f).addEventListener("click", function () {
+        var sel = $("input:checked", f);
+        $$(".opt", f).forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); var m = $(".mark", o); if (m) m.remove(); });
+        if (!sel) { fb.hidden = false; fb.className = "q-fb fb-bad"; fb.innerHTML = "<strong>Choose an answer first.</strong>"; return; }
+        var ok = sel.value === f.getAttribute("data-answer");
+        var correctOpt = $('input[value="' + f.getAttribute("data-answer") + '"]', f).closest(".opt");
+        correctOpt.classList.add("is-correct"); correctOpt.insertAdjacentHTML("beforeend", '<span class="mark sr-only"> (correct answer)</span>');
+        if (!ok) { sel.closest(".opt").classList.add("is-wrong"); sel.closest(".opt").insertAdjacentHTML("beforeend", '<span class="mark sr-only"> (your answer)</span>'); }
+        fb.hidden = false; fb.className = "q-fb " + (ok ? "fb-ok" : "fb-bad");
+        fb.innerHTML = "<strong>" + (ok ? "Correct." : "Not quite.") + "</strong> " + fb.getAttribute("data-exp");
+        f.setAttribute("data-result", ok ? "1" : "0"); tally();
+      });
+      $(".q-retry", f).addEventListener("click", function () {
+        $$("input", f).forEach(function (i) { i.checked = false; });
+        $$(".opt", f).forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); var m = $(".mark", o); if (m) m.remove(); });
+        fb.hidden = true; f.removeAttribute("data-result"); tally(); $("input", f).focus();
+      });
+    });
+  }
+
+  /* Download notes */
+  var dl = $("#download-notes");
+  if (dl) dl.addEventListener("click", function () {
+    var L = [];
+    L.push(document.title); L.push("Exported " + new Date().toLocaleString()); L.push("");
+    L.push("LEARNING OBJECTIVES"); $$(".obj-box").forEach(function (b) { L.push((b.checked ? "[x] " : "[ ] ") + b.parentNode.textContent.trim()); }); L.push("");
+    L.push("ACTIVITY NOTES"); $$(".act").forEach(function (a) {
+      var t = $("h3", a).textContent.trim(), ta = $("textarea", a), cb = $(".act-done", a);
+      L.push("- " + t + (cb && cb.checked ? " (done)" : "")); if (ta && ta.value.trim()) L.push("  " + ta.value.trim().replace(/\n/g, "\n  "));
+    }); L.push("");
+    if (state.spot) L.push("Spot-the-error score: " + state.spot);
+    if (state.quiz) L.push("Knowledge check score: " + state.quiz);
+    L.push(""); L.push("CHECK FOR UNDERSTANDING");
+    $$(".review-q").forEach(function (q) { L.push($("label", q).textContent.trim()); L.push("  " + ($("textarea", q).value.trim() || "(no answer yet)").replace(/\n/g, "\n  ")); });
+    var blob = new Blob([L.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = document.body.getAttribute("data-lesson") + "-notes.txt";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    announce("Your notes were downloaded as a text file.");
+  });
+  var rs = $("#reset-progress");
+  if (rs) rs.addEventListener("click", function () {
+    if (rs.getAttribute("data-armed") !== "1") {
+      rs.setAttribute("data-armed", "1"); rs.textContent = "Select again to confirm: clear my progress";
+      announce("Select the button again to clear your progress and notes for this lesson.");
+      setTimeout(function () { rs.removeAttribute("data-armed"); rs.textContent = "Clear my progress for this lesson"; }, 6000);
+      return;
+    }
+    rs.removeAttribute("data-armed"); rs.textContent = "Clear my progress for this lesson";
+    state = { done: {}, obj: {}, notes: {}, acts: {}, steps: {} }; save(state);
+    $$("textarea[data-note]").forEach(function (t) { t.value = ""; });
+    $$(".act-done, .step-box").forEach(function (c) { c.checked = false; c.dispatchEvent(new Event("change")); });
+    state = { done: {}, obj: {}, notes: {}, acts: {}, steps: {} }; save(state);
+    renderProgress(); renderObj(); announce("Your progress for this lesson was cleared.");
+  });
+})();
+
+</script>
+</body>
+</html>

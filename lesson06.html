@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: Use smaller steps | AI-101: AI Data Validation Fundamentals for Educators</title>
+<meta name="description" content="AI-101 Lesson 6: Use smaller steps. Textbook chapter 6 with interactive key terms, scenarios, activities, a spot-the-error drill, and a knowledge check.">
+<script>
+  (function () { var t = "light"; try { t = localStorage.getItem("ai101-theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f3f6fb; --card: #ffffff; --text: #16202e; --muted: #4a5566;
+    --border: #c6cfdc; --ctl-border: #5b6b80;
+    --primary: #0047ab; --primary-ink: #ffffff; --link: #0047ab;
+    --accent: #00a86b; --accent-text: #006b45;
+    --header-bg: #0047ab; --header-ink: #ffffff;
+    --focus: #0047ab; --focus-halo: #ffffff;
+    --chip-bg: #eef2f8; --chip-text: #253247;
+    --notice-bg: #e8f6ef; --notice-border: #006b45;
+    --d-foundations: #5e3696; --d-foundations-bg: #f2ecfa;
+    --d-grounding: #0047ab;   --d-grounding-bg: #e9f0fb;
+    --d-prompting: #8a4500;   --d-prompting-bg: #fbf0e4;
+    --d-review: #006b45;      --d-review-bg: #e6f5ee;
+    --ok: #006b45; --ok-bg: #e6f5ee; --bad: #b3261e; --bad-bg: #fdecea; --warn: #8a4500; --warn-bg: #fbf0e4;
+    --shadow: 0 1px 3px rgba(16, 24, 40, .12);
+    --radius: 10px;
+    --header-h: 0px;
+    --side-w: 270px;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1522; --surface: #142033; --card: #18263b; --text: #e9eef6; --muted: #b9c4d4;
+    --border: #3c4f6b; --ctl-border: #8796ad;
+    --primary: #8fb6ff; --primary-ink: #0b1220; --link: #a9c7ff;
+    --accent: #3fcf93; --accent-text: #5fdcaa;
+    --header-bg: #0b2a5c; --header-ink: #ffffff;
+    --focus: #ffd166; --focus-halo: #0e1522;
+    --chip-bg: #22324b; --chip-text: #dbe4f1;
+    --notice-bg: #12302a; --notice-border: #5fdcaa;
+    --d-foundations: #cdb4f3; --d-foundations-bg: #2a2342;
+    --d-grounding: #a9c7ff;   --d-grounding-bg: #1b2c4a;
+    --d-prompting: #f4bd7e;   --d-prompting-bg: #3a2a18;
+    --d-review: #6fe0b1;      --d-review-bg: #123629;
+    --ok: #6fe0b1; --ok-bg: #123629; --bad: #ffb4ab; --bad-bg: #3d1a17; --warn: #f4bd7e; --warn-bg: #3a2a18;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 Arial, Helvetica, sans-serif; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); border-radius: 4px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 8px; top: -100px; z-index: 200; background: var(--card); color: var(--text); padding: .6rem 1rem; border: 2px solid var(--focus); border-radius: 6px; font-weight: 700; }
+  .skip:focus { top: 8px; }
+  .wrap { width: min(1280px, 100% - 2rem); margin-inline: auto; }
+  .ico { width: 1.25em; height: 1.25em; flex: none; }
+  img { max-width: 100%; height: auto; }
+
+  /* Header (matches course homepage) */
+  .site-header { background: var(--header-bg); color: var(--header-ink); z-index: 50; }
+  @media (min-width: 760px) and (min-height: 560px) { .site-header { position: sticky; top: 0; } }
+  .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .7rem 0; }
+  .badge-code { background: #ffffff; color: #0047ab; font-weight: 700; padding: .2rem .6rem; border-radius: 6px; letter-spacing: .02em; text-decoration: none; }
+  .hdr-title { flex: 1 1 18rem; min-width: 0; }
+  .hdr-title p { margin: 0; }
+  .hdr-title .course { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+  .hdr-title .line { font-size: .9rem; }
+  .hdr-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .9rem; border: 2px solid #ffffff; border-radius: 999px; background: transparent; color: #ffffff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .hdr-btn:focus-visible, .hdr-nav a:focus-visible, .badge-code:focus-visible { outline-color: #ffd166; box-shadow: none; }
+  .menu-btn { display: none; }
+  .hdr-nav ul { list-style: none; margin: 0; padding: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+  .hdr-nav a { color: #ffffff; font-size: .95rem; display: inline-block; padding: .2rem 0; }
+  .hdr-nav a[aria-current="page"] { font-weight: 700; }
+  .progress-wrap { display: flex; align-items: center; gap: .75rem; padding: 0 0 .7rem; font-size: .9rem; }
+  .progress-track { flex: 1; max-width: 340px; height: 10px; background: rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.7); }
+  .progress-fill { height: 100%; width: 0; background: #ffffff; transition: width .3s; }
+
+  /* Layout */
+  .layout { display: grid; gap: 2rem; padding: 1.5rem 0 2rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: var(--side-w) minmax(0, 1fr); } }
+  .layout > main { min-width: 0; }
+  main { overflow-wrap: break-word; }
+  .sidebar { font-size: .95rem; }
+  @media (min-width: 1000px) {
+    .sidebar { position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; max-height: calc(100vh - var(--header-h) - 2rem); overflow: auto; }
+  }
+  .side-inner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+  .side-inner h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .side-inner ol { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .side-inner li a { display: flex; gap: .5rem; align-items: flex-start; padding: .35rem .5rem; border-radius: 6px; text-decoration: none; color: var(--text); min-height: 32px; }
+  .side-inner li a:hover { background: var(--chip-bg); }
+  .side-inner li a[aria-current="location"] { background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .side-inner .tick { flex: none; width: 1.2rem; text-align: center; color: var(--accent-text); font-weight: 700; }
+  .side-inner a[aria-current="location"] .tick { color: inherit; }
+  .side-links a { display: block; padding: .3rem 0; }
+  @media (max-width: 999px) {
+    .menu-btn { display: inline-flex; }
+    .sidebar { position: fixed; inset: 0 auto 0 0; width: min(320px, 88vw); z-index: 120; background: var(--bg); padding: 1rem; overflow: auto; transform: translateX(-105%); transition: transform .25s; box-shadow: 4px 0 18px rgba(0,0,0,.25); visibility: hidden; }
+    .sidebar.open { transform: none; visibility: visible; }
+    .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 110; }
+    .side-inner .drawer-close { display: inline-flex !important; }
+  }
+  .side-inner .drawer-close { display: none; margin-bottom: .75rem; }
+
+  /* Lesson hero */
+  .lesson-hero { background: var(--surface); border: 1px solid var(--border); border-left: 8px solid var(--domain); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-bottom: 1.5rem; }
+  .lesson-hero .eyebrow { margin: 0; font-weight: 700; color: var(--accent-text); }
+  .lesson-hero h1 { font-size: clamp(1.7rem, 2.4vw + 1rem, 2.5rem); margin: .3rem 0 .6rem; }
+  .tag { display: inline-block; margin: 0; font-size: .85rem; font-weight: 700; padding: .15rem .6rem; border-radius: 6px; border: 1px solid currentColor; }
+  .tag-foundations { color: var(--d-foundations); background: var(--d-foundations-bg); }
+  .tag-grounding { color: var(--d-grounding); background: var(--d-grounding-bg); }
+  .tag-prompting { color: var(--d-prompting); background: var(--d-prompting-bg); }
+  .tag-review { color: var(--d-review); background: var(--d-review-bg); }
+  .facts { list-style: none; padding: 0; margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .facts li { background: var(--card); border: 1px solid var(--ctl-border); border-radius: 999px; padding: .25rem .8rem; font-size: .92rem; }
+  .facts strong { color: var(--link); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .align { margin-top: 1rem; font-size: .95rem; }
+  .align summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+
+  /* Sections */
+  .lsec { padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--border); }
+  .lsec > h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.65rem; margin: 0 0 1rem; }
+  .lsec > h2 .snum { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: 1rem; }
+  .lsec h3 { font-size: 1.3rem; margin: 1.6rem 0 .5rem; }
+  .lsec h4 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
+  .prose { max-width: 75ch; }
+  .lsec p, .lsec li { max-width: 75ch; }
+  .lsec li + li { margin-top: .3rem; }
+  .done-row { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .45rem .95rem; border-radius: 8px; text-decoration: none; border: 2px solid var(--primary); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: var(--primary-ink); }
+  .btn-ghost { background: transparent; color: var(--link); }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn-ghost:hover { background: var(--chip-bg); }
+  .btn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .btn-sm { min-height: 36px; padding: .25rem .7rem; font-size: .92rem; }
+
+  /* Figures */
+  figure.fig { margin: 1.5rem 0; max-width: 820px; }
+  figure.fig.portrait { max-width: 560px; }
+  .zoom-btn { display: block; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); cursor: zoom-in; width: 100%; overflow: hidden; position: relative; }
+  .zoom-btn img { display: block; width: 100%; }
+  .zoom-hint { position: absolute; right: .5rem; bottom: .5rem; background: rgba(11,18,32,.85); color: #fff; font-size: .85rem; font-weight: 700; padding: .2rem .55rem; border-radius: 6px; }
+  figure.fig figcaption { font-size: .93rem; color: var(--muted); margin-top: .45rem; }
+  .longdesc { margin-top: .5rem; font-size: .95rem; }
+  .longdesc summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 32px; }
+  dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.lightbox::backdrop { background: rgba(0,0,0,.8); }
+  .lb-inner { background: var(--card); border-radius: var(--radius); padding: .75rem; display: flex; flex-direction: column; gap: .5rem; max-height: 94vh; }
+  .lb-inner img { max-height: calc(94vh - 6rem); width: auto; max-width: 100%; object-fit: contain; align-self: center; }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .lb-bar p { margin: 0; font-size: .95rem; }
+  .strategy { display: grid; gap: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
+  @media (min-width: 900px) { .strategy { grid-template-columns: minmax(260px, 380px) 1fr; align-items: start; } }
+  .strategy figure.fig { margin: 0; }
+  .strategy h3 { margin-top: 0; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; position: relative; margin: 1rem 0 1.25rem; }
+  td, th { position: relative; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .97rem; }
+  caption { text-align: left; font-weight: 700; padding: .4rem 0; font-family: Georgia, serif; }
+  th, td { border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--chip-bg); }
+
+  /* Callouts */
+  .callout { border: 1px solid var(--border); border-left: 6px solid var(--c, var(--primary)); background: var(--cbg, var(--surface)); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1.25rem 0; max-width: 80ch; }
+  .callout .c-label { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--c, var(--primary)); margin: 0; }
+  .callout h3, .callout h4 { margin: .15rem 0 .45rem; font-size: 1.15rem; }
+  .callout p:last-child { margin-bottom: 0; }
+  .c-tip { --c: var(--accent-text); --cbg: var(--notice-bg); }
+  .c-caution { --c: var(--bad); --cbg: var(--bad-bg); }
+  .c-example { --c: var(--d-grounding); --cbg: var(--d-grounding-bg); }
+  .c-analogy { --c: var(--d-foundations); --cbg: var(--d-foundations-bg); }
+  .c-prompt { --c: var(--d-prompting); --cbg: var(--d-prompting-bg); }
+  .c-walk { --c: var(--d-review); --cbg: var(--d-review-bg); }
+  .prompt-text { font-family: "Courier New", Courier, monospace; font-size: .95rem; background: var(--card); border: 1px dashed var(--ctl-border); border-radius: 8px; padding: .7rem .85rem; white-space: pre-wrap; margin: .5rem 0; }
+  .copy-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .copy-status { font-weight: 700; color: var(--ok); }
+
+  /* Objectives checklist */
+  .checklist { list-style: none; padding: 0; margin: .5rem 0; }
+  .checklist li { margin: 0 0 .5rem; }
+  .checklist label { display: flex; gap: .7rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; max-width: 75ch; }
+  .checklist input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; accent-color: var(--primary); }
+  .checklist input:checked + span { color: var(--muted); }
+  .meter-text { font-weight: 700; margin: .5rem 0; }
+
+  /* Flip cards */
+  .card-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .25rem 0 1rem; }
+  .flip-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .flip-grid > li { max-width: none; margin: 0; }
+  .flip { display: block; min-height: 190px; perspective: 1000px; border-radius: var(--radius); }
+  .flip-inner { position: relative; display: grid; min-height: 190px; transition: transform .5s; transform-style: preserve-3d; }
+  .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+  .face-btn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: .4rem; width: 100%; height: 100%; cursor: pointer; }
+  .face-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius); padding: 1rem; border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: .45rem; }
+  .face.front { background: var(--card); border-top: 6px solid var(--domain); }
+  .face.back { background: var(--surface); transform: rotateY(180deg); border-top: 6px solid var(--accent-text); font-size: .97rem; align-items: flex-start; }
+  .face .term { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; display: block; }
+  .face .hint { font-size: .85rem; color: var(--muted); display: block; }
+  .face .flabel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); display: block; }
+  .face .def { display: block; }
+  .face, .face-btn { min-width: 0; }
+  .face .term, .face .def { overflow-wrap: anywhere; }
+  .flip-grid.show-all .flip-inner { transform: none !important; display: block; }
+  .flip-grid.show-all .face { position: static; transform: none; backface-visibility: visible; }
+  .flip-grid.show-all .face.front { border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+  .flip-grid.show-all .face.back { border-radius: 0 0 var(--radius) var(--radius); border-top-width: 1px; }
+  .flip-grid.show-all .face .hint, .flip-grid.show-all .back-btn { display: none; }
+
+  /* Tabs */
+  .tabs { margin: 1rem 0 1.5rem; }
+  .tablist { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 2px solid var(--border); padding-bottom: .4rem; }
+  .tab { font: inherit; font-weight: 700; font-size: .95rem; min-height: 44px; padding: .4rem .8rem; border-radius: 8px; border: 2px solid var(--ctl-border); background: var(--card); color: var(--text); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+  .tabpanel { padding: 1rem 0 0; }
+  .tabpanel .callout { margin-top: 0; }
+  .tab-nav { display: flex; gap: .5rem; margin-top: .75rem; }
+
+  /* Activities */
+  .act-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .act { background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--accent-text); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .5rem; }
+  .act h3 { margin: 0; font-size: 1.15rem; }
+  .act p { margin: 0; }
+  .act .act-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .act.is-done { border-top-color: var(--ok); }
+  .act .done-badge { font-weight: 700; color: var(--ok); }
+  label.lbl { font-weight: 700; display: block; margin-bottom: .25rem; }
+  textarea { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 2px solid var(--ctl-border); border-radius: 8px; padding: .55rem .7rem; min-height: 5.5rem; resize: vertical; }
+  .saved { font-size: .88rem; color: var(--muted); margin: .2rem 0 0; min-height: 1.2em; }
+
+  /* Demonstration stepper */
+  .demo { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem; }
+  .demo-meta { display: grid; gap: .75rem; }
+  @media (min-width: 760px) { .demo-meta { grid-template-columns: 1fr 1fr; } }
+  .demo-meta div { background: var(--surface); border-radius: 8px; padding: .6rem .8rem; }
+  .demo-meta h3 { font-size: 1rem; margin: 0 0 .25rem; }
+  .demo-meta p { margin: 0; }
+  .steps { list-style: none; counter-reset: st; padding: 0; margin: 1rem 0; }
+  .steps li { counter-increment: st; margin: 0 0 .6rem; max-width: none; }
+  .steps label { display: grid; grid-template-columns: auto 2.2rem 1fr; gap: .6rem; align-items: start; border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; background: var(--card); }
+  .steps label::before { content: counter(st); grid-column: 2; grid-row: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .steps input { grid-column: 1; grid-row: 1; width: 1.4rem; height: 1.4rem; margin-top: .3rem; accent-color: var(--primary); }
+  .steps span { grid-column: 3; grid-row: 1; }
+  .steps input:checked ~ span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .reveal summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 36px; display: flex; align-items: center; }
+  .reveal > div { background: var(--notice-bg); border-left: 5px solid var(--notice-border); border-radius: 8px; padding: .6rem .85rem; margin-top: .4rem; }
+
+  /* Spot the error */
+  .spot { display: grid; gap: 1.25rem; }
+  @media (min-width: 1100px) { .spot { grid-template-columns: 1fr 1.5fr; align-items: start; } }
+  .sources { background: var(--notice-bg); border: 1px solid var(--border); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: .9rem 1rem; }
+  .sources h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+  .sources ul { margin: 0; padding-left: 1.2rem; }
+  .draft { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; box-shadow: var(--shadow); }
+  .draft h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .sent-list { list-style: none; margin: 0; padding: 0; }
+  .sent-list li { margin: 0 0 .5rem; max-width: none; }
+  .sent { all: unset; box-sizing: border-box; display: flex; gap: .6rem; align-items: flex-start; width: 100%; padding: .55rem .75rem; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; background: var(--card); line-height: 1.5; }
+  .sent:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .sent .flag { flex: none; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--ctl-border); color: var(--muted); margin-top: .15rem; }
+  .sent[aria-pressed="true"] { border-color: var(--warn); background: var(--warn-bg); }
+  .sent[aria-pressed="true"] .flag { color: var(--warn); border-color: var(--warn); }
+  .sent-fb { margin: .3rem 0 0 .2rem; font-size: .95rem; padding: .35rem .6rem; border-radius: 6px; }
+  .fb-ok { background: var(--ok-bg); color: var(--text); border-left: 4px solid var(--ok); }
+  .fb-bad { background: var(--bad-bg); color: var(--text); border-left: 4px solid var(--bad); }
+  .fb-ok strong { color: var(--ok); } .fb-bad strong { color: var(--bad); }
+  .score { font-weight: 700; font-size: 1.05rem; margin: .75rem 0 0; }
+
+  /* Quiz */
+  .quiz fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1.1rem 1rem; margin: 0 0 1rem; background: var(--card); }
+  .quiz legend { font-weight: 700; padding: 0 .3rem; font-size: 1.05rem; max-width: 70ch; }
+  .opt { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; margin: .4rem 0; cursor: pointer; max-width: 75ch; }
+  .opt input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; accent-color: var(--primary); }
+  .opt.is-correct { border: 2px solid var(--ok); background: var(--ok-bg); }
+  .opt.is-wrong { border: 2px solid var(--bad); background: var(--bad-bg); }
+  .q-fb { margin: .6rem 0 0; padding: .5rem .75rem; border-radius: 8px; }
+  .q-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+  /* Review */
+  .summary-box { background: var(--notice-bg); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: .9rem 1.1rem; max-width: 80ch; }
+  .review-q { margin: 0 0 1rem; max-width: 80ch; }
+  .lab-cta { display: grid; gap: 1rem; align-items: center; background: var(--card); border: 2px solid var(--primary); border-left-width: 10px; border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; box-shadow: var(--shadow); }
+  @media (min-width: 760px) { .lab-cta { grid-template-columns: 1fr auto; } }
+  .lab-cta h3 { margin: 0 0 .25rem; }
+  .lab-cta p { margin: 0; }
+  .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1rem; }
+  .pager a { max-width: 48%; }
+
+  /* Footer */
+  .site-footer { background: var(--surface); border-top: 4px solid var(--accent); padding: 1.5rem 0; font-size: .95rem; }
+  .site-footer p { margin: .2rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .flip.is-flipped .flip-inner { transform: none; }
+    .flip .face.back { transform: none; visibility: hidden; }
+    .flip.is-flipped .face.front { visibility: hidden; }
+    .flip.is-flipped .face.back { visibility: visible; }
+  }
+  @media print {
+    :root, [data-theme="dark"] { --bg: #fff; --surface: #fff; --card: #fff; --text: #000; --muted: #333; --border: #999; --link: #000; --primary: #000; --primary-ink: #fff; }
+    .skip, .hdr-btn, .hdr-nav, .progress-wrap, .sidebar, .done-row, .card-tools, .zoom-hint, .tablist, .tab-nav, .q-actions, .copy-row button, .pager, .scrim { display: none !important; }
+    .site-header { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; }
+    .layout { display: block; }
+    .tabpanel[hidden] { display: block !important; }
+    .flip-inner { transform: none !important; display: block; }
+    .face { position: static; transform: none !important; backface-visibility: visible; box-shadow: none; }
+    .face .hint { display: none; }
+    details > *:not(summary) { display: block; }
+    .lsec, .callout, figure, .act { break-inside: avoid; }
+  }
+
+</style>
+</head>
+<body data-lesson="lesson06" style="--domain: var(--d-prompting)">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <div class="hdr">
+      <a class="badge-code" href="index.html" aria-label="AI-101 course home"><abbr title="Artificial Intelligence" style="text-decoration:none">AI</abbr>-101</a>
+      <div class="hdr-title">
+        <p class="course">AI Data Validation Fundamentals for Educators</p>
+        <p class="line">Lesson 6: Use smaller steps</p>
+      </div>
+      <button type="button" class="hdr-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lesson sections</span></button>
+      <button type="button" class="hdr-btn" id="theme-btn" aria-pressed="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Dark mode</span></button>
+    </div>
+    <nav class="hdr-nav" aria-label="Course">
+      <ul>
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="techniques.html">Technique launchpad</a></li>
+        <li><a href="lesson06.html" aria-current="page">Lesson 6</a></li>
+        <li><a href="lab06.html">Lab 6</a></li>
+        <li><a href="lesson05.html">Previous: Lesson 5</a></li><li><a href="lesson07.html">Next: Lesson 7</a></li>
+      </ul>
+    </nav>
+    <div class="progress-wrap">
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+      <span id="progress-text" aria-hidden="true"></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="sidebar" id="sidebar" aria-label="Lesson 6 sections">
+    <div class="side-inner">
+      <button type="button" class="btn btn-sm btn-ghost drawer-close" id="drawer-close">Close sections menu</button>
+      <h2>Lesson 6 sections</h2>
+      <ol class="sec-links"><li><a href="#intro"><span class="tick" aria-hidden="true"></span><span>1. Introduction<span class="sr-only sr-done"></span></span></a></li><li><a href="#objectives"><span class="tick" aria-hidden="true"></span><span>2. Learning objectives<span class="sr-only sr-done"></span></span></a></li><li><a href="#terms"><span class="tick" aria-hidden="true"></span><span>3. Key terms<span class="sr-only sr-done"></span></span></a></li><li><a href="#concepts"><span class="tick" aria-hidden="true"></span><span>4. Major concepts<span class="sr-only sr-done"></span></span></a></li><li><a href="#examples"><span class="tick" aria-hidden="true"></span><span>5. Examples and analogies<span class="sr-only sr-done"></span></span></a></li><li><a href="#activities"><span class="tick" aria-hidden="true"></span><span>6. Interactive activities<span class="sr-only sr-done"></span></span></a></li><li><a href="#demo"><span class="tick" aria-hidden="true"></span><span>7. Demonstration exercise<span class="sr-only sr-done"></span></span></a></li><li><a href="#spot"><span class="tick" aria-hidden="true"></span><span>8. Practice: spot the error<span class="sr-only sr-done"></span></span></a></li><li><a href="#quiz"><span class="tick" aria-hidden="true"></span><span>9. Knowledge check<span class="sr-only sr-done"></span></span></a></li><li><a href="#review"><span class="tick" aria-hidden="true"></span><span>10. Chapter review<span class="sr-only sr-done"></span></span></a></li></ol>
+      <h2>Go to</h2>
+      <div class="side-links"><a href="index.html">Course home</a><a href="lab06.html">Lab 6: Decomposing logical chains of thought</a><a href="techniques.html">Technique launchpad</a></div>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    
+<div class="lesson-hero" style="--domain: var(--d-prompting)">
+  <p class="eyebrow">Lesson 6 of 10 · Technique 5</p>
+  <h1>Use smaller steps</h1>
+  <p class="tag tag-prompting"><span class="sr-only">Content domain: </span>Prompt structure</p>
+  <ul class="facts" aria-label="Lesson facts"><li><strong>Category:</strong> Compliance Reports</li><li><strong>Difficulty:</strong> Advanced</li><li><strong>Time:</strong> 45 minutes</li><li><strong>Lab:</strong> Lab 6, Decomposing logical chains of thought</li></ul>
+  <div class="hero-actions"><a class="btn btn-primary" href="#intro">Start the lesson</a><a class="btn btn-ghost" href="lab06.html">Open Lab 6</a><a class="btn btn-ghost" href="techniques.html">Technique launchpad</a></div>
+  <details class="align"><summary>Workshop alignment</summary><p>Strategy Card 5 and Lab 6: Decomposing Logical Chains of Thought. Launchpad objective: Implement multi-agent validation loops using secondary reviewer personas and domain auditors (applied through staged verification checkpoints).</p></details>
+</div>
+    <section class="lsec" id="intro" aria-labelledby="intro-h"><h2 id="intro-h"><span class="snum" aria-hidden="true">1</span>Introduction</h2><div class="prose"><p>Ask an AI to "analyze our program enrollment and recommend changes for the accreditation report," and it will do all of it at once: read the data, calculate trends, interpret them, and write persuasive recommendations. The result often looks impressive. But if the model miscalculated one percentage in the middle of that process, every sentence that follows is built on the error, and the finished report gives no sign of where things went wrong.</p>
+<p>The workshop explains the problem directly: generating large, complex structures all at once compounds errors. Technique 5 breaks complex analysis into multi-tiered, verifiable reasoning sub-steps. Each step has a bounded job and a checkpoint. Only after a step's output is verified does the next step begin. This makes verification simple and prevents runaway logic errors.</p>
+<p>Decomposition also has a long history in reasoning research. Prompting models to write out intermediate reasoning steps, often called chain-of-thought prompting, has been shown to improve performance on multi-step problems (Wei et al., 2022). Technique 5 goes further than asking the model to "think step by step." It requires the steps to be <strong>separate and checkable</strong>, with a human or an automated check between them.</p>
+<p>In Lab 6, you will review a single-pass enrollment analysis that contains two math errors. You will see how an early mistake, a 20% growth rate reported as 40%, became a recommendation to add three new faculty lines. Then you will build a staged pipeline that stops after each stage and waits for the word "VERIFIED."</p>
+<figure class="fig portrait"><button type="button" class="zoom-btn" data-caption="Infographic: Decomposing complex analysis into verifiable steps. A single-pass prompt compounds errors; a staged pipeline extracts data, calculates, interprets, and recommends, with verification between stages." aria-label="Enlarge image: Infographic: Decomposing complex analysis into verifiable steps. A single-pass prompt compounds errors; a staged pipelin"><img src="images/book-image28.jpg" alt="Infographic: Decomposing complex analysis into verifiable steps. A single-pass prompt compounds errors; a staged pipeline extracts data, calculates, interprets, and recommends, with verification between stages." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h"><span class="snum" aria-hidden="true">2</span>Learning objectives</h2><p>After completing this chapter and Lab 6, you will be able to:</p><p class="hint-text">Check each objective when you feel confident you can do it. Your checks are saved in this browser.</p><ul class="checklist"><li><label><input type="checkbox" class="obj-box" id="obj1"><span>Explain how errors compound in single-pass generation of complex outputs.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj2"><span>Decompose a complex task into non-overlapping stages with bounded inputs and outputs.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj3"><span>Design verification checkpoints that stop the pipeline until a stage is confirmed.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj4"><span>Separate quantitative extraction and calculation from narrative interpretation.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj5"><span>Trace a flawed recommendation back to the stage where the error began.</span></label></li></ul><p class="meter-text" id="obj-meter" aria-live="polite"></p><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="terms" aria-labelledby="terms-h"><h2 id="terms-h"><span class="snum" aria-hidden="true">3</span>Key terms</h2><p>Try to define each term before you turn the card. Shuffle the deck to test yourself in a new order.</p><div class="card-tools"><button type="button" class="btn btn-sm btn-ghost shuffle-btn" aria-controls="terms-grid">Shuffle cards</button><button type="button" class="btn btn-sm btn-ghost show-all-btn" aria-controls="terms-grid" aria-pressed="false">Show all definitions</button></div><ul class="flip-grid" id="terms-grid"><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def1"><span class="flabel">Key term 1</span><span class="term">Task Decomposition</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def1"><span class="flabel">Definition: Task Decomposition</span><span class="def">Breaking a complex request into smaller, sequential sub-tasks that can each be completed and checked.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def2"><span class="flabel">Key term 2</span><span class="term">Error Compounding</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def2"><span class="flabel">Definition: Error Compounding</span><span class="def">The way an early mistake propagates through later reasoning, growing in impact at each step.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def3"><span class="flabel">Key term 3</span><span class="term">Verification Checkpoint</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def3"><span class="flabel">Definition: Verification Checkpoint</span><span class="def">A pause between stages where the output is checked before the next stage begins.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def4"><span class="flabel">Key term 4</span><span class="term">Staged Pipeline</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def4"><span class="flabel">Definition: Staged Pipeline</span><span class="def">A workflow in which each stage uses only the verified output of the previous stage.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def5"><span class="flabel">Key term 5</span><span class="term">Chain of Thought</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def5"><span class="flabel">Definition: Chain of Thought</span><span class="def">A prompting approach in which the model writes out intermediate reasoning steps before its final answer.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def6"><span class="flabel">Key term 6</span><span class="term">Extraction Stage</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def6"><span class="flabel">Definition: Extraction Stage</span><span class="def">A stage that pulls raw values from source data into a structured form without interpretation.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def7"><span class="flabel">Key term 7</span><span class="term">Calculation Stage</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def7"><span class="flabel">Definition: Calculation Stage</span><span class="def">A stage that computes derived values, such as percentages and totals, showing every formula.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def8"><span class="flabel">Key term 8</span><span class="term">Synthesis Stage</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def8"><span class="flabel">Definition: Synthesis Stage</span><span class="def">A final stage that interprets verified values and produces narrative, recommendations, or advice.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li></ul><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="concepts" aria-labelledby="concepts-h"><h2 id="concepts-h"><span class="snum" aria-hidden="true">4</span>Major concepts</h2><div class="prose"><figure class="fig"><button type="button" class="zoom-btn" data-caption="Figure 6.1 Staged decomposition: each step is bounded and checked before the next step begins" aria-label="Enlarge image: Figure 6.1 Staged decomposition: each step is bounded and checked before the next step begins"><img src="images/book-image29.jpg" alt="Figure 6.1 Staged decomposition: each step is bounded and checked before the next step begins" loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button><figcaption>Figure 6.1 Staged decomposition: each step is bounded and checked before the next step begins</figcaption></figure>
+<h3 id="h1">6.4.1 How Errors Compound</h3>
+<p>Consider a report that requires four linked steps: extract values, calculate changes, interpret trends, and recommend actions. If the model has a 95% chance of doing each step correctly, the chance that all four are correct is about 81%. With eight linked steps, it drops to about 66%. Worse, an error does not stay in its step. A wrong growth rate changes the interpretation, and a wrong interpretation changes the recommendation. By the final paragraph, one miscalculation has become an institutional decision.</p>
+<p>Single-pass outputs also hide the error's origin. A reviewer reading the final recommendation has no easy way to see that the problem started in a percentage calculation three steps earlier.</p>
+<h3 id="h2">6.4.2 The Principle of Bounded Steps</h3>
+<p>Decomposition works when each step is <strong>bounded</strong>: it has a clear input, a single job, and a defined output that can be checked against something objective.</p>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Illustration: An instructor explains the principle of bounded steps on a whiteboard: extract, calculate, then synthesize, each with a checkable output." aria-label="Enlarge image: Illustration: An instructor explains the principle of bounded steps on a whiteboard: extract, calculate, then synthesize"><img src="images/book-image30.jpg" alt="Illustration: An instructor explains the principle of bounded steps on a whiteboard: extract, calculate, then synthesize, each with a checkable output." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl3"><table><caption id="tbl3">Table: 6.4.2 The Principle of Bounded Steps</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Stage</strong></th>
+<th scope="col"><strong>Input</strong></th>
+<th scope="col"><strong>Job</strong></th>
+<th scope="col"><strong>Checkable Output</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Extract</td>
+<td>Source data</td>
+<td>Copy values into a table</td>
+<td>Table matches source exactly</td>
+</tr>
+<tr>
+<td>2. Calculate</td>
+<td>Verified table</td>
+<td>Compute changes and totals, showing formulas</td>
+<td>Every formula recomputes correctly</td>
+</tr>
+<tr>
+<td>3. Synthesize</td>
+<td>Verified calculations</td>
+<td>Interpret and recommend</td>
+<td>Every claim cites a verified value</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that interpretation happens last, and only after the numbers are confirmed. The workshop's Lab 6 objective states this directly: build multi-stage pipelines that analyze metrics before generating advice.</p>
+<h3 id="h4">6.4.3 Designing Verification Checkpoints</h3>
+<p>A checkpoint is where decomposition earns its value. Without checkpoints, a "step-by-step" prompt is still a single pass; the model simply writes its steps down on the way to the answer. With checkpoints, the pipeline stops. The Lab 6 builder uses this rule: "Do not start a stage until I reply 'VERIFIED'."</p>
+<p>Checkpoints can be human, automated, or both:</p>
+<ul>
+<li><p><strong>Human checkpoint:</strong> a reviewer compares the extraction table to the source and recalculates two or three values.</p></li>
+<li><p><strong>Automated checkpoint:</strong> a spreadsheet or script recomputes every formula and flags mismatches.</p></li>
+<li><p><strong>Consistency rule:</strong> "If any value in a later stage does not match an earlier verified value, stop and flag the mismatch."</p></li>
+</ul>
+<p>The consistency rule is important because models sometimes "drift" back to an earlier wrong value in the narrative stage even after it was corrected.</p>
+<h3 id="h5">6.4.4 Separating Numbers from Narrative</h3>
+<p>The most common single-pass failure in compliance and accreditation reports is mixing numbers with narrative. When the model calculates and writes persuasively at the same time, the narrative can pull the numbers toward a more dramatic story. "Enrollment nearly doubled" reads better than "enrollment grew 20%," and the model is optimized to produce text that reads well.</p>
+<p>Isolating quantitative extraction and calculation from the narrative protects the numbers. Once the numbers are locked, the narrative stage must work with what they say.</p>
+<h3 id="h6">6.4.5 Decomposition for Technical Procedures</h3>
+<p>Decomposition applies to technical work as well as reports. The workshop's server installation example shows the pattern: instead of generating a massive deployment script at once, the system verifies step 1 (dependency installation), reviews the output for errors, proceeds to step 2 (service configuration), and evaluates again. The same approach applies to firewall rule changes, incident response runbooks, and lab setup guides. Each step is small enough to test before the next one depends on it.</p>
+<h3 id="h7">6.4.6 Show Your Work</h3>
+<p>Every calculation stage should show its formulas. "Cybersecurity grew 20%" is a claim. "(240 − 200) / 200 = 0.20 = 20%" is a checkable claim. When the formula is visible, any reviewer can confirm it in seconds, and errors such as dividing by the wrong base become obvious. The workshop's third example makes this explicit: the AI writes its formulas and intermediate calculations in individual blocks first, and a script or reviewer checks those variables before the narrative is written.</p>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Illustration: Two colleagues at a whiteboard titled “Designing verification checkpoints: show your work,” which makes reasoning auditable." aria-label="Enlarge image: Illustration: Two colleagues at a whiteboard titled “Designing verification checkpoints: show your work,” which makes re"><img src="images/book-image31.jpg" alt="Illustration: Two colleagues at a whiteboard titled “Designing verification checkpoints: show your work,” which makes reasoning auditable." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<h3 id="h8">6.4.7 When to Decompose</h3>
+<p>Not every task needs a staged pipeline. Decompose when:</p>
+<ul>
+<li><p>The output depends on calculations or data transformations.</p></li>
+<li><p>Later conclusions depend on earlier results.</p></li>
+<li><p>The output will inform a decision with significant cost, such as staffing, budget, or compliance status.</p></li>
+<li><p>The task combines different skills, such as data work and persuasive writing.</p></li>
+</ul>
+<p>For a short email or a simple definition, a single pass with citation and review is usually enough.</p>
+<h3 id="h9">6.4.8 Decomposition in Compliance Reporting</h3>
+<p>Compliance and accreditation reports are ideal candidates for staged pipelines because they combine evidence, calculation, and argument. A typical decomposition looks like this:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl10"><table><caption id="tbl10">Table: 6.4.8 Decomposition in Compliance Reporting</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Stage</strong></th>
+<th scope="col"><strong>Compliance Report Task</strong></th>
+<th scope="col"><strong>Checkpoint</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Evidence inventory</td>
+<td>List each standard and the evidence documents that address it</td>
+<td>Every standard has at least one document; documents exist</td>
+</tr>
+<tr>
+<td>2. Data extraction</td>
+<td>Pull metrics, dates, and counts from the evidence</td>
+<td>Values match the source documents</td>
+</tr>
+<tr>
+<td>3. Gap analysis</td>
+<td>Mark each standard as met, partially met, or not met, citing evidence</td>
+<td>Each status cites specific evidence</td>
+</tr>
+<tr>
+<td>4. Narrative</td>
+<td>Draft the report text using only Stage 3 findings</td>
+<td>No claim exceeds its evidence</td>
+</tr>
+<tr>
+<td>5. Review</td>
+<td>Score and route for sign-off (Chapter 10)</td>
+<td>Human approval recorded</td>
+</tr>
+</tbody>
+</table></div>
+<p>This structure also produces an audit trail. If an accreditor questions a statement in the narrative, the team can trace it back through the gap analysis to the exact evidence and data value behind it.</p>
+<h3 id="h11">6.4.9 Common Decomposition Mistakes</h3>
+<ul>
+<li><p><strong>Overlapping stages:</strong> a "calculate" stage that also interprets. Keep stages non-overlapping, as the Lab 6 base prompt requires.</p></li>
+<li><p><strong>Skipping the check:</strong> replying "VERIFIED" without actually checking. A checkpoint is only as strong as the person or script behind it.</p></li>
+<li><p><strong>Losing verified values:</strong> starting Stage 3 in a new chat without the verified Stage 2 table. Always carry the verified outputs forward explicitly.</p></li>
+<li><p><strong>Too many stages:</strong> splitting a simple task into ten steps adds effort without adding safety. Decompose until each stage passes the one-sentence check, and no further.</p></li>
+</ul>
+<aside class="callout c-tip" aria-labelledby="co12"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Validation tip</p><h4 id="co12">The One-Stage Test</h4><p>If you cannot describe how you would check a stage's output in one sentence, the stage is too large. Split it until each stage passes the test.</p></aside></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="examples" aria-labelledby="examples-h"><h2 id="examples-h"><span class="snum" aria-hidden="true">5</span>Examples and analogies</h2><div class="strategy"><figure class="fig portrait"><button type="button" class="zoom-btn" data-caption="Strategy graphic for Technique 5, Building in small increments." aria-label="Enlarge image: Strategy graphic for Technique 5, Building in small increments."><img src="images/graphic05-web.jpg" alt="Strategy graphic for Technique 5, Building in small increments. Full description follows the image." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button><figcaption>Strategy graphic for Technique 5, Building in small increments. <a href="graphic05.jpeg">Open the full-resolution image (JPEG file)</a></figcaption></figure><div><h3>Strategy card graphic</h3><p>This graphic summarizes the technique and the examples on the matching strategy card in the <a href="techniques.html">AI Validating Technique launchpad</a>.</p><details class="longdesc" open><summary>Text description of the graphic</summary><p>An infographic explaining that complex questions should be broken into smaller steps, each verified before the pieces are combined. Three examples each show four steps. Financial aid: check eligibility requirements, verify enrollment status, confirm the award table, then combine only verified pieces. Cybersecurity troubleshooting of a failed login: identify whether the issue is password, MFA, lockout, or network; verify each cause against logs; eliminate unsupported causes; give the most likely explanation with evidence. Research summary on AI risks in education: pull the major risk categories, verify each against approved sources, remove unsupported claims, then write the summary. A “Why this works” panel notes that checking each piece catches errors early, and quick tips read: ask for one step at a time, verify before you combine, and small steps lead to accurate answers.</p></details></div></div>
+
+<h3 id="scen-h">Real-world scenarios</h3><p>Step through each scenario. For each one, decide which error the technique catches before you read the outcome.</p><div class="tabs"><div class="tablist" role="tablist" aria-labelledby="scen-h"><button type="button" role="tab" class="tab" id="ex-tab1" aria-controls="ex-panel1" aria-selected="false" tabindex="-1">Example 1</button><button type="button" role="tab" class="tab" id="ex-tab2" aria-controls="ex-panel2" aria-selected="false" tabindex="-1">Example 2</button><button type="button" role="tab" class="tab" id="ex-tab3" aria-controls="ex-panel3" aria-selected="false" tabindex="-1">Example 3</button></div><div class="tabpanel" role="tabpanel" id="ex-panel1" aria-labelledby="ex-tab1" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co13"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 1 of 3</p><h4 id="co13">Compare Two Programs and Recommend One</h4><p>For "Compare two programs and recommend one," the AI first lists admission requirements, then course length, then cost, then produces a final recommendation only after those pieces are checked. A student advisor can confirm each list against the catalog before trusting the recommendation.</p></aside></div><div class="tabpanel" role="tabpanel" id="ex-panel2" aria-labelledby="ex-tab2" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co14"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 2 of 3</p><h4 id="co14">Multi-Step Server Installation Audit</h4><p>Instead of generating a massive multi-step deployment script at once, the system is directed to verify step 1 (dependency installation), review the output for errors, proceed to step 2 (service configuration), and evaluate again. A failed dependency is caught before it breaks every later step.</p></aside></div><div class="tabpanel" role="tabpanel" id="ex-panel3" aria-labelledby="ex-tab3" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co15"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 3 of 3</p><h4 id="co15">Mathematical and Reasoning Chains of Thought</h4><p>The AI is prompted to write down its formulas and intermediate calculations in individual blocks first. An automated evaluation script or reviewer checks those variables before the AI constructs the final narrative report.</p></aside></div><div class="tab-nav"><button type="button" class="btn btn-sm btn-ghost tab-prev">Previous example</button><button type="button" class="btn btn-sm btn-ghost tab-next">Next example</button><span class="tab-pos sr-only" aria-live="polite"></span></div></div>
+<aside class="callout c-walk" aria-labelledby="co16"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Worked walkthrough</p><h3 id="co16">Tracing the Lab 6 Error</h3><p>The data show Cybersecurity at 200 then 240 students, Networking at 150 then 135, Web Development at 100 then 100, and a 2025 total of 475. The single-pass output extracted Cybersecurity correctly (Stage 1). In Stage 2, it calculated Cybersecurity growth as 40%; the correct figure is (240 − 200) / 200 = 20%. It calculated Networking at −10%, which is correct, but reported the 2025 total as 495 instead of 240 + 135 + 100 = 475. In Stage 3, it recommended three new faculty lines "because Cybersecurity nearly doubled." The recommendation rests entirely on the Stage 2 error. With a checkpoint after Stage 2, the 40% figure would have been corrected before any recommendation was written.</p></aside>
+<h3>Analogies</h3><div class="card-tools"><button type="button" class="btn btn-sm btn-ghost show-all-btn" aria-controls="an-grid" aria-pressed="false">Show all analogies</button></div><ul class="flip-grid" id="an-grid"><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an1"><span class="flabel">Analogy 1</span><span class="term">The Assembly Line with Quality Control</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an1"><span class="flabel">The Assembly Line with Quality Control</span><span class="def">A car factory does not build the whole car and then inspect it. It inspects the frame before the engine goes in, and the engine before the body is attached. A defect caught at station two costs little; the same defect found after final assembly means tearing the car apart. Staged pipelines put quality control at each station.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an2"><span class="flabel">Analogy 2</span><span class="term">Showing Work on a Math Test</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an2"><span class="flabel">Showing Work on a Math Test</span><span class="def">Math teachers ask students to show their work so they can see exactly where reasoning went wrong. A student who writes only the final answer gets no partial credit and no useful feedback. When an AI shows its formulas in a separate stage, you can find the exact line where it went wrong and fix only that line.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an3"><span class="flabel">Analogy 3</span><span class="term">The Building Permit Process</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an3"><span class="flabel">The Building Permit Process</span><span class="def">A construction project passes inspections in order: foundation, framing, electrical, then final. The framing inspector will not sign off until the foundation is approved. Each approval is a checkpoint, and no later stage can hide a problem in an earlier one.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li></ul><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="activities" aria-labelledby="activities-h"><h2 id="activities-h"><span class="snum" aria-hidden="true">6</span>Interactive activities</h2><p>Notes are saved in this browser only. Use <strong>Download my notes</strong> in the chapter review to keep a copy.</p><div class="act-grid"><article class="act" aria-labelledby="act1-h"><p class="c-label" style="color:var(--accent-text)">Activity A</p><h3 id="act1-h">Flip Strategy Card 5</h3><p>Flip the "Use Smaller Steps" card and step through its three examples. For each, list the stages and write one sentence describing how each stage would be checked.</p><div class="act-links"></div><label class="lbl" for="act1-notes">Your notes</label><textarea id="act1-notes" data-note="act1"></textarea><p class="saved" id="act1-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act1-done"> I completed this activity</label></article><article class="act" aria-labelledby="act2-h"><p class="c-label" style="color:var(--accent-text)">Activity B</p><h3 id="act2-h">Lab 6 Error Trace</h3><p>Launch Lab 6. Compare each step of the single-pass analysis with the enrollment data and flag every flawed step. Select "Check My Audit." Draw an arrow from each Stage 2 error to the Stage 3 statement it affected.</p><div class="act-links"><a class="btn btn-sm btn-ghost" href="lab06.html">Open Lab 6</a></div><label class="lbl" for="act2-notes">Your notes</label><textarea id="act2-notes" data-note="act2"></textarea><p class="saved" id="act2-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act2-done"> I completed this activity</label></article><article class="act" aria-labelledby="act3-h"><p class="c-label" style="color:var(--accent-text)">Activity C</p><h3 id="act3-h">Recalculate and Compare</h3><p>Using the Lab 6 data, calculate the percent change for all three programs and the 2025 total yourself. Then ask an AI to do the same in a single pass and in three stages with checkpoints. Compare both results with your calculations.</p><div class="act-links"><a class="btn btn-sm btn-ghost" href="lab06.html">Open Lab 6</a></div><label class="lbl" for="act3-notes">Your notes</label><textarea id="act3-notes" data-note="act3"></textarea><p class="saved" id="act3-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act3-done"> I completed this activity</label></article><article class="act" aria-labelledby="act4-h"><p class="c-label" style="color:var(--accent-text)">Activity D</p><h3 id="act4-h">Decompose Your Own Task</h3><p>Choose a complex task from your work, such as an annual report section, a lab setup guide, or a program review. Break it into three to five stages. For each stage, write the input, the job, and the one-sentence check.</p><div class="act-links"><a class="btn btn-sm btn-ghost" href="lab06.html">Open Lab 6</a></div><label class="lbl" for="act4-notes">Your notes</label><textarea id="act4-notes" data-note="act4"></textarea><p class="saved" id="act4-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act4-done"> I completed this activity</label></article></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="demo" aria-labelledby="demo-h"><h2 id="demo-h"><span class="snum" aria-hidden="true">7</span>Demonstration exercise</h2><div class="demo"><h3>Build a Three-Stage Verified Pipeline</h3><div class="demo-meta"><div><h4>Goal</h4><p>Demonstrate that checkpoints stop early errors from reaching final recommendations.</p></div><div><h4>Materials</h4><p>Lab 6 (lab06.html), the Lab 6 enrollment data or your own dataset, a spreadsheet, and an AI assistant.</p></div></div><h4>Steps</h4><p class="sr-only">Check off each step as you finish it.</p><ol class="steps"><li><label><input type="checkbox" class="step-box" id="step1"><span>Ask the AI in one prompt to analyze the data and recommend program changes. Save as Version A.</span></label></li><li><label><input type="checkbox" class="step-box" id="step2"><span>In the Lab 6 builder, define Stage 1 (extract), Stage 2 (calculate with formulas), and Stage 3 (recommend using only verified values). Copy the assembled pipeline prompt.</span></label></li><li><label><input type="checkbox" class="step-box" id="step3"><span>Run Stage 1. Check the table against the source, then reply "VERIFIED."</span></label></li><li><label><input type="checkbox" class="step-box" id="step4"><span>Run Stage 2. Recompute every formula in a spreadsheet. Correct any error, then reply "VERIFIED."</span></label></li><li><label><input type="checkbox" class="step-box" id="step5"><span>Run Stage 3. Confirm each recommendation cites a verified value. Save as Version B, then complete the Lab 6 quiz and reflection.</span></label></li></ol><p class="meter-text" id="step-meter" aria-live="polite"></p><details class="reveal"><summary>Show the expected output</summary><div><p>Version B&#x27;s recommendations are consistent with 20% Cybersecurity growth and a 475 total; any error in Version A is traced to its stage.</p></div></details><details class="reveal"><summary>Show the success criteria</summary><div><p>Every stage has a documented check, and no Stage 3 statement uses an unverified value.</p></div></details></div><aside class="callout c-prompt" aria-labelledby="pt17-h"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompt template</p><h4 id="pt17-h">Lab 6 Base Template</h4><div class="prompt-text" id="pt17">Analyze the college&#x27;s program portfolio in three explicit, non-overlapping cycles: 1. Extract enrollment vectors. 2. Verify math alignment. 3. Output strategic programmatic updates based on the completed calculations.</div><div class="copy-row"><button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="pt17">Copy prompt</button><span class="copy-status" role="status"></span></div></aside><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="spot" aria-labelledby="spot-h"><h2 id="spot-h"><span class="snum" aria-hidden="true">8</span>Practice: spot the error</h2><p>An AI analyzed two programs in one pass. Check each stage. An early error can carry into the recommendation. Select each sentence you think is wrong to flag it, then select <strong>Check my audit</strong>. There is no time limit.</p><div class="spot" id="spot-app"><div class="sources"><h3>Verified source facts</h3><ul><li>HVAC enrollment: 120 (Fall 2024), 150 (Fall 2025).</li><li>Welding enrollment: 200 (Fall 2024), 180 (Fall 2025).</li></ul></div><div class="draft"><h3>Find the step where the analysis went wrong</h3><ul class="sent-list"><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb1"><span class="flag">Not flagged</span><span>HVAC enrollment rose from 120 to 150.</span></button><p class="sent-fb" id="sfb1" data-exp="Extract stage: matches the source." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb2"><span class="flag">Not flagged</span><span>That is a 30% increase.</span></button><p class="sent-fb" id="sfb2" data-exp="Calculate stage: (150 − 120) ÷ 120 = 25%, not 30%." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb3"><span class="flag">Not flagged</span><span>Welding fell from 200 to 180, a 10% decrease.</span></button><p class="sent-fb" id="sfb3" data-exp="Correct: 20 ÷ 200 = 10%." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb4"><span class="flag">Not flagged</span><span>Combined enrollment grew by 10 students.</span></button><p class="sent-fb" id="sfb4" data-exp="Correct: 320 to 330." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb5"><span class="flag">Not flagged</span><span>Because HVAC grew 30%, the college should add two faculty lines.</span></button><p class="sent-fb" id="sfb5" data-exp="Synthesize stage: the recommendation is built on the unverified 30% figure. A checkpoint after the calculation would have stopped it." hidden></p></li></ul><div class="q-actions"><button type="button" class="btn btn-primary" id="spot-check">Check my audit</button><button type="button" class="btn btn-ghost" id="spot-reset">Start over</button></div><p class="score" id="spot-score" tabindex="-1" aria-live="polite"></p></div></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h"><span class="snum" aria-hidden="true">9</span>Knowledge check</h2><p>Answer each question, then check it for immediate feedback with an explanation. Retry as often as you like; nothing is graded.</p><div class="quiz" id="quiz-app"><fieldset data-answer="1"><legend>1. Why does the chance of a fully correct output fall as linked steps increase?</legend><label class="opt"><input type="radio" name="q1" value="0"><span>Models get tired</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Each step has some chance of error, and errors compound through later steps</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Longer prompts are blocked</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>Steps are processed in random order</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="One early mistake spreads into every step that depends on it, and its origin is hidden." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>2. What makes a step “bounded”?</legend><label class="opt"><input type="radio" name="q2" value="0"><span>It has a word limit</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It has a clear input, a single job, and a defined output that can be checked against something objective</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It is done by a human</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>It uses a template</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Bounded steps can each be verified before the next begins." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>3. How does a checkpoint differ from asking the model to “think step by step”?</legend><label class="opt"><input type="radio" name="q3" value="0"><span>It doesn’t; they are the same</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>A checkpoint stops the pipeline until each stage’s output is verified</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>A checkpoint uses fewer tokens</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>A checkpoint hides the reasoning</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Step-by-step text can still run straight through an error. A checkpoint waits for verification." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>4. Why should numbers be verified before any narrative is written?</legend><label class="opt"><input type="radio" name="q4" value="0"><span>Narrative is less important</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>So interpretations and recommendations are built only on confirmed values</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Because numbers are shorter</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>To save time</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Separating numbers from narrative keeps a wrong figure from becoming a recommendation." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>5. Enrollment went from 120 to 150. What is the percentage increase?</legend><label class="opt"><input type="radio" name="q5" value="0"><span>30%</span></label><label class="opt"><input type="radio" name="q5" value="1"><span>25%</span></label><label class="opt"><input type="radio" name="q5" value="2"><span>20%</span></label><label class="opt"><input type="radio" name="q5" value="3"><span>150%</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="(150 − 120) ÷ 120 = 0.25, a 25% increase. Showing the formula makes the step checkable." role="status" hidden></p></fieldset><p class="score" id="quiz-score" aria-live="polite"></p></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="review" aria-labelledby="review-h"><h2 id="review-h"><span class="snum" aria-hidden="true">10</span>Chapter review</h2><div class="summary-box"><strong>Summary.</strong> Single-pass generation of complex outputs compounds errors and hides their origin. Technique 5 decomposes tasks into bounded stages with verification checkpoints, separates numbers from narrative, and requires visible formulas. Staged pipelines stop and wait for verification, so an early mistake is corrected before it becomes a recommendation.</div><h3>Check for understanding</h3><p>Write a short answer to each question. Your answers are saved in this browser.</p><div class="review-q"><label class="lbl" for="rq1">1. Why does the probability of a fully correct output fall as linked steps increase?</label><textarea id="rq1" data-note="rq1"></textarea><p class="saved" id="rq1-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq2">2. What makes a step &quot;bounded&quot;?</label><textarea id="rq2" data-note="rq2"></textarea><p class="saved" id="rq2-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq3">3. How does a checkpoint differ from simply asking the model to think step by step?</label><textarea id="rq3" data-note="rq3"></textarea><p class="saved" id="rq3-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq4">4. Why should numbers be verified before narrative is written?</label><textarea id="rq4" data-note="rq4"></textarea><p class="saved" id="rq4-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq5">5. In Lab 6, which stage introduced the error behind the faculty-line recommendation?</label><textarea id="rq5" data-note="rq5"></textarea><p class="saved" id="rq5-saved" aria-live="polite"></p></div><div class="q-actions"><button type="button" class="btn btn-primary" id="download-notes">Download my notes (TXT file)</button><button type="button" class="btn btn-ghost" id="reset-progress">Clear my progress for this lesson</button></div><div class="lab-cta"><div><h3>Next: Lab 6, Decomposing logical chains of thought</h3><p>Apply this chapter in a hands-on lab. Lab times are planning estimates, never limits.</p></div><a class="btn btn-primary" href="lab06.html">Open Lab 6: Decomposing logical chains of thought</a></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section>
+    <nav class="pager" aria-label="Previous and next lesson"><a class="btn btn-ghost" href="lesson05.html">&larr; Lesson 5: Use RAG, retrieval-augmented generation</a><a class="btn btn-primary" href="lesson07.html">Lesson 7: Meta prompting and prompt builders &rarr;</a></nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AI-101: AI Data Validation Fundamentals for Educators</strong> · Lesson 6 of 10</p>
+    <p>Moraine Valley Community College · Content adapted from <cite>AI Validation Techniques Beyond Accuracy</cite>, Chapter 6.</p>
+    <p><a href="index.html#accessibility">Accessibility and accommodations</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+  <div class="lb-inner">
+    <div class="lb-bar"><p id="lb-cap"></p><button type="button" class="btn btn-sm btn-primary" id="lb-close">Close image</button></div>
+    <img id="lb-img" src="data:," alt="">
+  </div>
+</dialog>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var KEY = "ai101-" + document.body.getAttribute("data-lesson");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var state = load();
+  state.done = state.done || {}; state.obj = state.obj || {}; state.notes = state.notes || {}; state.acts = state.acts || {}; state.steps = state.steps || {};
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function announce(msg) { var a = $("#announcer"); a.textContent = ""; setTimeout(function () { a.textContent = msg; }, 50); }
+
+  /* Theme */
+  var tbtn = $("#theme-btn");
+  function syncTheme() { tbtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false"); }
+  syncTheme();
+  tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ai101-theme", next); } catch (e) {}
+    syncTheme();
+  });
+
+  /* Sticky header offset */
+  var hdr = $(".site-header");
+  function setHeaderH() { root.style.setProperty("--header-h", getComputedStyle(hdr).position === "sticky" ? hdr.offsetHeight + "px" : "0px"); }
+  setHeaderH(); window.addEventListener("resize", setHeaderH);
+  document.addEventListener("focusin", function (e) {
+    if (getComputedStyle(hdr).position !== "sticky" || hdr.contains(e.target) || e.target.closest("dialog")) return;
+    var r = e.target.getBoundingClientRect();
+    if (r.top < hdr.offsetHeight + 8) window.scrollBy(0, r.top - hdr.offsetHeight - 16);
+  });
+
+  /* Drawer navigation (narrow screens) */
+  var side = $("#sidebar"), menuBtn = $("#menu-btn"), closeBtn = $("#drawer-close"), scrim = null;
+  function isDrawer() { return window.matchMedia("(max-width: 999px)").matches; }
+  function openDrawer() {
+    side.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true");
+    scrim = document.createElement("div"); scrim.className = "scrim"; scrim.addEventListener("click", closeDrawer); document.body.appendChild(scrim);
+    $("#main").setAttribute("inert", ""); $(".site-footer").setAttribute("inert", "");
+    closeBtn.focus();
+  }
+  function closeDrawer(noFocus) {
+    side.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+    if (scrim) { scrim.remove(); scrim = null; }
+    $("#main").removeAttribute("inert"); $(".site-footer").removeAttribute("inert");
+    if (noFocus !== true) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", function () { side.classList.contains("open") ? closeDrawer() : openDrawer(); });
+  closeBtn.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && side.classList.contains("open")) closeDrawer(); });
+  $$("#sidebar a[href^='#']").forEach(function (a) { a.addEventListener("click", function () { if (isDrawer()) closeDrawer(true); }); });
+  window.addEventListener("resize", function () { if (!isDrawer() && side.classList.contains("open")) closeDrawer(true); });
+
+  /* Section progress */
+  var sections = $$(".lsec");
+  function renderProgress() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var d = !!state.done[s.id]; if (d) n++;
+      var b = $(".mark-done", s); if (b) { b.setAttribute("aria-pressed", d ? "true" : "false"); b.lastChild.textContent = d ? " Section complete" : " Mark section complete"; }
+      var t = $('#sidebar a[href="#' + s.id + '"] .tick'); if (t) { t.textContent = d ? "\u2713" : ""; var sr = $('#sidebar a[href="#' + s.id + '"] .sr-done'); if (sr) sr.textContent = d ? " (complete)" : ""; }
+    });
+    var pct = Math.round(n / sections.length * 100);
+    $("#progress-fill").style.width = pct + "%";
+    $("#progress-text").textContent = n + " of " + sections.length + " sections complete";
+    $("#progress-track").setAttribute("aria-valuenow", pct);
+    $("#progress-track").setAttribute("aria-valuetext", n + " of " + sections.length + " sections complete");
+  }
+  $$(".mark-done").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.closest(".lsec").id; state.done[id] = !state.done[id]; save(state); renderProgress();
+      announce(state.done[id] ? "Section marked complete." : "Section marked not complete.");
+    });
+  });
+  renderProgress();
+
+  /* Scrollspy */
+  if ("IntersectionObserver" in window) {
+    var links = {}; $$("#sidebar .sec-links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          links[en.target.id].setAttribute("aria-current", "location");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* Objectives checklist */
+  function renderObj() {
+    var boxes = $$(".obj-box"), n = 0;
+    boxes.forEach(function (b) { b.checked = !!state.obj[b.id]; if (b.checked) n++; });
+    var m = $("#obj-meter"); if (m) m.textContent = "You can do " + n + " of " + boxes.length + " objectives.";
+  }
+  $$(".obj-box").forEach(function (b) { b.addEventListener("change", function () { state.obj[b.id] = b.checked; save(state); renderObj(); }); });
+  renderObj();
+
+  /* Flip cards */
+  function setFlip(card, on, moveFocus) {
+    card.classList.toggle("is-flipped", on);
+    var fb = $(".face-btn", card), front = $(".front", card), back = $(".back", card);
+    fb.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { front.setAttribute("inert", ""); back.removeAttribute("inert"); back.removeAttribute("aria-hidden"); if (moveFocus) $(".back-btn", card).focus(); }
+    else { back.setAttribute("inert", ""); back.setAttribute("aria-hidden", "true"); front.removeAttribute("inert"); if (moveFocus) fb.focus(); }
+  }
+  $$(".flip").forEach(function (card) {
+    setFlip(card, false, false);
+    $(".face-btn", card).addEventListener("click", function () { setFlip(card, true, true); });
+    $(".back-btn", card).addEventListener("click", function () { setFlip(card, false, true); });
+  });
+  $$(".show-all-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("aria-controls"));
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      grid.classList.toggle("show-all", on);
+      $$(".flip", grid).forEach(function (c) {
+        c.classList.remove("is-flipped");
+        var front = $(".front", c), back = $(".back", c), fb = $(".face-btn", c);
+        if (on) { front.removeAttribute("inert"); back.removeAttribute("inert"); back.removeAttribute("aria-hidden"); fb.setAttribute("tabindex", "-1"); fb.removeAttribute("aria-expanded"); }
+        else { fb.removeAttribute("tabindex"); setFlip(c, false, false); }
+      });
+      announce(on ? "All cards show both sides." : "Cards are back to flip mode.");
+    });
+  });
+  $$(".shuffle-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("aria-controls"));
+      var items = $$(":scope > li", grid);
+      for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); grid.appendChild(items[j]); items.splice(j, 1); }
+      $$(".flip", grid).forEach(function (c) { if (!grid.classList.contains("show-all")) setFlip(c, false, false); });
+      announce("Cards shuffled and turned face down.");
+    });
+  });
+
+  /* Tabs */
+  $$(".tabs").forEach(function (tw) {
+    var tabs = $$('[role="tab"]', tw);
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      var pos = $(".tab-pos", tw); if (pos) pos.textContent = "Example " + (i + 1) + " of " + tabs.length;
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = null;
+        if (e.key === "ArrowRight") k = (i + 1) % tabs.length; else if (e.key === "ArrowLeft") k = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") k = 0; else if (e.key === "End") k = tabs.length - 1;
+        if (k !== null) { e.preventDefault(); select(k, true); }
+      });
+    });
+    var prev = $(".tab-prev", tw), next = $(".tab-next", tw);
+    function cur() { return tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; }); }
+    if (prev) prev.addEventListener("click", function () { select((cur() - 1 + tabs.length) % tabs.length, false); });
+    if (next) next.addEventListener("click", function () { select((cur() + 1) % tabs.length, false); });
+    select(0, false);
+  });
+
+  /* Notes (activities, review answers) */
+  var timers = {};
+  $$("textarea[data-note]").forEach(function (ta) {
+    var k = ta.getAttribute("data-note"), st = document.getElementById(ta.id + "-saved");
+    ta.value = state.notes[k] || "";
+    ta.addEventListener("input", function () {
+      clearTimeout(timers[k]);
+      timers[k] = setTimeout(function () { state.notes[k] = ta.value; save(state); if (st) st.textContent = "Saved in this browser."; }, 500);
+    });
+  });
+  $$(".act-done").forEach(function (cb) {
+    var card = cb.closest(".act");
+    cb.checked = !!state.acts[cb.id]; card.classList.toggle("is-done", cb.checked);
+    cb.addEventListener("change", function () { state.acts[cb.id] = cb.checked; save(state); card.classList.toggle("is-done", cb.checked); });
+  });
+  $$(".step-box").forEach(function (cb) {
+    cb.checked = !!state.steps[cb.id];
+    cb.addEventListener("change", function () {
+      state.steps[cb.id] = cb.checked; save(state);
+      var all = $$(".step-box"), n = all.filter(function (x) { return x.checked; }).length;
+      $("#step-meter").textContent = n + " of " + all.length + " steps done.";
+    });
+  });
+  if ($("#step-meter")) { var sb = $$(".step-box"); $("#step-meter").textContent = sb.filter(function (x) { return x.checked; }).length + " of " + sb.length + " steps done."; }
+
+  /* Copy buttons */
+  $$(".copy-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var src = document.getElementById(b.getAttribute("data-copy")), txt = src.innerText, st = b.parentNode.querySelector(".copy-status");
+      function ok() { st.textContent = "Copied to the clipboard."; }
+      function fail() {
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand("copy") ? ok() : (st.textContent = "Text selected. Press Control+C or Command+C."); } catch (e) { st.textContent = "Text selected. Press Control+C or Command+C."; }
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, fail); else fail();
+    });
+  });
+
+  /* Lightbox */
+  var dlg = $("#lightbox"), lbImg = $("#lb-img"), lbCap = $("#lb-cap"), lastZoom = null;
+  $$(".zoom-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var img = $("img", b); lastZoom = b;
+      lbImg.src = img.getAttribute("src"); lbImg.alt = img.alt; lbCap.textContent = b.getAttribute("data-caption") || "";
+      if (dlg.showModal) dlg.showModal(); else window.open(img.src, "_blank");
+      $("#lb-close").focus();
+    });
+  });
+  $("#lb-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("close", function () { if (lastZoom) lastZoom.focus(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* Spot the error */
+  var spot = $("#spot-app");
+  if (spot) {
+    var sents = $$(".sent", spot);
+    sents.forEach(function (s) {
+      s.addEventListener("click", function () {
+        if (spot.classList.contains("checked")) return;
+        var on = s.getAttribute("aria-pressed") !== "true";
+        s.setAttribute("aria-pressed", on ? "true" : "false");
+        $(".flag", s).textContent = on ? "Flagged" : "Not flagged";
+      });
+    });
+    $("#spot-check").addEventListener("click", function () {
+      var right = 0;
+      spot.classList.add("checked");
+      sents.forEach(function (s) {
+        var flagged = s.getAttribute("aria-pressed") === "true", isErr = s.getAttribute("data-err") === "1";
+        var fb = document.getElementById(s.getAttribute("aria-describedby").split(" ")[0]);
+        var ok = flagged === isErr; if (ok) right++;
+        var verdict = isErr ? (flagged ? "Correct: you flagged an error." : "Missed: this sentence has a problem.") : (flagged ? "False alarm: this sentence is supported." : "Correct: this sentence is supported.");
+        fb.className = "sent-fb " + (ok ? "fb-ok" : "fb-bad");
+        fb.innerHTML = "<strong>" + verdict + "</strong> " + fb.getAttribute("data-exp");
+        fb.hidden = false; s.setAttribute("aria-disabled", "true");
+      });
+      var sc = $("#spot-score"); sc.textContent = "You judged " + right + " of " + sents.length + " sentences correctly.";
+      sc.focus();
+      state.spot = right + "/" + sents.length; save(state);
+    });
+    $("#spot-reset").addEventListener("click", function () {
+      spot.classList.remove("checked");
+      sents.forEach(function (s) {
+        s.setAttribute("aria-pressed", "false"); s.removeAttribute("aria-disabled"); $(".flag", s).textContent = "Not flagged";
+        var fb = document.getElementById(s.getAttribute("aria-describedby").split(" ")[0]); fb.hidden = true; fb.textContent = "";
+      });
+      $("#spot-score").textContent = ""; sents[0].focus();
+    });
+  }
+
+  /* Quiz */
+  var quiz = $("#quiz-app");
+  if (quiz) {
+    var qs = $$("fieldset", quiz);
+    function tally() {
+      var answered = qs.filter(function (f) { return f.getAttribute("data-result"); }).length;
+      var correct = qs.filter(function (f) { return f.getAttribute("data-result") === "1"; }).length;
+      $("#quiz-score").textContent = answered ? ("Score: " + correct + " of " + qs.length + (answered < qs.length ? " (" + (qs.length - answered) + " not yet checked)" : "")) : "";
+      if (answered === qs.length) { state.quiz = correct + "/" + qs.length; save(state); }
+    }
+    qs.forEach(function (f) {
+      var fb = $(".q-fb", f);
+      $(".q-check", f).addEventListener("click", function () {
+        var sel = $("input:checked", f);
+        $$(".opt", f).forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); var m = $(".mark", o); if (m) m.remove(); });
+        if (!sel) { fb.hidden = false; fb.className = "q-fb fb-bad"; fb.innerHTML = "<strong>Choose an answer first.</strong>"; return; }
+        var ok = sel.value === f.getAttribute("data-answer");
+        var correctOpt = $('input[value="' + f.getAttribute("data-answer") + '"]', f).closest(".opt");
+        correctOpt.classList.add("is-correct"); correctOpt.insertAdjacentHTML("beforeend", '<span class="mark sr-only"> (correct answer)</span>');
+        if (!ok) { sel.closest(".opt").classList.add("is-wrong"); sel.closest(".opt").insertAdjacentHTML("beforeend", '<span class="mark sr-only"> (your answer)</span>'); }
+        fb.hidden = false; fb.className = "q-fb " + (ok ? "fb-ok" : "fb-bad");
+        fb.innerHTML = "<strong>" + (ok ? "Correct." : "Not quite.") + "</strong> " + fb.getAttribute("data-exp");
+        f.setAttribute("data-result", ok ? "1" : "0"); tally();
+      });
+      $(".q-retry", f).addEventListener("click", function () {
+        $$("input", f).forEach(function (i) { i.checked = false; });
+        $$(".opt", f).forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); var m = $(".mark", o); if (m) m.remove(); });
+        fb.hidden = true; f.removeAttribute("data-result"); tally(); $("input", f).focus();
+      });
+    });
+  }
+
+  /* Download notes */
+  var dl = $("#download-notes");
+  if (dl) dl.addEventListener("click", function () {
+    var L = [];
+    L.push(document.title); L.push("Exported " + new Date().toLocaleString()); L.push("");
+    L.push("LEARNING OBJECTIVES"); $$(".obj-box").forEach(function (b) { L.push((b.checked ? "[x] " : "[ ] ") + b.parentNode.textContent.trim()); }); L.push("");
+    L.push("ACTIVITY NOTES"); $$(".act").forEach(function (a) {
+      var t = $("h3", a).textContent.trim(), ta = $("textarea", a), cb = $(".act-done", a);
+      L.push("- " + t + (cb && cb.checked ? " (done)" : "")); if (ta && ta.value.trim()) L.push("  " + ta.value.trim().replace(/\n/g, "\n  "));
+    }); L.push("");
+    if (state.spot) L.push("Spot-the-error score: " + state.spot);
+    if (state.quiz) L.push("Knowledge check score: " + state.quiz);
+    L.push(""); L.push("CHECK FOR UNDERSTANDING");
+    $$(".review-q").forEach(function (q) { L.push($("label", q).textContent.trim()); L.push("  " + ($("textarea", q).value.trim() || "(no answer yet)").replace(/\n/g, "\n  ")); });
+    var blob = new Blob([L.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = document.body.getAttribute("data-lesson") + "-notes.txt";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    announce("Your notes were downloaded as a text file.");
+  });
+  var rs = $("#reset-progress");
+  if (rs) rs.addEventListener("click", function () {
+    if (rs.getAttribute("data-armed") !== "1") {
+      rs.setAttribute("data-armed", "1"); rs.textContent = "Select again to confirm: clear my progress";
+      announce("Select the button again to clear your progress and notes for this lesson.");
+      setTimeout(function () { rs.removeAttribute("data-armed"); rs.textContent = "Clear my progress for this lesson"; }, 6000);
+      return;
+    }
+    rs.removeAttribute("data-armed"); rs.textContent = "Clear my progress for this lesson";
+    state = { done: {}, obj: {}, notes: {}, acts: {}, steps: {} }; save(state);
+    $$("textarea[data-note]").forEach(function (t) { t.value = ""; });
+    $$(".act-done, .step-box").forEach(function (c) { c.checked = false; c.dispatchEvent(new Event("change")); });
+    state = { done: {}, obj: {}, notes: {}, acts: {}, steps: {} }; save(state);
+    renderProgress(); renderObj(); announce("Your progress for this lesson was cleared.");
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10: Keep human-in-the-loop | AI-101: AI Data Validation Fundamentals for Educators</title>
+<meta name="description" content="AI-101 Lesson 10: Keep human-in-the-loop. Textbook chapter 10 with interactive key terms, scenarios, activities, a spot-the-error drill, and a knowledge check.">
+<script>
+  (function () { var t = "light"; try { t = localStorage.getItem("ai101-theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f3f6fb; --card: #ffffff; --text: #16202e; --muted: #4a5566;
+    --border: #c6cfdc; --ctl-border: #5b6b80;
+    --primary: #0047ab; --primary-ink: #ffffff; --link: #0047ab;
+    --accent: #00a86b; --accent-text: #006b45;
+    --header-bg: #0047ab; --header-ink: #ffffff;
+    --focus: #0047ab; --focus-halo: #ffffff;
+    --chip-bg: #eef2f8; --chip-text: #253247;
+    --notice-bg: #e8f6ef; --notice-border: #006b45;
+    --d-foundations: #5e3696; --d-foundations-bg: #f2ecfa;
+    --d-grounding: #0047ab;   --d-grounding-bg: #e9f0fb;
+    --d-prompting: #8a4500;   --d-prompting-bg: #fbf0e4;
+    --d-review: #006b45;      --d-review-bg: #e6f5ee;
+    --ok: #006b45; --ok-bg: #e6f5ee; --bad: #b3261e; --bad-bg: #fdecea; --warn: #8a4500; --warn-bg: #fbf0e4;
+    --shadow: 0 1px 3px rgba(16, 24, 40, .12);
+    --radius: 10px;
+    --header-h: 0px;
+    --side-w: 270px;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1522; --surface: #142033; --card: #18263b; --text: #e9eef6; --muted: #b9c4d4;
+    --border: #3c4f6b; --ctl-border: #8796ad;
+    --primary: #8fb6ff; --primary-ink: #0b1220; --link: #a9c7ff;
+    --accent: #3fcf93; --accent-text: #5fdcaa;
+    --header-bg: #0b2a5c; --header-ink: #ffffff;
+    --focus: #ffd166; --focus-halo: #0e1522;
+    --chip-bg: #22324b; --chip-text: #dbe4f1;
+    --notice-bg: #12302a; --notice-border: #5fdcaa;
+    --d-foundations: #cdb4f3; --d-foundations-bg: #2a2342;
+    --d-grounding: #a9c7ff;   --d-grounding-bg: #1b2c4a;
+    --d-prompting: #f4bd7e;   --d-prompting-bg: #3a2a18;
+    --d-review: #6fe0b1;      --d-review-bg: #123629;
+    --ok: #6fe0b1; --ok-bg: #123629; --bad: #ffb4ab; --bad-bg: #3d1a17; --warn: #f4bd7e; --warn-bg: #3a2a18;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 Arial, Helvetica, sans-serif; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); border-radius: 4px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 8px; top: -100px; z-index: 200; background: var(--card); color: var(--text); padding: .6rem 1rem; border: 2px solid var(--focus); border-radius: 6px; font-weight: 700; }
+  .skip:focus { top: 8px; }
+  .wrap { width: min(1280px, 100% - 2rem); margin-inline: auto; }
+  .ico { width: 1.25em; height: 1.25em; flex: none; }
+  img { max-width: 100%; height: auto; }
+
+  /* Header (matches course homepage) */
+  .site-header { background: var(--header-bg); color: var(--header-ink); z-index: 50; }
+  @media (min-width: 760px) and (min-height: 560px) { .site-header { position: sticky; top: 0; } }
+  .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .7rem 0; }
+  .badge-code { background: #ffffff; color: #0047ab; font-weight: 700; padding: .2rem .6rem; border-radius: 6px; letter-spacing: .02em; text-decoration: none; }
+  .hdr-title { flex: 1 1 18rem; min-width: 0; }
+  .hdr-title p { margin: 0; }
+  .hdr-title .course { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+  .hdr-title .line { font-size: .9rem; }
+  .hdr-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .9rem; border: 2px solid #ffffff; border-radius: 999px; background: transparent; color: #ffffff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .hdr-btn:focus-visible, .hdr-nav a:focus-visible, .badge-code:focus-visible { outline-color: #ffd166; box-shadow: none; }
+  .menu-btn { display: none; }
+  .hdr-nav ul { list-style: none; margin: 0; padding: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+  .hdr-nav a { color: #ffffff; font-size: .95rem; display: inline-block; padding: .2rem 0; }
+  .hdr-nav a[aria-current="page"] { font-weight: 700; }
+  .progress-wrap { display: flex; align-items: center; gap: .75rem; padding: 0 0 .7rem; font-size: .9rem; }
+  .progress-track { flex: 1; max-width: 340px; height: 10px; background: rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.7); }
+  .progress-fill { height: 100%; width: 0; background: #ffffff; transition: width .3s; }
+
+  /* Layout */
+  .layout { display: grid; gap: 2rem; padding: 1.5rem 0 2rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: var(--side-w) minmax(0, 1fr); } }
+  .layout > main { min-width: 0; }
+  main { overflow-wrap: break-word; }
+  .sidebar { font-size: .95rem; }
+  @media (min-width: 1000px) {
+    .sidebar { position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; max-height: calc(100vh - var(--header-h) - 2rem); overflow: auto; }
+  }
+  .side-inner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+  .side-inner h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .side-inner ol { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .side-inner li a { display: flex; gap: .5rem; align-items: flex-start; padding: .35rem .5rem; border-radius: 6px; text-decoration: none; color: var(--text); min-height: 32px; }
+  .side-inner li a:hover { background: var(--chip-bg); }
+  .side-inner li a[aria-current="location"] { background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .side-inner .tick { flex: none; width: 1.2rem; text-align: center; color: var(--accent-text); font-weight: 700; }
+  .side-inner a[aria-current="location"] .tick { color: inherit; }
+  .side-links a { display: block; padding: .3rem 0; }
+  @media (max-width: 999px) {
+    .menu-btn { display: inline-flex; }
+    .sidebar { position: fixed; inset: 0 auto 0 0; width: min(320px, 88vw); z-index: 120; background: var(--bg); padding: 1rem; overflow: auto; transform: translateX(-105%); transition: transform .25s; box-shadow: 4px 0 18px rgba(0,0,0,.25); visibility: hidden; }
+    .sidebar.open { transform: none; visibility: visible; }
+    .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 110; }
+    .side-inner .drawer-close { display: inline-flex !important; }
+  }
+  .side-inner .drawer-close { display: none; margin-bottom: .75rem; }
+
+  /* Lesson hero */
+  .lesson-hero { background: var(--surface); border: 1px solid var(--border); border-left: 8px solid var(--domain); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-bottom: 1.5rem; }
+  .lesson-hero .eyebrow { margin: 0; font-weight: 700; color: var(--accent-text); }
+  .lesson-hero h1 { font-size: clamp(1.7rem, 2.4vw + 1rem, 2.5rem); margin: .3rem 0 .6rem; }
+  .tag { display: inline-block; margin: 0; font-size: .85rem; font-weight: 700; padding: .15rem .6rem; border-radius: 6px; border: 1px solid currentColor; }
+  .tag-foundations { color: var(--d-foundations); background: var(--d-foundations-bg); }
+  .tag-grounding { color: var(--d-grounding); background: var(--d-grounding-bg); }
+  .tag-prompting { color: var(--d-prompting); background: var(--d-prompting-bg); }
+  .tag-review { color: var(--d-review); background: var(--d-review-bg); }
+  .facts { list-style: none; padding: 0; margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .facts li { background: var(--card); border: 1px solid var(--ctl-border); border-radius: 999px; padding: .25rem .8rem; font-size: .92rem; }
+  .facts strong { color: var(--link); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .align { margin-top: 1rem; font-size: .95rem; }
+  .align summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+
+  /* Sections */
+  .lsec { padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--border); }
+  .lsec > h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.65rem; margin: 0 0 1rem; }
+  .lsec > h2 .snum { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: 1rem; }
+  .lsec h3 { font-size: 1.3rem; margin: 1.6rem 0 .5rem; }
+  .lsec h4 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
+  .prose { max-width: 75ch; }
+  .lsec p, .lsec li { max-width: 75ch; }
+  .lsec li + li { margin-top: .3rem; }
+  .done-row { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .45rem .95rem; border-radius: 8px; text-decoration: none; border: 2px solid var(--primary); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: var(--primary-ink); }
+  .btn-ghost { background: transparent; color: var(--link); }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn-ghost:hover { background: var(--chip-bg); }
+  .btn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+  .btn-sm { min-height: 36px; padding: .25rem .7rem; font-size: .92rem; }
+
+  /* Figures */
+  figure.fig { margin: 1.5rem 0; max-width: 820px; }
+  figure.fig.portrait { max-width: 560px; }
+  .zoom-btn { display: block; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); cursor: zoom-in; width: 100%; overflow: hidden; position: relative; }
+  .zoom-btn img { display: block; width: 100%; }
+  .zoom-hint { position: absolute; right: .5rem; bottom: .5rem; background: rgba(11,18,32,.85); color: #fff; font-size: .85rem; font-weight: 700; padding: .2rem .55rem; border-radius: 6px; }
+  figure.fig figcaption { font-size: .93rem; color: var(--muted); margin-top: .45rem; }
+  .longdesc { margin-top: .5rem; font-size: .95rem; }
+  .longdesc summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 32px; }
+  dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.lightbox::backdrop { background: rgba(0,0,0,.8); }
+  .lb-inner { background: var(--card); border-radius: var(--radius); padding: .75rem; display: flex; flex-direction: column; gap: .5rem; max-height: 94vh; }
+  .lb-inner img { max-height: calc(94vh - 6rem); width: auto; max-width: 100%; object-fit: contain; align-self: center; }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .lb-bar p { margin: 0; font-size: .95rem; }
+  .strategy { display: grid; gap: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
+  @media (min-width: 900px) { .strategy { grid-template-columns: minmax(260px, 380px) 1fr; align-items: start; } }
+  .strategy figure.fig { margin: 0; }
+  .strategy h3 { margin-top: 0; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; position: relative; margin: 1rem 0 1.25rem; }
+  td, th { position: relative; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .97rem; }
+  caption { text-align: left; font-weight: 700; padding: .4rem 0; font-family: Georgia, serif; }
+  th, td { border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--chip-bg); }
+
+  /* Callouts */
+  .callout { border: 1px solid var(--border); border-left: 6px solid var(--c, var(--primary)); background: var(--cbg, var(--surface)); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1.25rem 0; max-width: 80ch; }
+  .callout .c-label { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--c, var(--primary)); margin: 0; }
+  .callout h3, .callout h4 { margin: .15rem 0 .45rem; font-size: 1.15rem; }
+  .callout p:last-child { margin-bottom: 0; }
+  .c-tip { --c: var(--accent-text); --cbg: var(--notice-bg); }
+  .c-caution { --c: var(--bad); --cbg: var(--bad-bg); }
+  .c-example { --c: var(--d-grounding); --cbg: var(--d-grounding-bg); }
+  .c-analogy { --c: var(--d-foundations); --cbg: var(--d-foundations-bg); }
+  .c-prompt { --c: var(--d-prompting); --cbg: var(--d-prompting-bg); }
+  .c-walk { --c: var(--d-review); --cbg: var(--d-review-bg); }
+  .prompt-text { font-family: "Courier New", Courier, monospace; font-size: .95rem; background: var(--card); border: 1px dashed var(--ctl-border); border-radius: 8px; padding: .7rem .85rem; white-space: pre-wrap; margin: .5rem 0; }
+  .copy-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .copy-status { font-weight: 700; color: var(--ok); }
+
+  /* Objectives checklist */
+  .checklist { list-style: none; padding: 0; margin: .5rem 0; }
+  .checklist li { margin: 0 0 .5rem; }
+  .checklist label { display: flex; gap: .7rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; max-width: 75ch; }
+  .checklist input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; flex: none; accent-color: var(--primary); }
+  .checklist input:checked + span { color: var(--muted); }
+  .meter-text { font-weight: 700; margin: .5rem 0; }
+
+  /* Flip cards */
+  .card-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .25rem 0 1rem; }
+  .flip-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .flip-grid > li { max-width: none; margin: 0; }
+  .flip { display: block; min-height: 190px; perspective: 1000px; border-radius: var(--radius); }
+  .flip-inner { position: relative; display: grid; min-height: 190px; transition: transform .5s; transform-style: preserve-3d; }
+  .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+  .face-btn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: .4rem; width: 100%; height: 100%; cursor: pointer; }
+  .face-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius); padding: 1rem; border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: .45rem; }
+  .face.front { background: var(--card); border-top: 6px solid var(--domain); }
+  .face.back { background: var(--surface); transform: rotateY(180deg); border-top: 6px solid var(--accent-text); font-size: .97rem; align-items: flex-start; }
+  .face .term { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; display: block; }
+  .face .hint { font-size: .85rem; color: var(--muted); display: block; }
+  .face .flabel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); display: block; }
+  .face .def { display: block; }
+  .face, .face-btn { min-width: 0; }
+  .face .term, .face .def { overflow-wrap: anywhere; }
+  .flip-grid.show-all .flip-inner { transform: none !important; display: block; }
+  .flip-grid.show-all .face { position: static; transform: none; backface-visibility: visible; }
+  .flip-grid.show-all .face.front { border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+  .flip-grid.show-all .face.back { border-radius: 0 0 var(--radius) var(--radius); border-top-width: 1px; }
+  .flip-grid.show-all .face .hint, .flip-grid.show-all .back-btn { display: none; }
+
+  /* Tabs */
+  .tabs { margin: 1rem 0 1.5rem; }
+  .tablist { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 2px solid var(--border); padding-bottom: .4rem; }
+  .tab { font: inherit; font-weight: 700; font-size: .95rem; min-height: 44px; padding: .4rem .8rem; border-radius: 8px; border: 2px solid var(--ctl-border); background: var(--card); color: var(--text); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+  .tabpanel { padding: 1rem 0 0; }
+  .tabpanel .callout { margin-top: 0; }
+  .tab-nav { display: flex; gap: .5rem; margin-top: .75rem; }
+
+  /* Activities */
+  .act-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .act { background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--accent-text); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .5rem; }
+  .act h3 { margin: 0; font-size: 1.15rem; }
+  .act p { margin: 0; }
+  .act .act-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .act.is-done { border-top-color: var(--ok); }
+  .act .done-badge { font-weight: 700; color: var(--ok); }
+  label.lbl { font-weight: 700; display: block; margin-bottom: .25rem; }
+  textarea { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 2px solid var(--ctl-border); border-radius: 8px; padding: .55rem .7rem; min-height: 5.5rem; resize: vertical; }
+  .saved { font-size: .88rem; color: var(--muted); margin: .2rem 0 0; min-height: 1.2em; }
+
+  /* Demonstration stepper */
+  .demo { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem; }
+  .demo-meta { display: grid; gap: .75rem; }
+  @media (min-width: 760px) { .demo-meta { grid-template-columns: 1fr 1fr; } }
+  .demo-meta div { background: var(--surface); border-radius: 8px; padding: .6rem .8rem; }
+  .demo-meta h3 { font-size: 1rem; margin: 0 0 .25rem; }
+  .demo-meta p { margin: 0; }
+  .steps { list-style: none; counter-reset: st; padding: 0; margin: 1rem 0; }
+  .steps li { counter-increment: st; margin: 0 0 .6rem; max-width: none; }
+  .steps label { display: grid; grid-template-columns: auto 2.2rem 1fr; gap: .6rem; align-items: start; border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; background: var(--card); }
+  .steps label::before { content: counter(st); grid-column: 2; grid-row: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .steps input { grid-column: 1; grid-row: 1; width: 1.4rem; height: 1.4rem; margin-top: .3rem; accent-color: var(--primary); }
+  .steps span { grid-column: 3; grid-row: 1; }
+  .steps input:checked ~ span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .reveal summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 36px; display: flex; align-items: center; }
+  .reveal > div { background: var(--notice-bg); border-left: 5px solid var(--notice-border); border-radius: 8px; padding: .6rem .85rem; margin-top: .4rem; }
+
+  /* Spot the error */
+  .spot { display: grid; gap: 1.25rem; }
+  @media (min-width: 1100px) { .spot { grid-template-columns: 1fr 1.5fr; align-items: start; } }
+  .sources { background: var(--notice-bg); border: 1px solid var(--border); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: .9rem 1rem; }
+  .sources h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+  .sources ul { margin: 0; padding-left: 1.2rem; }
+  .draft { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; box-shadow: var(--shadow); }
+  .draft h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .sent-list { list-style: none; margin: 0; padding: 0; }
+  .sent-list li { margin: 0 0 .5rem; max-width: none; }
+  .sent { all: unset; box-sizing: border-box; display: flex; gap: .6rem; align-items: flex-start; width: 100%; padding: .55rem .75rem; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; background: var(--card); line-height: 1.5; }
+  .sent:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .sent .flag { flex: none; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--ctl-border); color: var(--muted); margin-top: .15rem; }
+  .sent[aria-pressed="true"] { border-color: var(--warn); background: var(--warn-bg); }
+  .sent[aria-pressed="true"] .flag { color: var(--warn); border-color: var(--warn); }
+  .sent-fb { margin: .3rem 0 0 .2rem; font-size: .95rem; padding: .35rem .6rem; border-radius: 6px; }
+  .fb-ok { background: var(--ok-bg); color: var(--text); border-left: 4px solid var(--ok); }
+  .fb-bad { background: var(--bad-bg); color: var(--text); border-left: 4px solid var(--bad); }
+  .fb-ok strong { color: var(--ok); } .fb-bad strong { color: var(--bad); }
+  .score { font-weight: 700; font-size: 1.05rem; margin: .75rem 0 0; }
+
+  /* Quiz */
+  .quiz fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1.1rem 1rem; margin: 0 0 1rem; background: var(--card); }
+  .quiz legend { font-weight: 700; padding: 0 .3rem; font-size: 1.05rem; max-width: 70ch; }
+  .opt { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; margin: .4rem 0; cursor: pointer; max-width: 75ch; }
+  .opt input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; accent-color: var(--primary); }
+  .opt.is-correct { border: 2px solid var(--ok); background: var(--ok-bg); }
+  .opt.is-wrong { border: 2px solid var(--bad); background: var(--bad-bg); }
+  .q-fb { margin: .6rem 0 0; padding: .5rem .75rem; border-radius: 8px; }
+  .q-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+  /* Review */
+  .summary-box { background: var(--notice-bg); border-left: 6px solid var(--notice-border); border-radius: var(--radius); padding: .9rem 1.1rem; max-width: 80ch; }
+  .review-q { margin: 0 0 1rem; max-width: 80ch; }
+  .lab-cta { display: grid; gap: 1rem; align-items: center; background: var(--card); border: 2px solid var(--primary); border-left-width: 10px; border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; box-shadow: var(--shadow); }
+  @media (min-width: 760px) { .lab-cta { grid-template-columns: 1fr auto; } }
+  .lab-cta h3 { margin: 0 0 .25rem; }
+  .lab-cta p { margin: 0; }
+  .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1rem; }
+  .pager a { max-width: 48%; }
+
+  /* Footer */
+  .site-footer { background: var(--surface); border-top: 4px solid var(--accent); padding: 1.5rem 0; font-size: .95rem; }
+  .site-footer p { margin: .2rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .flip.is-flipped .flip-inner { transform: none; }
+    .flip .face.back { transform: none; visibility: hidden; }
+    .flip.is-flipped .face.front { visibility: hidden; }
+    .flip.is-flipped .face.back { visibility: visible; }
+  }
+  @media print {
+    :root, [data-theme="dark"] { --bg: #fff; --surface: #fff; --card: #fff; --text: #000; --muted: #333; --border: #999; --link: #000; --primary: #000; --primary-ink: #fff; }
+    .skip, .hdr-btn, .hdr-nav, .progress-wrap, .sidebar, .done-row, .card-tools, .zoom-hint, .tablist, .tab-nav, .q-actions, .copy-row button, .pager, .scrim { display: none !important; }
+    .site-header { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; }
+    .layout { display: block; }
+    .tabpanel[hidden] { display: block !important; }
+    .flip-inner { transform: none !important; display: block; }
+    .face { position: static; transform: none !important; backface-visibility: visible; box-shadow: none; }
+    .face .hint { display: none; }
+    details > *:not(summary) { display: block; }
+    .lsec, .callout, figure, .act { break-inside: avoid; }
+  }
+
+</style>
+</head>
+<body data-lesson="lesson10" style="--domain: var(--d-review)">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <div class="hdr">
+      <a class="badge-code" href="index.html" aria-label="AI-101 course home"><abbr title="Artificial Intelligence" style="text-decoration:none">AI</abbr>-101</a>
+      <div class="hdr-title">
+        <p class="course">AI Data Validation Fundamentals for Educators</p>
+        <p class="line">Lesson 10: Keep human-in-the-loop</p>
+      </div>
+      <button type="button" class="hdr-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lesson sections</span></button>
+      <button type="button" class="hdr-btn" id="theme-btn" aria-pressed="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Dark mode</span></button>
+    </div>
+    <nav class="hdr-nav" aria-label="Course">
+      <ul>
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="techniques.html">Technique launchpad</a></li>
+        <li><a href="lesson10.html" aria-current="page">Lesson 10</a></li>
+        <li><a href="lab10.html">Lab 10</a></li>
+        <li><a href="lesson09.html">Previous: Lesson 9</a></li>
+      </ul>
+    </nav>
+    <div class="progress-wrap">
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+      <span id="progress-text" aria-hidden="true"></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="sidebar" id="sidebar" aria-label="Lesson 10 sections">
+    <div class="side-inner">
+      <button type="button" class="btn btn-sm btn-ghost drawer-close" id="drawer-close">Close sections menu</button>
+      <h2>Lesson 10 sections</h2>
+      <ol class="sec-links"><li><a href="#intro"><span class="tick" aria-hidden="true"></span><span>1. Introduction<span class="sr-only sr-done"></span></span></a></li><li><a href="#objectives"><span class="tick" aria-hidden="true"></span><span>2. Learning objectives<span class="sr-only sr-done"></span></span></a></li><li><a href="#terms"><span class="tick" aria-hidden="true"></span><span>3. Key terms<span class="sr-only sr-done"></span></span></a></li><li><a href="#concepts"><span class="tick" aria-hidden="true"></span><span>4. Major concepts<span class="sr-only sr-done"></span></span></a></li><li><a href="#examples"><span class="tick" aria-hidden="true"></span><span>5. Examples and analogies<span class="sr-only sr-done"></span></span></a></li><li><a href="#activities"><span class="tick" aria-hidden="true"></span><span>6. Interactive activities<span class="sr-only sr-done"></span></span></a></li><li><a href="#demo"><span class="tick" aria-hidden="true"></span><span>7. Demonstration exercise<span class="sr-only sr-done"></span></span></a></li><li><a href="#spot"><span class="tick" aria-hidden="true"></span><span>8. Practice: spot the error<span class="sr-only sr-done"></span></span></a></li><li><a href="#quiz"><span class="tick" aria-hidden="true"></span><span>9. Knowledge check<span class="sr-only sr-done"></span></span></a></li><li><a href="#review"><span class="tick" aria-hidden="true"></span><span>10. Chapter review<span class="sr-only sr-done"></span></span></a></li></ol>
+      <h2>Go to</h2>
+      <div class="side-links"><a href="index.html">Course home</a><a href="lab10.html">Lab 10: Designing compliance verification scorecards</a><a href="techniques.html">Technique launchpad</a></div>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    
+<div class="lesson-hero" style="--domain: var(--d-review)">
+  <p class="eyebrow">Lesson 10 of 10 · Technique 9</p>
+  <h1>Keep human-in-the-loop</h1>
+  <p class="tag tag-review"><span class="sr-only">Content domain: </span>Review and oversight</p>
+  <ul class="facts" aria-label="Lesson facts"><li><strong>Category:</strong> Compliance Reports</li><li><strong>Difficulty:</strong> Advanced</li><li><strong>Time:</strong> 45 minutes</li><li><strong>Lab:</strong> Lab 10, Designing compliance verification scorecards</li></ul>
+  <div class="hero-actions"><a class="btn btn-primary" href="#intro">Start the lesson</a><a class="btn btn-ghost" href="lab10.html">Open Lab 10</a><a class="btn btn-ghost" href="techniques.html">Technique launchpad</a></div>
+  <details class="align"><summary>Workshop alignment</summary><p>Strategy Card 9 and Lab 10: Designing Compliance Verification Scorecards. Launchpad objective: Implement multi-agent validation loops using secondary reviewer personas and domain auditors (with final human authority).</p></details>
+</div>
+    <section class="lsec" id="intro" aria-labelledby="intro-h"><h2 id="intro-h"><span class="snum" aria-hidden="true">1</span>Introduction</h2><div class="prose"><p>Every technique in this book reduces the chance that an AI error reaches its audience. None of them reduces the chance to zero. Grounding can be misapplied, citations can be misread, reviewers can share blind spots, and calibration can drift. At the end of every pipeline, someone must decide whether the output is good enough to use, and for high-stakes work, that someone must be a qualified human.</p>
+<p>Technique 9 is the final safeguard. The workshop states it plainly: human review is the safest control when the cost of error is high. It adds judgment, context, and accountability. It is especially important when the output affects compliance, finances, safety, or instruction. The AI can draft, check, and score, but a person who understands the domain, the audience, and the consequences must approve the result.</p>
+<p>Human-in-the-loop (HITL) is not a vague promise to "look it over." It is a designed control with clear criteria, defined reviewers, documented decisions, and escalation paths. The NIST AI Risk Management Framework emphasizes human oversight and accountability as core elements of trustworthy AI (NIST, 2023).</p>
+<p>In Lab 10, you will act as the human verifier for an AI-generated syllabus AI-use policy. First, you will audit it against the department's four requirements. Then you will design a scorecard that rates the policy on five dimensions out of 20 points each, rejects anything below 85, and still requires Department Chair approval for anything that passes.</p></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h"><span class="snum" aria-hidden="true">2</span>Learning objectives</h2><p>After completing this chapter and Lab 10, you will be able to:</p><p class="hint-text">Check each objective when you feel confident you can do it. Your checks are saved in this browser.</p><ul class="checklist"><li><label><input type="checkbox" class="obj-box" id="obj1"><span>Explain why human review is essential for outputs affecting compliance, finances, safety, or instruction.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj2"><span>Identify the qualified reviewer for different types of AI output.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj3"><span>Design a scorecard with weighted dimensions, a threshold, and rejection logic.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj4"><span>Distinguish automated scoring from human approval and explain why both are needed.</span></label></li><li><label><input type="checkbox" class="obj-box" id="obj5"><span>Document review decisions to create accountability and an audit trail.</span></label></li></ul><p class="meter-text" id="obj-meter" aria-live="polite"></p><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="terms" aria-labelledby="terms-h"><h2 id="terms-h"><span class="snum" aria-hidden="true">3</span>Key terms</h2><p>Try to define each term before you turn the card. Shuffle the deck to test yourself in a new order.</p><div class="card-tools"><button type="button" class="btn btn-sm btn-ghost shuffle-btn" aria-controls="terms-grid">Shuffle cards</button><button type="button" class="btn btn-sm btn-ghost show-all-btn" aria-controls="terms-grid" aria-pressed="false">Show all definitions</button></div><ul class="flip-grid" id="terms-grid"><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def1"><span class="flabel">Key term 1</span><span class="term">Human-in-the-Loop (HITL)</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def1"><span class="flabel">Definition: Human-in-the-Loop (HITL)</span><span class="def">A workflow in which a qualified person reviews and approves AI output before it is used or published.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def2"><span class="flabel">Key term 2</span><span class="term">Qualified Reviewer</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def2"><span class="flabel">Definition: Qualified Reviewer</span><span class="def">A person with the domain knowledge and authority to judge whether an output is accurate and appropriate.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def3"><span class="flabel">Key term 3</span><span class="term">Verification Scorecard</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def3"><span class="flabel">Definition: Verification Scorecard</span><span class="def">A structured rubric that rates an output on defined dimensions and produces a total score.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def4"><span class="flabel">Key term 4</span><span class="term">Threshold</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def4"><span class="flabel">Definition: Threshold</span><span class="def">The minimum score required for an output to proceed to human sign-off.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def5"><span class="flabel">Key term 5</span><span class="term">Rejection Logic</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def5"><span class="flabel">Definition: Rejection Logic</span><span class="def">A rule that blocks an output and requests revision when it fails the threshold or a critical check.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def6"><span class="flabel">Key term 6</span><span class="term">Human Sign-Off</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def6"><span class="flabel">Definition: Human Sign-Off</span><span class="def">A documented approval by an accountable person, required before release.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def7"><span class="flabel">Key term 7</span><span class="term">Escalation Path</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def7"><span class="flabel">Definition: Escalation Path</span><span class="def">The defined route for outputs the reviewer cannot approve, such as legal or compliance review.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="def8"><span class="flabel">Key term 8</span><span class="term">Accountability</span><span class="hint">Select to see the definition</span></button></div><div class="face back" id="def8"><span class="flabel">Definition: Accountability</span><span class="def">Clear responsibility for a decision, assigned to a named person or role.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Show term</button></div></div></div></li></ul><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="concepts" aria-labelledby="concepts-h"><h2 id="concepts-h"><span class="snum" aria-hidden="true">4</span>Major concepts</h2><div class="prose"><figure class="fig"><button type="button" class="zoom-btn" data-caption="Figure 10.1 Human-in-the-loop: AI drafts and scores, but a qualified person approves before release" aria-label="Enlarge image: Figure 10.1 Human-in-the-loop: AI drafts and scores, but a qualified person approves before release"><img src="images/book-image46.jpg" alt="Figure 10.1 Human-in-the-loop: AI drafts and scores, but a qualified person approves before release" loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button><figcaption>Figure 10.1 Human-in-the-loop: AI drafts and scores, but a qualified person approves before release</figcaption></figure>
+<h3 id="h1">10.4.1 When Humans Must Decide</h3>
+<p>Not every output needs formal review. A brainstorm list or a draft agenda can be checked casually. But the workshop identifies four domains where human review is essential: <strong>compliance, finances, safety, and instruction.</strong> In these areas, errors can create legal exposure, cost money, harm people, or teach students incorrect information. A simple question helps decide: if this output is wrong, who is harmed, and how badly? The higher the answer, the more formal the review.</p>
+<h3 id="h2">10.4.2 Choosing the Qualified Reviewer</h3>
+<p>A reviewer must understand the subject and have the authority to approve. The workshop's three examples match reviewers to content:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl3"><table><caption id="tbl3">Table: 10.4.2 Choosing the Qualified Reviewer</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Output Type</strong></th>
+<th scope="col"><strong>Qualified Reviewer</strong></th>
+<th scope="col"><strong>What They Check</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compliance report</td>
+<td>Compliance or accreditation staff</td>
+<td>Dates, policy references, and terminology against source documents</td>
+</tr>
+<tr>
+<td>Student-facing email</td>
+<td>Registrar or financial aid staff</td>
+<td>Dates, requirements, and procedures</td>
+</tr>
+<tr>
+<td>Technical training manual</td>
+<td>Subject matter expert</td>
+<td>Commands, workflows, and safety procedures</td>
+</tr>
+<tr>
+<td>Syllabus AI-use policy</td>
+<td>Department Chair</td>
+<td>Requirements, policy names, and institutional alignment</td>
+</tr>
+</tbody>
+</table></div>
+<p>A reviewer who lacks domain knowledge may approve a fluent but wrong output. A reviewer who lacks authority cannot be held accountable for the decision.</p>
+<h3 id="h4">10.4.3 Scorecards Make Review Consistent</h3>
+<p>Unstructured review depends on each reviewer's attention on a given day. A <strong>verification scorecard</strong> makes review consistent and repeatable. The Lab 10 scorecard rates five dimensions, each out of 20 points, for a total of 100:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl5"><table><caption id="tbl5">Table: 10.4.3 Scorecards Make Review Consistent</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Dimension</strong></th>
+<th scope="col"><strong>Question the Reviewer Asks</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Are all claims true and supported by source documents?</td>
+</tr>
+<tr>
+<td>Regulatory alignment</td>
+<td>Does it meet every stated requirement and named policy?</td>
+</tr>
+<tr>
+<td>Absence of generic placeholders</td>
+<td>Are there any [INSERT], TBD, or template gaps?</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Will the intended audience understand it without confusion?</td>
+</tr>
+<tr>
+<td>Viability</td>
+<td>Can it be implemented as written?</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Infographic: Scorecards make review consistent. Five criteria, accuracy, regulatory alignment, no placeholders, clarity, and viability, are each scored out of 20, with a pass threshold." aria-label="Enlarge image: Infographic: Scorecards make review consistent. Five criteria, accuracy, regulatory alignment, no placeholders, clarity,"><img src="images/book-image47.jpg" alt="Infographic: Scorecards make review consistent. Five criteria, accuracy, regulatory alignment, no placeholders, clarity, and viability, are each scored out of 20, with a pass threshold." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<h3 id="h6">10.4.4 Thresholds and Rejection Logic</h3>
+<p>A scorecard becomes a control when it has a threshold and a rule. The Lab 10 base prompt specifies: "If the total is below 85 points, alert user: 'REJECTED: PENDING REVISION'." A policy that scores 82 is rejected, even though it may look nearly finished. Clear thresholds prevent reviewers from approving work that is "good enough" under deadline pressure.</p>
+<p>Add <strong>critical checks</strong> that fail an output regardless of score. For example, any unfilled placeholder or any unverified legal claim should trigger rejection even if the total is high.</p>
+<h3 id="h7">10.4.5 Automated Scoring Is Not Approval</h3>
+<p>The model can apply the scorecard and produce a total, which saves time and flags obvious problems. But a model's self-score is not approval. In Lab 10, if the total is 85 or above, the output is "READY FOR HUMAN SIGN-OFF," and final approval by the Department Chair is still required. The Lab 10 quiz makes this explicit: human sign-off is still needed after an AI scorecard passes a policy, because the AI cannot take accountability, and a qualified person must approve. Scoring filters; humans decide.</p>
+<h3 id="h8">10.4.6 What Humans Add</h3>
+<p>Humans contribute three things no model can supply:</p>
+<ul>
+<li><p><strong>Judgment:</strong> weighing trade-offs and context, such as whether a policy is appropriate for this department's students.</p></li>
+<li><p><strong>Context:</strong> knowing about recent changes, local practices, or sensitive situations that are not in any document.</p></li>
+<li><p><strong>Accountability:</strong> accepting responsibility for the decision and answering for it if something goes wrong.</p></li>
+</ul>
+<p>These are the reasons the workshop calls human review the safest control when the cost of error is high.</p>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Infographic: What humans add to validation: judgment about trade-offs, knowledge of context, and accountability for the final decision." aria-label="Enlarge image: Infographic: What humans add to validation: judgment about trade-offs, knowledge of context, and accountability for the "><img src="images/book-image48.jpg" alt="Infographic: What humans add to validation: judgment about trade-offs, knowledge of context, and accountability for the final decision." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<h3 id="h9">10.4.7 Avoiding Rubber-Stamp Review</h3>
+<p>Human review fails when it becomes a formality. Reviewers who approve dozens of AI outputs a day may begin to skim. Guard against this with four practices: give reviewers the scorecard and source documents, not just the output; limit the volume each reviewer handles; require a note explaining each approval or rejection; and periodically audit approved outputs to confirm that review is catching errors.</p>
+<h3 id="h10">10.4.8 Documenting the Decision</h3>
+<p>A review that is not recorded cannot be verified later. For each high-stakes output, record the reviewer's name or role, the date, the scorecard results, the decision, and any corrections. Combined with the evidence package from Chapter 8, this record shows exactly how an output was validated and who approved it. It is also the final link in the chain of validation that runs through all nine techniques.</p>
+<h3 id="h11">10.4.9 Escalation Paths</h3>
+<p>Sometimes a reviewer cannot approve an output, not because it scored poorly, but because it raises a question beyond their authority. A syllabus policy that mentions legal compliance, an email that commits the college to a financial decision, or a training manual that changes a safety procedure may need a second level of review. Define escalation paths in advance:</p>
+<ul>
+<li><p><strong>Legal or regulatory claims</strong> go to the compliance office or general counsel.</p></li>
+<li><p><strong>Financial commitments</strong> go to the budget owner or financial aid director.</p></li>
+<li><p><strong>Safety procedures</strong> go to the designated safety officer or lead engineer.</p></li>
+<li><p><strong>Academic policy</strong> goes to the Department Chair or academic affairs.</p></li>
+</ul>
+<p>When the path is written down, reviewers do not need to guess, and high-risk outputs do not stall or slip through.</p>
+<figure class="fig"><button type="button" class="zoom-btn" data-caption="Infographic: Defining escalation paths for review. Each type of issue is routed to the right authority, such as compliance, legal, or a program dean, with a time frame." aria-label="Enlarge image: Infographic: Defining escalation paths for review. Each type of issue is routed to the right authority, such as complian"><img src="images/book-image49.jpg" alt="Infographic: Defining escalation paths for review. Each type of issue is routed to the right authority, such as compliance, legal, or a program dean, with a time frame." loading="lazy" decoding="async"><span class="zoom-hint" aria-hidden="true">Enlarge</span></button></figure>
+<h3 id="h12">10.4.10 Human Review as the Capstone of the Pipeline</h3>
+<p>Human review is most effective when the earlier techniques have already done their work. By the time an output reaches the reviewer, it should be grounded, cited, persona-reviewed, decomposed, built from structured inputs, cross-checked, and calibrated. The reviewer then focuses on judgment rather than basic fact-finding.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl13"><table><caption id="tbl13">Table: 10.4.10 Human Review as the Capstone of the Pipeline</caption>
+
+<thead>
+<tr>
+<th scope="col"><strong>Earlier Technique</strong></th>
+<th scope="col"><strong>What It Gives the Reviewer</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source citation and RAG (Chapters 3 and 5)</td>
+<td>Traceable claims and source links</td>
+</tr>
+<tr>
+<td>Personas and cross-checks (Chapters 2 and 8)</td>
+<td>Flagged issues and divergence tables</td>
+</tr>
+<tr>
+<td>"I don't know" answers and prompt builders (Chapters 4 and 7)</td>
+<td>Admitted gaps and verified inputs</td>
+</tr>
+<tr>
+<td>Decomposition and calibration (Chapters 6 and 9)</td>
+<td>Verified intermediate steps and fewer repeated errors</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is why Technique 9 appears last in the workshop. It is not a replacement for the other eight, but the point at which their evidence comes together for a final, accountable decision.</p>
+<aside class="callout c-caution" aria-labelledby="co14"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Caution</p><h4 id="co14">Fluency Is Not Accuracy</h4><p>The most dangerous AI outputs look finished. A polished policy with one invented legal claim is riskier than a rough draft with obvious gaps, because reviewers are more likely to trust it. Score every output against the source, no matter how professional it looks.</p></aside></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="examples" aria-labelledby="examples-h"><h2 id="examples-h"><span class="snum" aria-hidden="true">5</span>Examples and analogies</h2><!-- Strategy graphic: graphic09.png omitted: garbled text in the sample email and checklist (for example, “VATES verified,” “Dear mattms”). Add the corrected graphic here. -->
+
+<h3 id="scen-h">Real-world scenarios</h3><p>Step through each scenario. For each one, decide which error the technique catches before you read the outcome.</p><div class="tabs"><div class="tablist" role="tablist" aria-labelledby="scen-h"><button type="button" role="tab" class="tab" id="ex-tab1" aria-controls="ex-panel1" aria-selected="false" tabindex="-1">Example 1</button><button type="button" role="tab" class="tab" id="ex-tab2" aria-controls="ex-panel2" aria-selected="false" tabindex="-1">Example 2</button><button type="button" role="tab" class="tab" id="ex-tab3" aria-controls="ex-panel3" aria-selected="false" tabindex="-1">Example 3</button></div><div class="tabpanel" role="tabpanel" id="ex-panel1" aria-labelledby="ex-tab1" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co15"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 1 of 3</p><h4 id="co15">Compliance Report Review Workflows</h4><p>An AI drafts a compliance report. A compliance staff member reviews the draft against the source documents, checking dates, policy references, and terminology before submission. The AI saves drafting time; the reviewer ensures the report is accurate and accountable.</p></aside></div><div class="tabpanel" role="tabpanel" id="ex-panel2" aria-labelledby="ex-tab2" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co16"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 2 of 3</p><h4 id="co16">Student-Facing Communication Approvals</h4><p>An AI generates an email about financial aid or registration. Before sending, a staff member reviews the message to confirm that all dates, requirements, and procedures are correct. Students act on this information, so a single wrong date could cause real harm.</p></aside></div><div class="tabpanel" role="tabpanel" id="ex-panel3" aria-labelledby="ex-tab3" tabindex="0" hidden><aside class="callout c-example" aria-labelledby="co17"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Example 3 of 3</p><h4 id="co17">Technical Training Manual Validation</h4><p>An AI generates a technical training manual. A subject matter expert reviews the content to verify that all commands, workflows, and safety procedures are correct. A wrong command in a training manual can damage systems or teach unsafe practices.</p></aside></div><div class="tab-nav"><button type="button" class="btn btn-sm btn-ghost tab-prev">Previous example</button><button type="button" class="btn btn-sm btn-ghost tab-next">Next example</button><span class="tab-pos sr-only" aria-live="polite"></span></div></div>
+<aside class="callout c-walk" aria-labelledby="co18"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Worked walkthrough</p><h3 id="co18">Scoring the Lab 10 AI-Use Policy</h3><p>The department requires that a syllabus AI-use policy state when AI is permitted, limited, or prohibited; require students to disclose AI use; name the Academic Integrity policy; and contain no [INSERT] or TBD placeholders. The AI draft stated permitted uses and required disclosure, both of which passed. But it said that violations will be handled per "[INSERT POLICY NAME]," which fails both the policy-name and placeholder requirements. It also claimed the policy complies with all state and federal AI laws, which is an unverified legal claim. On the scorecard, these failures lower accuracy, regulatory alignment, and placeholder scores. The total falls below 85, so the output is flagged "REJECTED: PENDING REVISION." After revision, a passing score earns only "READY FOR HUMAN SIGN-OFF." The Department Chair still makes the final decision.</p></aside>
+<h3>Analogies</h3><div class="card-tools"><button type="button" class="btn btn-sm btn-ghost show-all-btn" aria-controls="an-grid" aria-pressed="false">Show all analogies</button></div><ul class="flip-grid" id="an-grid"><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an1"><span class="flabel">Analogy 1</span><span class="term">The Pilot&#x27;s Final Check</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an1"><span class="flabel">The Pilot&#x27;s Final Check</span><span class="def">Modern aircraft are highly automated, yet a pilot still runs the pre-flight checklist and makes the final go or no-go decision. Automation handles routine tasks, but the pilot provides judgment and is accountable for the flight. HITL puts a qualified person in the pilot&#x27;s seat for every high-stakes AI output.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an2"><span class="flabel">Analogy 2</span><span class="term">The Editor&#x27;s Signature</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an2"><span class="flabel">The Editor&#x27;s Signature</span><span class="def">A newspaper reporter may write the story, and a fact-checker may verify it, but the editor signs off before it runs. If the story is wrong, the editor answers for it. The signature is not a formality; it is accountability. Human sign-off serves the same purpose in AI workflows.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li><li><div class="flip"><div class="flip-inner"><div class="face front"><button type="button" class="face-btn" aria-expanded="false" aria-controls="an3"><span class="flabel">Analogy 3</span><span class="term">The Building Inspector</span><span class="hint">Predict how this connects to the technique, then select to check</span></button></div><div class="face back" id="an3"><span class="flabel">The Building Inspector</span><span class="def">A contractor may be skilled and use excellent tools, but before anyone moves in, a licensed inspector checks the work against the building code. The inspector does not build the house; they verify that it is safe. A scorecard is the building code, and the qualified reviewer is the inspector.</span><button type="button" class="btn btn-sm btn-ghost back-btn">Turn back</button></div></div></div></li></ul><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="activities" aria-labelledby="activities-h"><h2 id="activities-h"><span class="snum" aria-hidden="true">6</span>Interactive activities</h2><p>Notes are saved in this browser only. Use <strong>Download my notes</strong> in the chapter review to keep a copy.</p><div class="act-grid"><article class="act" aria-labelledby="act1-h"><p class="c-label" style="color:var(--accent-text)">Activity A</p><h3 id="act1-h">Flip Strategy Card 9</h3><p>Flip the "Keep Human-in-the-Loop" card and step through the three examples. For each, name the qualified reviewer, the items they check, and the harm review prevents.</p><div class="act-links"></div><label class="lbl" for="act1-notes">Your notes</label><textarea id="act1-notes" data-note="act1"></textarea><p class="saved" id="act1-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act1-done"> I completed this activity</label></article><article class="act" aria-labelledby="act2-h"><p class="c-label" style="color:var(--accent-text)">Activity B</p><h3 id="act2-h">Lab 10 Policy Audit</h3><p>Launch Lab 10. Compare the AI-use policy against the four department requirements and flag every failing or risky statement. Select "Check My Audit." Identify which requirement each flagged sentence fails.</p><div class="act-links"><a class="btn btn-sm btn-ghost" href="lab10.html">Open Lab 10</a></div><label class="lbl" for="act2-notes">Your notes</label><textarea id="act2-notes" data-note="act2"></textarea><p class="saved" id="act2-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act2-done"> I completed this activity</label></article><article class="act" aria-labelledby="act3-h"><p class="c-label" style="color:var(--accent-text)">Activity C</p><h3 id="act3-h">Map Your Reviewers</h3><p>List five types of AI output produced in your department. For each, identify the qualified reviewer, the key items they must check, and the escalation path if they cannot approve.</p><div class="act-links"></div><label class="lbl" for="act3-notes">Your notes</label><textarea id="act3-notes" data-note="act3"></textarea><p class="saved" id="act3-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act3-done"> I completed this activity</label></article><article class="act" aria-labelledby="act4-h"><p class="c-label" style="color:var(--accent-text)">Activity D</p><h3 id="act4-h">Score an Output</h3><p>Choose a recent AI output from your work. Score it using the five Lab 10 dimensions. Compare your score with a colleague's, and discuss any dimension where your scores differ by more than five points.</p><div class="act-links"><a class="btn btn-sm btn-ghost" href="lab10.html">Open Lab 10</a></div><label class="lbl" for="act4-notes">Your notes</label><textarea id="act4-notes" data-note="act4"></textarea><p class="saved" id="act4-notes-saved" aria-live="polite"></p><label class="opt" style="border:0;padding:0"><input type="checkbox" class="act-done" id="act4-done"> I completed this activity</label></article></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="demo" aria-labelledby="demo-h"><h2 id="demo-h"><span class="snum" aria-hidden="true">7</span>Demonstration exercise</h2><div class="demo"><h3>Build a Verification Scorecard</h3><div class="demo-meta"><div><h4>Goal</h4><p>Demonstrate that a structured scorecard with a threshold and human sign-off catches errors that informal review misses.</p></div><div><h4>Materials</h4><p>Lab 10 (lab10.html), a high-stakes AI output from your role, its source documents, and an AI assistant.</p></div></div><h4>Steps</h4><p class="sr-only">Check off each step as you finish it.</p><ol class="steps"><li><label><input type="checkbox" class="step-box" id="step1"><span>In the Lab 10 builder, set the deliverable, the five dimensions, the threshold, the rejection message, and the final approver. Copy the assembled scorecard prompt.</span></label></li><li><label><input type="checkbox" class="step-box" id="step2"><span>Run the scorecard prompt on your AI output. Record the model's scores and total.</span></label></li><li><label><input type="checkbox" class="step-box" id="step3"><span>Score the same output yourself using the source documents. Compare your scores with the model's.</span></label></li><li><label><input type="checkbox" class="step-box" id="step4"><span>If the total is below the threshold, revise and rescore. If it passes, perform your sign-off review and record your decision.</span></label></li><li><label><input type="checkbox" class="step-box" id="step5"><span>Complete the Lab 10 quiz and reflection and download your record.</span></label></li></ol><p class="meter-text" id="step-meter" aria-live="polite"></p><details class="reveal"><summary>Show the expected output</summary><div><p>A completed scorecard, a rejection or ready-for-sign-off status, and a documented human decision.</p></div></details><details class="reveal"><summary>Show the success criteria</summary><div><p>The scorecard has five defined dimensions, a numeric threshold, rejection logic, and a named human approver.</p></div></details></div><aside class="callout c-prompt" aria-labelledby="pt19-h"><p class="c-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompt template</p><h4 id="pt19-h">Lab 10 Base Template</h4><div class="prompt-text" id="pt19">Score the generated syllabus guidelines on five dimensions out of 20 points: accuracy, regulatory alignment, absence of generic placeholders, clarity, and viability. If the total is below 85 points, alert user: &quot;REJECTED: PENDING REVISION&quot;.</div><div class="copy-row"><button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="pt19">Copy prompt</button><span class="copy-status" role="status"></span></div></aside><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="spot" aria-labelledby="spot-h"><h2 id="spot-h"><span class="snum" aria-hidden="true">8</span>Practice: spot the error</h2><p>A reviewer completed this log for an AI-drafted registration policy. The scorecard has five criteria worth 20 points each and a release threshold of 85. Flag every entry that breaks good human-in-the-loop practice. Select each sentence you think is wrong to flag it, then select <strong>Check my audit</strong>. There is no time limit.</p><div class="spot" id="spot-app"><div class="sources"><h3>Verified source facts</h3><ul><li>Scores: accuracy 18, regulatory alignment 16, no placeholders 20, clarity 15, viability 13.</li><li>Release threshold: 85 of 100.</li><li>Only a qualified human may approve release.</li></ul></div><div class="draft"><h3>Review a reviewer’s decision log</h3><ul class="sent-list"><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb1"><span class="flag">Not flagged</span><span>Total score: 82 of 100.</span></button><p class="sent-fb" id="sfb1" data-exp="Correct: 18 + 16 + 20 + 15 + 13 = 82." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb2"><span class="flag">Not flagged</span><span>Decision: Release. The draft is nearly finished.</span></button><p class="sent-fb" id="sfb2" data-exp="Below the 85-point threshold. The rule is REJECTED: PENDING REVISION." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb3"><span class="flag">Not flagged</span><span>The AI scorecard passed it, so no human sign-off is needed.</span></button><p class="sent-fb" id="sfb3" data-exp="Automated scoring is not approval; a qualified person must sign off." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="0" aria-describedby="sfb4"><span class="flag">Not flagged</span><span>Reviewer: Registrar, qualified for registration policy.</span></button><p class="sent-fb" id="sfb4" data-exp="A qualified reviewer is named." hidden></p></li><li><button type="button" class="sent" aria-pressed="false" data-err="1" aria-describedby="sfb5"><span class="flag">Not flagged</span><span>Reviewed 40 policies in 10 minutes; no notes recorded.</span></button><p class="sent-fb" id="sfb5" data-exp="Rubber-stamp warning: no documented checks or evidence." hidden></p></li></ul><div class="q-actions"><button type="button" class="btn btn-primary" id="spot-check">Check my audit</button><button type="button" class="btn btn-ghost" id="spot-reset">Start over</button></div><p class="score" id="spot-score" tabindex="-1" aria-live="polite"></p></div></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h"><span class="snum" aria-hidden="true">9</span>Knowledge check</h2><p>Answer each question, then check it for immediate feedback with an explanation. Retry as often as you like; nothing is graded.</p><div class="quiz" id="quiz-app"><fieldset data-answer="0"><legend>1. In which domains does the workshop say human review is especially important?</legend><label class="opt"><input type="radio" name="q1" value="0"><span>Compliance, finances, safety, and instruction</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Marketing, design, travel, and food</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Only cybersecurity</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>Only student emails</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Human review is the safest control when the cost of error is high." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>2. What makes a reviewer “qualified”?</legend><label class="opt"><input type="radio" name="q2" value="0"><span>Seniority alone</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Subject knowledge and authority for that kind of content, such as a registrar for registration policy</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Experience with AI tools</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>Being the person who wrote the prompt</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="The reviewer must be able to judge the content and be accountable for it." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>3. A policy scores 82 on a 100-point scorecard with an 85-point threshold. What happens?</legend><label class="opt"><input type="radio" name="q3" value="0"><span>Release it, because it is nearly finished</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>Reject it and return it for revision</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>Round up to 85</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>Let the AI decide</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="Thresholds only work if they are enforced. Below 85 means REJECTED: PENDING REVISION." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>4. Why is an AI scorecard pass not the same as approval?</legend><label class="opt"><input type="radio" name="q4" value="0"><span>AI scores are always wrong</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>Automated scoring can filter outputs, but only a human can approve and be accountable</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Scorecards are optional</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>Approval requires two AIs</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="The AI can triage. A named person signs off." role="status" hidden></p></fieldset><fieldset data-answer="1"><legend>5. Which practice helps prevent rubber-stamp review?</legend><label class="opt"><input type="radio" name="q5" value="0"><span>Reviewing faster</span></label><label class="opt"><input type="radio" name="q5" value="1"><span>Requiring the reviewer to record specific checks and evidence for the decision</span></label><label class="opt"><input type="radio" name="q5" value="2"><span>Skipping low-risk items without logging</span></label><label class="opt"><input type="radio" name="q5" value="3"><span>Letting the drafter approve</span></label><div class="q-actions"><button type="button" class="btn btn-sm btn-primary q-check">Check answer</button><button type="button" class="btn btn-sm btn-ghost q-retry">Try again</button></div><p class="q-fb" data-exp="The chapter lists four guards: give reviewers the scorecard and sources, limit review volume, require a note for each decision, and periodically audit approved outputs." role="status" hidden></p></fieldset><p class="score" id="quiz-score" aria-live="polite"></p></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section><section class="lsec" id="review" aria-labelledby="review-h"><h2 id="review-h"><span class="snum" aria-hidden="true">10</span>Chapter review</h2><div class="summary-box"><strong>Summary.</strong> Human review is the safest control when the cost of error is high, especially for compliance, finances, safety, and instruction. Effective HITL uses qualified reviewers, structured scorecards, clear thresholds, rejection logic, and documented decisions. AI scoring can filter outputs, but only a human can approve and be accountable.</div><h3>Check for understanding</h3><p>Write a short answer to each question. Your answers are saved in this browser.</p><div class="review-q"><label class="lbl" for="rq1">1. In which four domains does the workshop say human review is especially important?</label><textarea id="rq1" data-note="rq1"></textarea><p class="saved" id="rq1-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq2">2. What makes a reviewer &quot;qualified&quot;?</label><textarea id="rq2" data-note="rq2"></textarea><p class="saved" id="rq2-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq3">3. Why is a policy scoring 82 rejected even if it looks nearly finished?</label><textarea id="rq3" data-note="rq3"></textarea><p class="saved" id="rq3-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq4">4. Why is an AI scorecard pass not the same as approval?</label><textarea id="rq4" data-note="rq4"></textarea><p class="saved" id="rq4-saved" aria-live="polite"></p></div><div class="review-q"><label class="lbl" for="rq5">5. Name two practices that prevent rubber-stamp review.</label><textarea id="rq5" data-note="rq5"></textarea><p class="saved" id="rq5-saved" aria-live="polite"></p></div><div class="q-actions"><button type="button" class="btn btn-primary" id="download-notes">Download my notes (TXT file)</button><button type="button" class="btn btn-ghost" id="reset-progress">Clear my progress for this lesson</button></div><div class="lab-cta"><div><h3>Next: Lab 10, Designing compliance verification scorecards</h3><p>Apply this chapter in a hands-on lab. Lab times are planning estimates, never limits.</p></div><a class="btn btn-primary" href="lab10.html">Open Lab 10: Designing compliance verification scorecards</a></div><div class="done-row"><button type="button" class="btn btn-ghost mark-done" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Mark section complete</span></button></div></section>
+    <nav class="pager" aria-label="Previous and next lesson"><a class="btn btn-ghost" href="lesson09.html">&larr; Lesson 9: Use inadequate output to train</a><a class="btn btn-primary" href="index.html">Back to course home &rarr;</a></nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AI-101: AI Data Validation Fundamentals for Educators</strong> · Lesson 10 of 10</p>
+    <p>Moraine Valley Community College · Content adapted from <cite>AI Validation Techniques Beyond Accuracy</cite>, Chapter 10.</p>
+    <p><a href="index.html#accessibility">Accessibility and accommodations</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+  <div class="lb-inner">
+    <div class="lb-bar"><p id="lb-cap"></p><button type="button" class="btn btn-sm btn-primary" id="lb-close">Close image</button></div>
+    <img id="lb-img" src="data:," alt="">
+  </div>
+</dialog>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var KEY = "ai101-" + document.body.getAttribute("data-lesson");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var state = load();
+  state.done = state.done || {}; state.obj = state.obj || {}; state.notes = state.notes || {}; state.acts = state.acts || {}; state.steps = state.steps || {};
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function announce(msg) { var a = $("#announcer"); a.textContent = ""; setTimeout(function () { a.textContent = msg; }, 50); }
+
+  /* Theme */
+  var tbtn = $("#theme-btn");
+  function syncTheme() { tbtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false"); }
+  syncTheme();
+  tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ai101-theme", next); } catch (e) {}
+    syncTheme();
+  });
+
+  /* Sticky header offset */
+  var hdr = $(".site-header");
+  function setHeaderH() { root.style.setProperty("--header-h", getComputedStyle(hdr).position === "sticky" ? hdr.offsetHeight + "px" : "0px"); }
+  setHeaderH(); window.addEventListener("resize", setHeaderH);
+  document.addEventListener("focusin", function (e) {
+    if (getComputedStyle(hdr).position !== "sticky" || hdr.contains(e.target) || e.target.closest("dialog")) return;
+    var r = e.target.getBoundingClientRect();
+    if (r.top < hdr.offsetHeight + 8) window.scrollBy(0, r.top - hdr.offsetHeight - 16);
+  });
+
+  /* Drawer navigation (narrow screens) */
+  var side = $("#sidebar"), menuBtn = $("#menu-btn"), closeBtn = $("#drawer-close"), scrim = null;
+  function isDrawer() { return window.matchMedia("(max-width: 999px)").matches; }
+  function openDrawer() {
+    side.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true");
+    scrim = document.createElement("div"); scrim.className = "scrim"; scrim.addEventListener("click", closeDrawer); document.body.appendChild(scrim);
+    $("#main").setAttribute("inert", ""); $(".site-footer").setAttribute("inert", "");
+    closeBtn.focus();
+  }
+  function closeDrawer(noFocus) {
+    side.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+    if (scrim) { scrim.remove(); scrim = null; }
+    $("#main").removeAttribute("inert"); $(".site-footer").removeAttribute("inert");
+    if (noFocus !== true) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", function () { side.classList.contains("open") ? closeDrawer() : openDrawer(); });
+  closeBtn.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && side.classList.contains("open")) closeDrawer(); });
+  $$("#sidebar a[href^='#']").forEach(function (a) { a.addEventListener("click", function () { if (isDrawer()) closeDrawer(true); }); });
+  window.addEventListener("resize", function () { if (!isDrawer() && side.classList.contains("open")) closeDrawer(true); });
+
+  /* Section progress */
+  var sections = $$(".lsec");
+  function renderProgress() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var d = !!state.done[s.id]; if (d) n++;
+      var b = $(".mark-done", s); if (b) { b.setAttribute("aria-pressed", d ? "true" : "false"); b.lastChild.textContent = d ? " Section complete" : " Mark section complete"; }
+      var t = $('#sidebar a[href="#' + s.id + '"] .tick'); if (t) { t.textContent = d ? "\u2713" : ""; var sr = $('#sidebar a[href="#' + s.id + '"] .sr-done'); if (sr) sr.textContent = d ? " (complete)" : ""; }
+    });
+    var pct = Math.round(n / sections.length * 100);
+    $("#progress-fill").style.width = pct + "%";
+    $("#progress-text").textContent = n + " of " + sections.length + " sections complete";
+    $("#progress-track").setAttribute("aria-valuenow", pct);
+    $("#progress-track").setAttribute("aria-valuetext", n + " of " + sections.length + " sections complete");
+  }
+  $$(".mark-done").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.closest(".lsec").id; state.done[id] = !state.done[id]; save(state); renderProgress();
+      announce(state.done[id] ? "Section marked complete." : "Section marked not complete.");
+    });
+  });
+  renderProgress();
+
+  /* Scrollspy */
+  if ("IntersectionObserver" in window) {
+    var links = {}; $$("#sidebar .sec-links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          links[en.target.id].setAttribute("aria-current", "location");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* Objectives checklist */
+  function renderObj() {
+    var boxes = $$(".obj-box"), n = 0;
+    boxes.forEach(function (b) { b.checked = !!state.obj[b.id]; if (b.checked) n++; });
+    var m = $("#obj-meter"); if (m) m.textContent = "You can do " + n + " of " + boxes.length + " objectives.";
+  }
+  $$(".obj-box").forEach(function (b) { b.addEventListener("change", function () { state.obj[b.id] = b.checked; save(state); renderObj(); }); });
+  renderObj();
+
+  /* Flip cards */
+  function setFlip(card, on, moveFocus) {
+    card.classList.toggle("is-flipped", on);
+    var fb = $(".face-btn", card), front = $(".front", card), back = $(".back", card);
+    fb.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { front.setAttribute("inert", ""); back.removeAttribute("inert"); back.removeAttribute("aria-hidden"); if (moveFocus) $(".back-btn", card).focus(); }
+    else { back.setAttribute("inert", ""); back.setAttribute("aria-hidden", "true"); front.removeAttribute("inert"); if (moveFocus) fb.focus(); }
+  }
+  $$(".flip").forEach(function (card) {
+    setFlip(card, false, false);
+    $(".face-btn", card).addEventListener("click", function () { setFlip(card, true, true); });
+    $(".back-btn", card).addEventListener("click", function () { setFlip(card, false, true); });
+  });
+  $$(".show-all-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("aria-controls"));
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      grid.classList.toggle("show-all", on);
+      $$(".flip", grid).forEach(function (c) {
+        c.classList.remove("is-flipped");
+        var front = $(".front", c), back = $(".back", c), fb = $(".face-btn", c);
+        if (on) { front.removeAttribute("inert"); back.removeAttribute("inert"); back.removeAttribute("aria-hidden"); fb.setAttribute("tabindex", "-1"); fb.removeAttribute("aria-expanded"); }
+        else { fb.removeAttribute("tabindex"); setFlip(c, false, false); }
+      });
+      announce(on ? "All cards show both sides." : "Cards are back to flip mode.");
+    });
+  });
+  $$(".shuffle-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("aria-controls"));
+      var items = $$(":scope > li", grid);
+      for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); grid.appendChild(items[j]); items.splice(j, 1); }
+      $$(".flip", grid).forEach(function (c) { if (!grid.classList.contains("show-all")) setFlip(c, false, false); });
+      announce("Cards shuffled and turned face down.");
+    });
+  });
+
+  /* Tabs */
+  $$(".tabs").forEach(function (tw) {
+    var tabs = $$('[role="tab"]', tw);
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      var pos = $(".tab-pos", tw); if (pos) pos.textContent = "Example " + (i + 1) + " of " + tabs.length;
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = null;
+        if (e.key === "ArrowRight") k = (i + 1) % tabs.length; else if (e.key === "ArrowLeft") k = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") k = 0; else if (e.key === "End") k = tabs.length - 1;
+        if (k !== null) { e.preventDefault(); select(k, true); }
+      });
+    });
+    var prev = $(".tab-prev", tw), next = $(".tab-next", tw);
+    function cur() { return tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; }); }
+    if (prev) prev.addEventListener("click", function () { select((cur() - 1 + tabs.length) % tabs.length, false); });
+    if (next) next.addEventListener("click", function () { select((cur() + 1) % tabs.length, false); });
+    select(0, false);
+  });
+
+  /* Notes (activities, review answers) */
+  var timers = {};
+  $$("textarea[data-note]").forEach(function (ta) {
+    var k = ta.getAttribute("data-note"), st = document.getElementById(ta.id + "-saved");
+    ta.value = state.notes[k] || "";
+    ta.addEventListener("input", function () {
+      clearTimeout(timers[k]);
+      timers[k] = setTimeout(function () { state.notes[k] = ta.value; save(state); if (st) st.textContent = "Saved in this browser."; }, 500);
+    });
+  });
+  $$(".act-done").forEach(function (cb) {
+    var card = cb.closest(".act");
+    cb.checked = !!state.acts[cb.id]; card.classList.toggle("is-done", cb.checked);
+    cb.addEventListener("change", function () { state.acts[cb.id] = cb.checked; save(state); card.classList.toggle("is-done", cb.checked); });
+  });
+  $$(".step-box").forEach(function (cb) {
+    cb.checked = !!state.steps[cb.id];
+    cb.addEventListener("change", function () {
+      state.steps[cb.id] = cb.checked; save(state);
+      var all = $$(".step-box"), n = all.filter(function (x) { return x.checked; }).length;
+      $("#step-meter").textContent = n + " of " + all.length + " steps done.";
+    });
+  });
+  if ($("#step-meter")) { var sb = $$(".step-box"); $("#step-meter").textContent = sb.filter(function (x) { return x.checked; }).length + " of " + sb.length + " steps done."; }
+
+  /* Copy buttons */
+  $$(".copy-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var src = document.getElementById(b.getAttribute("data-copy")), txt = src.innerText, st = b.parentNode.querySelector(".copy-status");
+      function ok() { st.textContent = "Copied to the clipboard."; }
+      function fail() {
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand("copy") ? ok() : (st.textContent = "Text selected. Press Control+C or Command+C."); } catch (e) { st.textContent = "Text selected. Press Control+C or Command+C."; }
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, fail); else fail();
+    });
+  });
+
+  /* Lightbox */
+  var dlg = $("#lightbox"), lbImg = $("#lb-img"), lbCap = $("#lb-cap"), lastZoom = null;
+  $$(".zoom-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var img = $("img", b); lastZoom = b;
+      lbImg.src = img.getAttribute("src"); lbImg.alt = img.alt; lbCap.textContent = b.getAttribute("data-caption") || "";
+      if (dlg.showModal) dlg.showModal(); else window.open(img.src, "_blank");
+      $("#lb-close").focus();
+    });
+  });
+  $("#lb-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("close", function () { if (lastZoom) lastZoom.focus(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* Spot the error */
+  var spot = $("#spot-app");
+  if (spot) {
+    var sents = $$(".sent", spot);
+    sents.forEach(function (s) {
+      s.addEventListener("click", function () {
+        if (spot.classList.contains("checked")) return;
+        var on = s.getAttribute("aria-pressed") !== "true";
+        s.setAttribute("aria-pressed", on ? "true" : "false");
+        $(".flag", s).textContent = on ? "Flagged" : "Not flagged";
+      });
+    });
+    $("#spot-check").addEventListener("click", function () {
+      var right = 0;
+      spot.classList.add("checked");
+      sents.forEach(function (s) {
+        var flagged = s.getAttribute("aria-pressed") === "true", isErr = s.getAttribute("data-err") === "1";
+        var fb = document.getElementById(s.getAttribute("aria-describedby").split(" ")[0]);
+        var ok = flagged === isErr; if (ok) right++;
+        var verdict = isErr ? (flagged ? "Correct: you flagged an error." : "Missed: this sentence has a problem.") : (flagged ? "False alarm: this sentence is supported." : "Correct: this sentence is supported.");
+        fb.className = "sent-fb " + (ok ? "fb-ok" : "fb-bad");
+        fb.innerHTML = "<strong>" + verdict + "</strong> " + fb.getAttribute("data-exp");
+        fb.hidden = false; s.setAttribute("aria-disabled", "true");
+      });
+      var sc = $("#spot-score"); sc.textContent = "You judged " + right + " of " + sents.length + " sentences correctly.";
+      sc.focus();
+      state.spot = right + "/" + sents.length; save(state);
+    });
+    $("#spot-reset").addEventListener("click", function () {
+      spot.classList.remove("checked");
+      sents.forEach(function (s) {
+        s.setAttribute("aria-pressed", "false"); s.removeAttribute("aria-disabled"); $(".flag", s).textContent = "Not flagged";
+        var fb = document.getElementById(s.getAttribute("aria-describedby").split(" ")[0]); fb.hidden = true; fb.textContent = "";
+      });
+      $("#spot-score").textContent = ""; sents[0].focus();
+    });
+  }
+
+  /* Quiz */
+  var quiz = $("#quiz-app");
+  if (quiz) {
+    var qs = $$("fieldset", quiz);
+    function tally() {
+      var answered = qs.filter(function (f) { return f.getAttribute("data-result"); }).length;
+      var correct = qs.filter(function (f) { return f.getAttribute("data-result") === "1"; }).length;
+      $("#quiz-score").textContent = answered ? ("Score: " + correct + " of " + qs.length + (answered < qs.length ? " (" + (qs.length - answered) + " not yet checked)" : "")) : "";
+      if (answered === qs.length) { state.quiz = correct + "/" + qs.length; save(state); }
+    }
+    qs.forEach(function (f) {
+      var fb = $(".q-fb", f);
+      $(".q-check", f).addEventListener("click", function () {
+        var sel = $("input:checked", f);
+        $$(".opt", f).forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); var m = $(".mark", o); if (m) m.remove(); });
+        if (!sel) { fb.hidden = false; fb.className = "q-fb fb-bad"; fb.innerHTML = "<strong>Choose an answer first.</strong>"; return; }
+        var ok = sel.value === f.getAttribute("data-answer");
+        var correctOpt = $('input[value="' + f.getAttribute("data-answer") + '"]', f).closest(".opt");
+        correctOpt.classList.add("is-correct"); correctOpt.insertAdjacentHTML("beforeend", '<span class="mark sr-only"> (correct answer)</span>');
+        if (!ok) { sel.closest(".opt").classList.add("is-wrong"); sel.closest(".opt").insertAdjacentHTML("beforeend", '<span class="mark sr-only"> (your answer)</span>'); }
+        fb.hidden = false; fb.className = "q-fb " + (ok ? "fb-ok" : "fb-bad");
+        fb.innerHTML = "<strong>" + (ok ? "Correct." : "Not quite.") + "</strong> " + fb.getAttribute("data-exp");
+        f.setAttribute("data-result", ok ? "1" : "0"); tally();
+      });
+      $(".q-retry", f).addEventListener("click", function () {
+        $$("input", f).forEach(function (i) { i.checked = false; });
+        $$(".opt", f).forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); var m = $(".mark", o); if (m) m.remove(); });
+        fb.hidden = true; f.removeAttribute("data-result"); tally(); $("input", f).focus();
+      });
+    });
+  }
+
+  /* Download notes */
+  var dl = $("#download-notes");
+  if (dl) dl.addEventListener("click", function () {
+    var L = [];
+    L.push(document.title); L.push("Exported " + new Date().toLocaleString()); L.push("");
+    L.push("LEARNING OBJECTIVES"); $$(".obj-box").forEach(function (b) { L.push((b.checked ? "[x] " : "[ ] ") + b.parentNode.textContent.trim()); }); L.push("");
+    L.push("ACTIVITY NOTES"); $$(".act").forEach(function (a) {
+      var t = $("h3", a).textContent.trim(), ta = $("textarea", a), cb = $(".act-done", a);
+      L.push("- " + t + (cb && cb.checked ? " (done)" : "")); if (ta && ta.value.trim()) L.push("  " + ta.value.trim().replace(/\n/g, "\n  "));
+    }); L.push("");
+    if (state.spot) L.push("Spot-the-error score: " + state.spot);
+    if (state.quiz) L.push("Knowledge check score: " + state.quiz);
+    L.push(""); L.push("CHECK FOR UNDERSTANDING");
+    $$(".review-q").forEach(function (q) { L.push($("label", q).textContent.trim()); L.push("  " + ($("textarea", q).value.trim() || "(no answer yet)").replace(/\n/g, "\n  ")); });
+    var blob = new Blob([L.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = document.body.getAttribute("data-lesson") + "-notes.txt";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    announce("Your notes were downloaded as a text file.");
+  });
+  var rs = $("#reset-progress");
+  if (rs) rs.addEventListener("click", function () {
+    if (rs.getAttribute("data-armed") !== "1") {
+      rs.setAttribute("data-armed", "1"); rs.textContent = "Select again to confirm: clear my progress";
+      announce("Select the button again to clear your progress and notes for this lesson.");
+      setTimeout(function () { rs.removeAttribute("data-armed"); rs.textContent = "Clear my progress for this lesson"; }, 6000);
+      return;
+    }
+    rs.removeAttribute("data-armed"); rs.textContent = "Clear my progress for this lesson";
+    state = { done: {}, obj: {}, notes: {}, acts: {}, steps: {} }; save(state);
+    $$("textarea[data-note]").forEach(function (t) { t.value = ""; });
+    $$(".act-done, .step-box").forEach(function (c) { c.checked = false; c.dispatchEvent(new Event("change")); });
+    state = { done: {}, obj: {}, notes: {}, acts: {}, steps: {} }; save(state);
+    renderProgress(); renderObj(); announce("Your progress for this lesson was cleared.");
+  });
+})();
+
+</script>
+</body>
+</html>
